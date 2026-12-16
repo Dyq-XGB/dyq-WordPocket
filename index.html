@@ -1824,33 +1824,49 @@ function startWhackGame(){
   spawnWave();
 }
 
-// --- 2. 戳单词气球 ---
+// --- 2. 戳单词气球（按真实时间 dt 控速 + 4轨道防重叠 + 目标词防断供） ---
 function startBalloonGame(){
   const {src,all}=getMiniWordPool();
-  let targets=shuffle(src).slice(0,3),tIdx=0,totalSec=24,endAt=Date.now()+totalSec*1000;
+  const g=curGrade();
+  let targets=shuffle(src).slice(0,3),tIdx=0,totalSec=30,endAt=Date.now()+totalSec*1000;
   const colors=["#ef4444","#f59e0b","#10b981","#3b82f6","#8b5cf6","#ec4899"];
+  const lanes=[5,27,49,71];
+  const basePxPerSec=g<=4?46:(g<=6?54:62);
   const box=document.getElementById("miniStage");
   box.innerHTML=
     '<div class="mg-prompt">🎈 戳破代表「<b id="blCn" style="color:var(--blue)"></b>」的气球！</div>'+
-    '<div class="mg-sub">戳破 <b id="blDone">0</b>/3 个过关 · 漏掉不扣分</div>'+
+    '<div class="mg-sub">戳破 <b id="blDone">0</b>/3 个过关 · 漏掉不扣分，没点到还会再飘上来</div>'+
     '<div class="mg-timer-row"><span>⏱ <b id="blSec">'+totalSec+'</b>s</span><div class="mg-timer-bar"><i id="blBar"></i></div></div>'+
     '<div class="mg-sky" id="blSky"></div>';
   const sky=document.getElementById("blSky");
   document.getElementById("blCn").textContent=targets[0].cn;
-  let active=[];
-  function spawnBalloon(){
-    if(!MG||MG.over)return;
+  let active=[],lastTs=0;
+
+  function hasClickableTarget(){
+    if(tIdx>=targets.length)return true;
+    const en=targets[tIdx].en;
+    return active.some(b=>b.alive&&b.w===en&&b.y<235);
+  }
+  function spawnBalloon(forceTarget){
+    if(!MG||MG.over||tIdx>=targets.length)return;
+    // 限制同屏密度：最多 4 个气球（除非需要立刻补目标气球）
+    if(!forceTarget&&active.length>=4)return;
     const curT=targets[tIdx];
-    const isRight=Math.random()<0.42||!active.some(b=>b.w===curT.en);
-    const wObj=isRight?curT:rnd(all.filter(x=>x.en!==curT.en));
+    const needTarget=forceTarget||!hasClickableTarget();
+    const isRight=needTarget||(Math.random()<0.35&&!active.some(b=>b.alive&&b.w===curT.en));
+    const distrPool=all.filter(x=>x.en!==curT.en&&!active.some(b=>b.w===x.en));
+    const wObj=isRight?curT:rnd(distrPool.length?distrPool:all.filter(x=>x.en!==curT.en));
+    // 选一个底部未拥挤的轨道，避免气球重叠遮挡
+    const busyLanes=new Set(active.filter(b=>b.y<135).map(b=>b.lane));
+    const freeLanes=lanes.filter(l=>!busyLanes.has(l));
+    const lane=rnd(freeLanes.length?freeLanes:lanes);
     const el=document.createElement("button");
     el.type="button";el.className="mg-balloon";
     el.textContent=wObj.en;
     el.style.background=rnd(colors);
-    const leftPct=8+Math.random()*66;
-    el.style.left=leftPct+"%";
-    const speed=1.15+Math.random()*0.65+(curGrade()>=7?0.35:0);
-    const item={el,w:wObj.en,y:0,speed,alive:true};
+    el.style.left=Math.max(2,Math.min(73,lane+(Math.random()*4-2)))+"%";
+    const speed=basePxPerSec+Math.random()*12;
+    const item={el,w:wObj.en,y:0,lane,speed,alive:true};
     el.onclick=()=>{
       if(!item.alive||!MG||MG.over)return;
       item.alive=false;el.classList.add("pop");
@@ -1860,39 +1876,53 @@ function startBalloonGame(){
         document.getElementById("blDone").textContent=tIdx;
         if(tIdx>=targets.length){MG.over=true;miniWinBanner("🎈 气球全戳破！+🫐×3");return;}
         document.getElementById("blCn").textContent=targets[tIdx].cn;
+        // 切换新目标后，若屏幕可点区没有新目标，立刻补一颗上来
+        if(!hasClickableTarget()){MG.timers.push(setTimeout(()=>spawnBalloon(true),450));}
       }else{
         beep(200,.15,"square");toast("戳错啦，找「"+targets[tIdx].cn+"」！");
       }
     };
     sky.appendChild(el);active.push(item);
   }
-  MG.timers.push(setInterval(spawnBalloon,900));
-  spawnBalloon();spawnBalloon();
-  function tick(){
+  MG.timers.push(setInterval(()=>spawnBalloon(false),1450));
+  spawnBalloon(true);
+  MG.timers.push(setTimeout(()=>spawnBalloon(false),650));
+
+  function tick(ts){
     if(!MG||MG.over)return;
+    const dt=lastTs?Math.min(0.05,(ts-lastTs)/1000):0.016;
+    lastTs=ts;
     const left=Math.max(0,endAt-Date.now());
     const sEl=document.getElementById("blSec"),bEl=document.getElementById("blBar");
     if(sEl)sEl.textContent=Math.ceil(left/1000);
     if(bEl)bEl.style.width=(left/(totalSec*1000)*100)+"%";
     if(left<=0){MG.over=true;miniEndNotice("⏱ 时间到！继续加油~");return;}
+    let targetEscaped=false;
     active=active.filter(item=>{
       if(!item.alive)return false;
-      item.y+=item.speed;
+      item.y+=item.speed*dt;
       item.el.style.transform="translate3d(0,"+(-item.y)+"px,0)";
-      if(item.y>430){item.alive=false;try{item.el.remove();}catch(e){}return false;}
+      if(item.y>435){
+        if(tIdx<targets.length&&item.w===targets[tIdx].en)targetEscaped=true;
+        item.alive=false;try{item.el.remove();}catch(e){}return false;
+      }
       return true;
     });
+    if(targetEscaped&&!hasClickableTarget()){
+      MG.timers.push(setTimeout(()=>spawnBalloon(true),500));
+    }
     MG.raf=requestAnimationFrame(tick);
   }
   MG.raf=requestAnimationFrame(tick);
 }
 
-// --- 3. 宝可梦接树果 ---
+// --- 3. 宝可梦接树果（同样改为按真实时间 dt 匀速下落，适配 120Hz 高刷屏） ---
 function startCatchGame(){
   const {src,all}=getMiniWordPool();
-  const target=rnd(src);
+  const target=rnd(src),g=curGrade();
   const p=S.pet||defaultPet(),info=pokeInfo(p.type,p.lv);
-  let hits=0,totalSec=25,endAt=Date.now()+totalSec*1000,px=50;
+  const basePxPerSec=g<=4?92:(g<=6?108:124);
+  let hits=0,totalSec=26,endAt=Date.now()+totalSec*1000,px=50,lastTs=0;
   const box=document.getElementById("miniStage");
   box.innerHTML=
     '<div class="mg-prompt">🫐 滑动让宝可梦接住「<b style="color:var(--green)">'+escHtml(target.cn)+'</b>」！</div>'+
@@ -1911,19 +1941,23 @@ function startCatchGame(){
   let fruits=[];
   function spawnFruit(){
     if(!MG||MG.over)return;
-    const isRight=Math.random()<0.45||!fruits.some(f=>f.w===target.en);
+    if(fruits.length>=4)return;
+    const hasTarget=fruits.some(f=>f.alive&&f.w===target.en&&f.y<210);
+    const isRight=!hasTarget||Math.random()<0.42;
     const wObj=isRight?target:rnd(all.filter(x=>x.en!==target.en));
     const el=document.createElement("div");el.className="mg-fruit";
     el.textContent=(isRight?"🫐 ":"🍋 ")+wObj.en;
-    const lx=12+Math.random()*76;
+    const lx=14+Math.random()*72;
     el.style.left=lx+"%";el.style.transform="translate3d(-50%,0,0)";
     arena.appendChild(el);
-    fruits.push({el,w:wObj.en,x:lx,y:0,speed:1.9+Math.random()*0.9+(curGrade()>=7?0.4:0),alive:true});
+    fruits.push({el,w:wObj.en,x:lx,y:0,speed:basePxPerSec+Math.random()*22,alive:true});
   }
-  MG.timers.push(setInterval(spawnFruit,1050));
+  MG.timers.push(setInterval(spawnFruit,1200));
   spawnFruit();
-  function tick(){
+  function tick(ts){
     if(!MG||MG.over)return;
+    const dt=lastTs?Math.min(0.05,(ts-lastTs)/1000):0.016;
+    lastTs=ts;
     const left=Math.max(0,endAt-Date.now());
     const sEl=document.getElementById("ctSec"),bEl=document.getElementById("ctBar");
     if(sEl)sEl.textContent=Math.ceil(left/1000);
@@ -1931,10 +1965,9 @@ function startCatchGame(){
     if(left<=0){MG.over=true;miniEndNotice("⏱ 时间到！继续加油~");return;}
     fruits=fruits.filter(f=>{
       if(!f.alive)return false;
-      f.y+=f.speed;
+      f.y+=f.speed*dt;
       f.el.style.transform="translate3d(-50%,"+f.y+"px,0)";
-      // 碰撞检测（底部区域 y: 275~330）
-      if(f.y>=272&&f.y<=332&&Math.abs(f.x-px)<14){
+      if(f.y>=270&&f.y<=332&&Math.abs(f.x-px)<15){
         f.alive=false;try{f.el.remove();}catch(e){}
         if(f.w===target.en){
           hits++;beep(840,.13);document.getElementById("ctDone").textContent=hits;
