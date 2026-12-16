@@ -426,6 +426,60 @@ input,select,textarea{font:inherit}
 
 /* 像素动图锐利渲染，不发虚 */
 .poke-img,.fp-body img,.adopt-opt img,.mg-catcher img{image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-rendering:crisp-edges}
+
+/* ===== V4 新增样式：内置26键防联想键盘 / 艾宾浩斯提醒条 / 音标口型SVG / 听音脉冲 ===== */
+.review-banner{
+  margin:10px 0 4px;padding:10px 14px;border-radius:13px;font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--amberBg);border:1.5px solid #fde68a;color:var(--amber);
+}
+.review-banner.due{background:var(--blueBg);border-color:#bfdbfe;color:var(--blue)}
+.review-banner button{padding:4px 11px;border-radius:8px;background:#fff;border:1px solid currentColor;font-size:12px;font-weight:800}
+.listen-big.pulse{animation:btnPulse 1.6s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.28)}50%{box-shadow:0 0 0 9px rgba(37,99,235,0)}}
+/* 26键内置防联想虚拟键盘 */
+.sp-display{
+  min-height:54px;padding:10px 14px;border-radius:14px;border:2px solid #cbd5e1;background:#fafcff;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;
+  font-size:23px;font-weight:800;letter-spacing:1.2px;color:var(--ink);margin:6px 0 12px;
+  user-select:none;
+}
+.sp-display.active{border-color:var(--blue);background:#fff}
+.sp-display .sp-ph{font-size:14.5px;font-weight:600;color:#94a3b8;letter-spacing:0}
+.sp-display .sp-space-vis{display:inline-block;width:12px;height:18px;border-bottom:2px dotted #94a3b8;margin:0 2px;vertical-align:middle}
+.sp-cursor{display:inline-block;width:2px;height:24px;background:var(--blue);margin-left:2px;animation:blink 1s step-end infinite;vertical-align:middle}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.vkb{display:flex;flex-direction:column;gap:6px;width:100%;margin:4px 0 10px;user-select:none}
+.vkb-row{display:flex;justify-content:center;gap:4px}
+.vkb-key{
+  flex:1;max-width:44px;height:44px;border-radius:10px;
+  background:#fff;border:1.5px solid #cbd5e1;box-shadow:0 2px 0 #cbd5e1;
+  font-size:16px;font-weight:800;color:var(--ink);
+  display:grid;place-items:center;padding:0;transition:transform .05s,background .08s;
+}
+.vkb-key:active{transform:translateY(2px);box-shadow:none;background:var(--blueBg);border-color:var(--blue2)}
+.vkb-key.fn{max-width:none;font-size:13.5px;background:#f1f5f9;color:#334155}
+.vkb-key.space{flex:2.6;max-width:none;font-size:13px;background:#f8fafc;color:var(--muted)}
+.vkb-key.hyphen{flex:1.1;max-width:54px;font-size:20px;background:#f8fafc;color:var(--ink)}
+.vkb-key.ok-btn{flex:1.8;max-width:none;background:var(--blue);border-color:var(--blue);box-shadow:0 2px 0 #1d4ed8;color:#fff;font-size:14px}
+.vkb-key.del-btn{flex:1.35;max-width:none;background:var(--redBg);border-color:#fecaca;box-shadow:0 2px 0 #fca5a5;color:var(--red);font-size:15px}
+@media(max-width:420px){
+  .vkb-key{height:42px;font-size:15px;border-radius:8px}
+  .vkb-row{gap:3px}
+}
+/* 音标实验室：内置口型+舌位剖面图 & 高亮 */
+.phon-visual-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:10px;padding:12px;border-radius:14px;background:#f8fafc;border:1px solid var(--line)}
+.mouth-box{width:136px;height:136px;flex:none;background:#fff;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden}
+.mouth-svg{width:128px;height:128px;display:block}
+.mouth-box.speaking .m-tongue{animation:tonguePulse .45s ease}
+.mouth-box.speaking .m-lips{animation:lipsPulse .45s ease}
+@keyframes tonguePulse{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--tx,0px),var(--ty,-3px))}}
+@keyframes lipsPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08,.92)}}
+.voice-badge{position:absolute;bottom:5px;right:6px;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px}
+.voice-badge.on{background:#fee2e2;color:#b91c1c}
+.voice-badge.off{background:#e2e8f0;color:#475569}
+.ph-hl{color:#dc2626;text-decoration:underline;text-underline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -443,6 +497,7 @@ input,select,textarea{font:inherit}
         <p>10 词一轮「认读 → 拼写」巩固闭环 · 每答对 5 题可自选小游戏放松</p>
         <div class="section-title" style="margin-top:4px">第一步：选择年级与册次（人教版新版 3–9 年级）</div>
         <div class="grade-bar" id="gradeBar"></div>
+        <div class="review-banner" id="reviewBanner" style="display:none"></div>
         <div class="home-actions">
           <button class="btn primary" id="startBtn">开始本轮学习（10词）</button>
           <button class="btn purple" id="toArcade">🎮 游戏厅<span class="tk-badge" id="tkBadge">0</span></button>
@@ -527,7 +582,7 @@ input,select,textarea{font:inherit}
         <div class="q-meta"><span id="spUnit">拼写巩固</span><span id="spProg">1 / 10</span></div>
         <div class="spell-mode-bar">
           <button type="button" class="spell-mode-btn" id="spModeBlock">🔤 点选字母</button>
-          <button type="button" class="spell-mode-btn" id="spModeKey">⌨️ 键盘拼写</button>
+          <button type="button" class="spell-mode-btn" id="spModeKey">⌨️ 26键拼写</button>
         </div>
         <div class="q-word-main" id="spCn" style="font-size:26px">—</div>
         <div class="q-ipa" id="spIpa"></div>
@@ -544,12 +599,10 @@ input,select,textarea{font:inherit}
           </div>
         </div>
         <div id="spKeyArea" style="display:none">
-          <div class="sp-input-wrap">
-            <input type="text" id="spInput" class="sp-input" placeholder="输入英文单词..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="latin">
-            <button type="button" class="btn primary" id="spSubmitBtn">确认拼写</button>
-          </div>
+          <div class="sp-display active" id="spKeyDisplay"><span class="sp-ph">点击下方字母键拼写（无输入法联想）</span></div>
+          <div class="vkb" id="vkb"></div>
           <div class="sp-tools">
-            <button type="button" class="btn ghost" id="spKeyHintBtn">💡 提示首字母</button>
+            <button type="button" class="btn ghost" id="spKeyHintBtn">💡 提示一字母</button>
             <button type="button" class="btn ghost" id="spKeyShowBtn">不会，看答案</button>
           </div>
         </div>
@@ -860,10 +913,13 @@ const PHONEMES=[
 ].map(p=>({sym:p[0],type:p[1],ex:p[2],exIpa:p[3],tip:p[4],exs:p[5].map(e=>({en:e[0],ipa:e[1],cn:e[2]}))}));
 
 const PHON_AUDIO_FILE={
-  "iː":"i_long","ɪ":"i_short","e":"e","æ":"ae","ɑː":"a_long","ɒ":"o_short","ɔː":"o_long","ʊ":"u_short","uː":"u_long","ʌ":"uh","ɜː":"er_long","ə":"schwa",
-  "eɪ":"ei","aɪ":"ai","ɔɪ":"oi","aʊ":"au","əʊ":"ou","ɪə":"ie","eə":"ea","ʊə":"ue",
-  "p":"p","b":"b","t":"t","d":"d","k":"k","ɡ":"g","f":"f","v":"v","θ":"th_unvoiced","ð":"th_voiced","s":"s","z":"z",
-  "ʃ":"sh","ʒ":"zh","tʃ":"ch","dʒ":"jh","m":"m","n":"n","ŋ":"ng","h":"h","l":"l","r":"r","j":"j","w":"w"
+  "iː":"SOUND 1","ɪ":"SOUND 2","e":"SOUND 3","eə":"SOUND 4","æ":"SOUND 5",
+  "uː":"SOUND 6","ə":"SOUND 7","ɜː":"SOUND 8","ʌ":"SOUND 9","ɑː":"SOUND 10",
+  "ʊ":"SOUND 11","ɔː":"SOUND 12","ɒ":"SOUND 13a",
+  "ɪə":"SOUND 14","eɪ":"SOUND 15","aʊ":"SOUND 16","əʊ":"SOUND 17","aɪ":"SOUND 18","ɔɪ":"SOUND 19","ʊə":"SOUND 20",
+  "f":"SOUND 21","v":"SOUND 22","θ":"SOUND 23","ð":"SOUND 24","s":"SOUND 25","z":"SOUND 26","ʃ":"SOUND 27","ʒ":"SOUND 28","h":"SOUND 29",
+  "p":"SOUND 30","b":"SOUND 31","t":"SOUND 32","d":"SOUND 33","k":"SOUND 34","ɡ":"SOUND 35","tʃ":"SOUND 36","dʒ":"SOUND 37",
+  "w":"SOUND 38","r":"SOUND 39","j":"SOUND 40","l":"SOUND 41","m":"SOUND 42","n":"SOUND 43","ŋ":"SOUND 44"
 };
 const PHON_FALLBACK_WORD={
   "iː":"see","ɪ":"sit","e":"bed","æ":"cat","ɑː":"car","ɒ":"hot","ɔː":"door","ʊ":"book","uː":"too","ʌ":"cup","ɜː":"bird","ə":"about",
@@ -915,7 +971,7 @@ const KEY="snakeEnglish_v1";
 function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function defaultPet(){return{adopted:false,type:"pichu",name:"",lv:1,exp:0,biscuit:0,meat:0,totalFed:0,minimized:false};}
 function defaultToday(){return{date:todayStr(),answered:0,correct:0,clearedWrong:0,score:0};}
-function defaultState(){return{v:1,book:"g6a",totalScore:0,bestRank:0,selectedByBook:{},masteredWords:{},gameTickets:0,stats:{answered:0,correct:0,perUnit:{},wrongWords:{},recent:[]},phonics:{n:{},attempts:0,correct:0},settings:{sound:true,accent:"us"},pin:"1234",wrongBook:[],pet:defaultPet(),today:defaultToday()};}
+function defaultState(){return{v:1,book:"g6a",totalScore:0,bestRank:0,selectedByBook:{},masteredWords:{},ebbinghaus:{},lastWrongReviewAt:0,gameTickets:0,stats:{answered:0,correct:0,perUnit:{},wrongWords:{},recent:[]},phonics:{n:{},attempts:0,correct:0},settings:{sound:true,accent:"us"},pin:"1234",wrongBook:[],pet:defaultPet(),today:defaultToday()};}
 function ensureToday(st){const t=todayStr();if(!st.today||st.today.date!==t)st.today=defaultToday();}
 function migratePetType(t){
   if(POKEMONS[t])return t;
@@ -934,10 +990,14 @@ function load(){
         today:Object.assign(defaultToday(),s.today||{})
       });
       if(!BOOKS.some(b=>b.id===m.book))m.book="g6a";
+  if(!m.ebbinghaus||typeof m.ebbinghaus!=="object")m.ebbinghaus={};
+  if(typeof m.lastWrongReviewAt!=="number")m.lastWrongReviewAt=0;
       m.pet.type=migratePetType(m.pet.type);
       if(!Array.isArray(m.wrongBook))m.wrongBook=[];
       if(!m.selectedByBook||typeof m.selectedByBook!=="object")m.selectedByBook={};
       if(!m.masteredWords||typeof m.masteredWords!=="object")m.masteredWords={};
+      if(!m.ebbinghaus||typeof m.ebbinghaus!=="object")m.ebbinghaus={};
+      if(typeof m.lastWrongReviewAt!=="number")m.lastWrongReviewAt=0;
       if(typeof m.gameTickets!=="number")m.gameTickets=0;
       ensureToday(m);return m;
     }
@@ -1025,12 +1085,14 @@ function speakPhonSound(sym){
   if(!S.settings.sound){speechWarn("声音已关闭，请在右上角打开");return;}
   const key=(sym||"").replace(/\//g,"");
   const file=PHON_AUDIO_FILE[key];
+  const mb=document.getElementById("mouthBox");
+  if(mb){mb.classList.remove("speaking");void mb.offsetWidth;mb.classList.add("speaking");}
   const fallback=()=>{
     const w=PHON_FALLBACK_WORD[key]||key;
     speak(w);
-    speechWarn("未检测到本地音标 MP3，已播放示范词「"+w+"」");
+    speechWarn("未找到 ./audio/phonics/"+file+".mp3，已暂播示范词「"+w+"」");
   };
-  if(file)playAudioSrc("./audio/phonics/"+file+".mp3",fallback);
+  if(file)playAudioSrc("./audio/phonics/"+encodeURIComponent(file+".mp3")+"?v=4",fallback);
   else fallback();
 }
 
@@ -1086,8 +1148,47 @@ function renderHome(){
   }else{
     document.getElementById("homeUnits").innerHTML='<div class="note">正在加载词库…</div>';
   }
+  renderReviewBanner();
   renderPetCard();
   renderFloatPet();
+}
+const DAY_MS=86400000;
+function getDueEbbinghaus(bookId, units){
+  if(!CUR_BOOK||bookId!==CUR_BOOK.id)return [];
+  const eb=S.ebbinghaus[bookId]||{},now=Date.now();
+  return CUR_BOOK.words.filter(w=>{
+    if(units&&!units.includes(w.unit))return false;
+    const rec=eb[w.en];
+    return rec&&rec.nextAt&&rec.nextAt<=now;
+  });
+}
+function isWrongReviewMandatory(){
+  if(!S.wrongBook||!S.wrongBook.length)return false;
+  const now=Date.now();
+  let ref=S.lastWrongReviewAt||0;
+  if(!ref){
+    const earliest=Math.min(...S.wrongBook.map(x=>x.lastWrong||now));
+    ref=earliest;
+  }
+  return (now-ref)>=3*DAY_MS;
+}
+function renderReviewBanner(){
+  const el=document.getElementById("reviewBanner");if(!el)return;
+  if(isWrongReviewMandatory()){
+    el.className="review-banner";
+    el.style.display="flex";
+    el.innerHTML='<span>⏰ 距上次错题巩固已满 3 天，今天需先消灭本轮错题（最多 10 道）才能学新词！</span><button type="button" id="bannerWrongBtn">立即复习错题</button>';
+    document.getElementById("bannerWrongBtn").onclick=()=>startRound(true,null,true);
+    return;
+  }
+  const due=getDueEbbinghaus(S.book,getSelectedUnits());
+  if(due.length){
+    el.className="review-banner due";
+    el.style.display="flex";
+    el.innerHTML='<span>📅 艾宾浩斯提醒：已选单元有 <b>'+due.length+'</b> 个单词满 7–10 天到期复习，开始学习将优先复习它们！</span>';
+    return;
+  }
+  el.style.display="none";
 }
 function uCn(unitNum){
   if(!CUR_BOOK)return "";
@@ -1099,29 +1200,39 @@ function uCn(unitNum){
 const TYPE_NAMES={cn2en:"中译英",en2cn:"英译中",listen:"听音选词",ipa2en:"音标选词",spell:"拼写巩固"};
 let L=null; // 当前学习轮次状态
 
-function startRound(reviewMode,singleId){
+function startRound(reviewMode,singleId,forcedWrong){
   if(!reviewMode&&(!CUR_BOOK||!CUR_BOOK.words.length)){toast("词库正在加载，请稍候…");return;}
+  // 每 3 天强制错题复习拦截（最多 10 题解锁）
+  if(!reviewMode&&isWrongReviewMandatory()){
+    toast("⏰ 满 3 天啦！先消灭本轮错题（最多 10 道）即可解锁学新词");
+    startRound(true,null,true);
+    return;
+  }
   if(reviewMode&&!S.wrongBook.length){toast("错题本是空的，先去背一轮单词吧");return;}
   clearTimeout(L&&L.autoTimer);
   if(reviewMode){
-    const ids=singleId?[singleId]:shuffle(S.wrongBook.map(e=>e.id));
-    L={reviewMode:true,reviewQueue:ids,reviewTotal:ids.length,reviewId:null,correctStreakForGame:0,roundCorrect:0,roundAnswered:0,roundBerries:0,phase:"rec",curQ:null,autoTimer:null};
+    const allIds=shuffle(S.wrongBook.map(e=>e.id));
+    const ids=singleId?[singleId]:(forcedWrong?allIds.slice(0,10):allIds);
+    L={reviewMode:true,forcedWrong:!!forcedWrong,reviewQueue:ids,reviewTotal:ids.length,reviewId:null,correctStreakForGame:0,roundCorrect:0,roundAnswered:0,roundBerries:0,phase:"rec",curQ:null,autoTimer:null};
     show("learn");
     showLearnCard("rec");
     nextRecQuestion();
-    toast(singleId?"专练这一道：连续答对 2 次即掌握":"错题复习模式：连续答对 2 次自动移出错题本");
+    toast(singleId?"专练这一道：连续答对 2 次即掌握":(forcedWrong?"3 天错题巩固：完成这 "+ids.length+" 题即解锁学新词！":"错题复习模式：连续答对 2 次自动移出错题本"));
     return;
   }
   const allWords=bookWords();
   const selUnits=getSelectedUnits();
   const pool=allWords.filter(w=>selUnits.includes(w.unit));
   const masterSet=S.masteredWords[S.book]||{};
-  const unmastered=shuffle(pool.filter(w=>!masterSet[w.en]));
-  const mastered=shuffle(pool.filter(w=>masterSet[w.en]));
-  const picked=unmastered.concat(mastered).slice(0,Math.min(10,pool.length));
+  const dueList=shuffle(getDueEbbinghaus(S.book,selUnits));
+  const dueSet=new Set(dueList.map(w=>w.en));
+  const unmastered=shuffle(pool.filter(w=>!masterSet[w.en]&&!dueSet.has(w.en)));
+  const mastered=shuffle(pool.filter(w=>masterSet[w.en]&&!dueSet.has(w.en)));
+  const picked=dueList.concat(unmastered,mastered).slice(0,Math.min(10,pool.length));
   if(!picked.length){toast("当前单元没有单词");return;}
   L={
     reviewMode:false,
+    dueSet:dueSet,
     words:picked,
     recQueue:picked.slice(),
     recPassed:0,
@@ -1140,6 +1251,7 @@ function startRound(reviewMode,singleId){
   show("learn");
   showLearnCard("rec");
   nextRecQuestion();
+  if(dueList.length)toast("📅 已优先安排 "+Math.min(dueList.length,picked.length)+" 个艾宾浩斯到期复习词！");
 }
 
 function showLearnCard(which){
@@ -1221,12 +1333,13 @@ function nextRecQuestion(){
   updateLearnHeader();
   const q=L.curQ;
   document.getElementById("qUnit").textContent=(CUR_BOOK?CUR_BOOK.title+" · ":"")+"Unit "+q.word.unit+" · "+uCn(q.word.unit);
-  document.getElementById("qType").textContent=TYPE_NAMES[q.type]||q.type;
+  const isDue=!L.reviewMode&&L.dueSet&&L.dueSet.has(q.word.en);
+  document.getElementById("qType").textContent=(isDue?"📅 遗忘复习 · ":"")+(TYPE_NAMES[q.type]||q.type);
   document.getElementById("qText").textContent=q.prompt;
   document.getElementById("qIpa").textContent=q.ipa;
   const lw=document.getElementById("listenWrap");
   lw.style.display=(q.type==="listen"||q.type==="en2cn")?"flex":"none";
-  document.getElementById("replayBtn").textContent=q.type==="listen"?"🔊 听发音选意思":"🔊 听单词发音";
+  const rb=document.getElementById("replayBtn");rb.textContent=q.type==="listen"?"🔊 点这里听发音选意思":"🔊 听单词发音";rb.classList.toggle("pulse",q.type==="listen");
   document.getElementById("wordReveal").className="word-reveal";
   document.getElementById("options").innerHTML=q.options.map((label,i)=>
     '<button type="button" class="opt" data-i="'+i+'"><span class="k">'+String.fromCharCode(65+i)+'</span><span>'+escHtml(label)+'</span></button>'
@@ -1317,6 +1430,58 @@ function setSpellMode(mode){
   L.spellMode=mode;
   renderCurrentSpell();
 }
+const VKB_ROWS=[
+  ["q","w","e","r","t","y","u","i","o","p"],
+  ["a","s","d","f","g","h","j","k","l"],
+  ["z","x","c","v","b","n","m","DEL"]
+];
+function buildVkb(){
+  const box=document.getElementById("vkb");if(!box||box.dataset.built)return;
+  box.dataset.built="1";
+  let out=VKB_ROWS.map(row=>
+    '<div class="vkb-row">'+row.map(k=>{
+      if(k==="DEL")return '<button type="button" class="vkb-key del-btn" data-k="DEL">⌫</button>';
+      return '<button type="button" class="vkb-key" data-k="'+k+'">'+k+'</button>';
+    }).join("")+'</div>'
+  ).join("");
+  out+='<div class="vkb-row">'+
+    '<button type="button" class="vkb-key fn" data-k="CLR" style="flex:1.1">清空</button>'+
+    '<button type="button" class="vkb-key hyphen" data-k="-">-</button>'+
+    '<button type="button" class="vkb-key space" data-k=" ">空格 Space</button>'+
+    '<button type="button" class="vkb-key ok-btn" data-k="OK">✓ 确认</button>'+
+  '</div>';
+  box.innerHTML=out;
+  box.querySelectorAll(".vkb-key").forEach(btn=>{
+    btn.addEventListener("pointerdown",e=>{e.preventDefault();vkbPress(btn.dataset.k);});
+  });
+}
+function vkbPress(k){
+  const sp=L&&L.curSpell;
+  if(!sp||sp.done||L.spellMode!=="key")return;
+  if(k==="DEL"){
+    if(sp.keyText.length){sp.keyText=sp.keyText.slice(0,-1);beep(420,.04,"sine");renderKeyDisplay();}
+  }else if(k==="CLR"){
+    sp.keyText="";beep(360,.05,"sine");renderKeyDisplay();
+  }else if(k==="OK"){
+    submitSpellKeyboard();
+  }else{
+    if(sp.keyText.length>=42)return;
+    sp.keyText+=k;beep(640,.04,"sine");renderKeyDisplay();
+  }
+}
+function renderKeyDisplay(){
+  const sp=L&&L.curSpell,box=document.getElementById("spKeyDisplay");
+  if(!sp||!box)return;
+  if(!sp.keyText){
+    const hasSp=sp.raw.includes(" "),hasHy=sp.raw.includes("-");
+    const tip=hasSp?"（短语含空格，请用下方空格键）":(hasHy?"（含连字符，请用下方 - 键）":"（点下方字母键拼写）");
+    box.innerHTML='<span class="sp-ph">共 '+sp.raw.length+' 字符 '+tip+'</span><span class="sp-cursor"></span>';
+    return;
+  }
+  const htmlChars=sp.keyText.split("").map(ch=>ch===" "?'<span class="sp-space-vis"></span>':escHtml(ch)).join("");
+  box.innerHTML=htmlChars+'<span class="sp-cursor"></span>';
+}
+
 function nextSpellWord(){
   clearTimeout(L.autoTimer);
   if(!L.spellQueue.length){finishRound();return;}
@@ -1327,7 +1492,7 @@ function nextSpellWord(){
   L.curSpell={
     word:w,raw:raw,chars:raw.split(""),
     typed:[],bubbles:shuffle(lettersOnly.concat(extra)),usedIdx:[],
-    done:false,peeked:false
+    keyText:"",done:false,peeked:false
   };
   updateLearnHeader();
   renderCurrentSpell();
@@ -1349,9 +1514,8 @@ function renderCurrentSpell(){
   if(isBlock){
     renderSpellBlocks();
   }else{
-    const inp=document.getElementById("spInput");
-    inp.value="";inp.disabled=false;
-    setTimeout(()=>{try{inp.focus();}catch(e){}},60);
+    buildVkb();
+    renderKeyDisplay();
   }
 }
 function renderSpellBlocks(){
@@ -1383,28 +1547,37 @@ function pickSpellBubble(bi){
 }
 function spellHintLetter(){
   const sp=L.curSpell;if(!sp||sp.done)return;
-  const target=sp.raw.replace(/[^a-zA-Z]/g,"").toLowerCase();
   if(L.spellMode==="block"){
+    const target=sp.raw.replace(/[^a-zA-Z]/g,"").toLowerCase();
     const idx=sp.typed.length;if(idx>=target.length)return;
     const needCh=target[idx];
     const bi=sp.bubbles.findIndex((c,i)=>c===needCh&&!sp.usedIdx.includes(i));
     if(bi>=0)pickSpellBubble(bi);
   }else{
-    const inp=document.getElementById("spInput");
-    const cur=inp.value.trim();
-    const nextLen=Math.min(sp.raw.length,cur.length+1);
-    inp.value=sp.raw.slice(0,nextLen);
-    inp.focus();
+    const target=sp.raw.toLowerCase();
+    const cur=sp.keyText.toLowerCase();
+    let matchLen=0;
+    while(matchLen<cur.length&&matchLen<target.length&&cur[matchLen]===target[matchLen])matchLen++;
+    const nextLen=Math.min(target.length,matchLen+1);
+    sp.keyText=target.slice(0,nextLen);
+    beep(660,.06,"sine");
+    renderKeyDisplay();
   }
 }
 function submitSpellKeyboard(){
   const sp=L.curSpell;if(!sp||sp.done)return;
-  const inp=document.getElementById("spInput");
-  const val=inp.value.trim();
-  if(!val){toast("先输入单词再提交哦");return;}
+  const val=(sp.keyText||"").trim().replace(/\s+/g," ");
+  if(!val){toast("先点击下方字母键拼写哦");return;}
   const norm=s=>s.toLowerCase().replace(/\s+/g," ").trim();
-  const ok=(norm(val)===norm(sp.raw))||(val.replace(/[^a-zA-Z]/g,"").toLowerCase()===sp.raw.replace(/[^a-zA-Z]/g,"").toLowerCase());
+  const ok=(norm(val)===norm(sp.raw));
   handleSpellResult(ok,val);
+}
+function scheduleEbbinghaus(bookId, wordEn){
+  S.ebbinghaus[bookId]=S.ebbinghaus[bookId]||{};
+  const prev=S.ebbinghaus[bookId][wordEn]||{lv:0};
+  const days=7+Math.floor(Math.random()*4); // 隔 7~10 天再复习一轮
+  const now=Date.now();
+  S.ebbinghaus[bookId][wordEn]={lv:(prev.lv||0)+1,lastAt:now,nextAt:now+days*DAY_MS};
 }
 function handleSpellResult(ok,got){
   const sp=L.curSpell;sp.done=true;
@@ -1416,15 +1589,15 @@ function handleSpellResult(ok,got){
   if(ok&&!sp.peeked){
     beep(820,.14,"triangle");speak(sp.word.en);
     L.spellQueue.shift();L.spellPassed++;
-    // 标记本词已掌握
     S.masteredWords[S.book]=S.masteredWords[S.book]||{};
     S.masteredWords[S.book][sp.word.en]=1;
+    scheduleEbbinghaus(S.book,sp.word.en);
     const gain=addScore(20);
     S.pet.biscuit=(S.pet.biscuit||0)+1;L.roundBerries++;
     save();updatePetNumbers();
     floatPetReact("拼写完美！树果 🫐+1",true);
     rev.className="word-reveal show ok";
-    document.getElementById("spStatus").textContent="✅ 拼写完全正确！+"+gain+" 分 · 🫐 +1";
+    document.getElementById("spStatus").textContent="✅ 拼写完全正确！+"+gain+" 分 · 🫐 +1（已加入 7–10 天艾宾浩斯复习）";
     document.getElementById("spNextBtn").textContent="下一个 →";
     const go=()=>{clearTimeout(L.autoTimer);nextSpellWord();};
     document.getElementById("spNextBtn").onclick=go;
@@ -1432,7 +1605,7 @@ function handleSpellResult(ok,got){
   }else{
     beep(180,.2,"square");speak(sp.word.en);
     const cur=L.spellQueue.shift();
-    if(!sp.peeked)L.spellQueue.push(cur); else L.spellQueue.push(cur);
+    L.spellQueue.push(cur);
     rev.className="word-reveal show bad";
     document.getElementById("spStatus").textContent=sp.peeked?"💡 记住这个拼写，稍后再拼一次：":"❌ 拼写有误（你拼的是 "+got+"），记住正确拼写：";
     document.getElementById("spNextBtn").textContent="记住了，继续 →";
@@ -1931,8 +2104,11 @@ function wbAdvance(ok){
   save();
 }
 function endReview(){
-  const left=S.wrongBook.length;L=null;show("mistakes");
-  toast(left?("复习完成！错题本还有 "+left+" 题"):"🎉 全部掌握！错题本已清空");
+  const wasForced=L&&L.forcedWrong;
+  S.lastWrongReviewAt=Date.now();save();
+  const left=S.wrongBook.length;L=null;
+  show(wasForced?"home":"mistakes");
+  toast(wasForced?"🎉 3 天错题巩固完成！现在可以继续学新词啦":(left?("复习完成！错题本还有 "+left+" 题"):"🎉 全部掌握！错题本已清空"));
 }
 
 let wbTab="all";
@@ -2135,7 +2311,116 @@ document.getElementById("adoptConfirm").onclick=()=>{
   toast(first?("⚪ 领养成功！送你 2 颗树果，快喂喂 "+nm+" 吧！"):"已切换宝可梦伙伴！");
 };
 
-// ================= 音标实验室 =================
+// ================= 音标实验室（唯一解校验 + 动态口型图 + 字母高亮） =================
+// 口型图参数：lip(rx,ry 正视嘴唇开口), tongue(SVG路径), voiced(是否声带振动), tx/ty(发声微动方向)
+const MOUTH_CFG={
+  "iː":{rx:24,ry:5,t:"M54,70 Q72,46 96,56 Q102,74 96,94 L62,84 Z",v:1,tx:-2,ty:-2},
+  "ɪ":{rx:21,ry:8,t:"M54,72 Q73,53 96,60 Q102,76 96,94 L62,85 Z",v:1,tx:0,ty:-1},
+  "e":{rx:22,ry:11,t:"M54,76 Q74,60 96,64 Q102,78 96,94 L62,87 Z",v:1,tx:0,ty:1},
+  "æ":{rx:24,ry:16,t:"M54,82 Q74,70 96,70 Q102,82 96,94 L62,90 Z",v:1,tx:0,ty:3},
+  "ɑː":{rx:18,ry:16,t:"M56,84 Q78,76 98,74 Q103,84 96,94 L64,90 Z",v:1,tx:2,ty:2},
+  "ɒ":{rx:14,ry:13,t:"M58,82 Q80,72 98,68 Q103,82 96,94 L65,89 Z",v:1,tx:2,ty:1},
+  "ɔː":{rx:12,ry:10,t:"M58,78 Q80,62 98,60 Q103,78 96,94 L65,88 Z",v:1,tx:3,ty:-1},
+  "ʊ":{rx:12,ry:7,t:"M58,75 Q80,55 98,56 Q103,75 96,94 L65,87 Z",v:1,tx:2,ty:-2},
+  "uː":{rx:9,ry:6,t:"M58,74 Q82,48 98,52 Q103,74 96,94 L65,86 Z",v:1,tx:3,ty:-2},
+  "ʌ":{rx:18,ry:12,t:"M56,80 Q76,68 96,68 Q102,80 96,94 L64,89 Z",v:1,tx:0,ty:1},
+  "ɜː":{rx:18,ry:9,t:"M56,74 Q76,58 96,62 Q102,78 96,94 L64,87 Z",v:1,tx:0,ty:-1},
+  "ə":{rx:17,ry:9,t:"M56,76 Q76,63 96,65 Q102,79 96,94 L64,88 Z",v:1,tx:0,ty:0},
+  "eɪ":{rx:22,ry:9,t:"M54,74 Q73,54 96,60 Q102,76 96,94 L62,86 Z",v:1,tx:-4,ty:-4},
+  "aɪ":{rx:22,ry:14,t:"M54,80 Q74,64 96,64 Q102,79 96,94 L62,88 Z",v:1,tx:-4,ty:-5},
+  "ɔɪ":{rx:14,ry:11,t:"M56,78 Q78,60 98,60 Q102,78 96,94 L64,88 Z",v:1,tx:-5,ty:-4},
+  "aʊ":{rx:16,ry:13,t:"M56,80 Q78,64 98,64 Q102,80 96,94 L64,89 Z",v:1,tx:4,ty:-4},
+  "əʊ":{rx:13,ry:9,t:"M58,76 Q78,60 98,58 Q102,76 96,94 L64,88 Z",v:1,tx:4,ty:-3},
+  "ɪə":{rx:19,ry:9,t:"M54,74 Q74,56 96,62 Q102,76 96,94 L62,86 Z",v:1,tx:3,ty:3},
+  "eə":{rx:21,ry:11,t:"M54,76 Q74,61 96,64 Q102,78 96,94 L62,87 Z",v:1,tx:3,ty:2},
+  "ʊə":{rx:13,ry:8,t:"M58,75 Q78,57 98,58 Q102,76 96,94 L64,87 Z",v:1,tx:2,ty:3},
+  "p":{rx:20,ry:2,t:"M56,76 Q76,65 96,66 Q102,80 96,94 L64,88 Z",v:0,tx:-2,ty:0},
+  "b":{rx:20,ry:2,t:"M56,76 Q76,65 96,66 Q102,80 96,94 L64,88 Z",v:1,tx:-2,ty:0},
+  "t":{rx:18,ry:6,t:"M50,62 Q64,56 96,64 Q102,78 96,94 L62,86 Z",v:0,tx:-2,ty:3},
+  "d":{rx:18,ry:6,t:"M50,62 Q64,56 96,64 Q102,78 96,94 L62,86 Z",v:1,tx:-2,ty:3},
+  "k":{rx:18,ry:8,t:"M56,76 Q78,44 96,52 Q102,74 96,94 L64,88 Z",v:0,tx:0,ty:3},
+  "ɡ":{rx:18,ry:8,t:"M56,76 Q78,44 96,52 Q102,74 96,94 L64,88 Z",v:1,tx:0,ty:3},
+  "f":{rx:21,ry:4,t:"M56,76 Q76,64 96,66 Q102,80 96,94 L64,88 Z",v:0,tx:-2,ty:0},
+  "v":{rx:21,ry:4,t:"M56,76 Q76,64 96,66 Q102,80 96,94 L64,88 Z",v:1,tx:-2,ty:0},
+  "θ":{rx:20,ry:6,t:"M42,68 Q64,62 96,66 Q102,80 96,94 L60,86 Z",v:0,tx:-3,ty:0},
+  "ð":{rx:20,ry:6,t:"M42,68 Q64,62 96,66 Q102,80 96,94 L60,86 Z",v:1,tx:-3,ty:0},
+  "s":{rx:22,ry:5,t:"M50,65 Q68,58 96,64 Q102,78 96,94 L62,86 Z",v:0,tx:-1,ty:0},
+  "z":{rx:22,ry:5,t:"M50,65 Q68,58 96,64 Q102,78 96,94 L62,86 Z",v:1,tx:-1,ty:0},
+  "ʃ":{rx:13,ry:7,t:"M52,62 Q72,50 96,60 Q102,76 96,94 L62,86 Z",v:0,tx:-1,ty:-1},
+  "ʒ":{rx:13,ry:7,t:"M52,62 Q72,50 96,60 Q102,76 96,94 L62,86 Z",v:1,tx:-1,ty:-1},
+  "tʃ":{rx:14,ry:7,t:"M50,60 Q70,50 96,60 Q102,76 96,94 L62,86 Z",v:0,tx:-1,ty:2},
+  "dʒ":{rx:14,ry:7,t:"M50,60 Q70,50 96,60 Q102,76 96,94 L62,86 Z",v:1,tx:-1,ty:2},
+  "m":{rx:20,ry:2,t:"M56,76 Q76,65 96,66 Q102,80 96,94 L64,88 Z",v:1,tx:0,ty:0},
+  "n":{rx:18,ry:6,t:"M50,62 Q64,56 96,64 Q102,78 96,94 L62,86 Z",v:1,tx:0,ty:0},
+  "ŋ":{rx:18,ry:8,t:"M56,76 Q78,45 96,53 Q102,74 96,94 L64,88 Z",v:1,tx:0,ty:0},
+  "h":{rx:18,ry:10,t:"M56,78 Q76,66 96,68 Q102,80 96,94 L64,88 Z",v:0,tx:0,ty:1},
+  "l":{rx:19,ry:7,t:"M50,62 Q66,64 96,66 Q102,80 96,94 L62,87 Z",v:1,tx:0,ty:1},
+  "r":{rx:14,ry:8,t:"M56,64 Q66,52 96,62 Q102,78 96,94 L64,87 Z",v:1,tx:2,ty:-2},
+  "j":{rx:22,ry:6,t:"M54,70 Q72,48 96,58 Q102,76 96,94 L62,86 Z",v:1,tx:-2,ty:-2},
+  "w":{rx:9,ry:6,t:"M58,74 Q82,50 98,54 Q103,74 96,94 L65,86 Z",v:1,tx:3,ty:-2}
+};
+function renderMouthSVG(sym){
+  const key=(sym||"").replace(/\//g,"");
+  const c=MOUTH_CFG[key]||MOUTH_CFG["ə"];
+  const lipPath='M'+(74-c.rx)+',22 Q74,'+(22-c.ry)+' '+(74+c.rx)+',22 Q74,'+(22+c.ry)+' '+(74-c.rx)+',22 Z';
+  return '<div class="mouth-box" id="mouthBox" style="--tx:'+c.tx+'px;--ty:'+c.ty+'px">'+
+    '<svg class="mouth-svg" viewBox="0 0 130 124">'+
+      '<!-- 上方正视唇形 -->'+
+      '<g class="m-lips" style="transform-origin:74px 22px">'+
+        '<ellipse cx="74" cy="22" rx="'+(c.rx+3)+'" ry="'+(c.ry+3)+'" fill="#991b1b"/>'+
+        '<path d="'+lipPath+'" fill="#fff"/>'+
+      '</g>'+
+      '<!-- 侧面头部与口腔轮廓 -->'+
+      '<path d="M36,24 L20,48 Q16,54 24,56 L34,58 Q38,61 34,64 L44,64" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<path d="M44,74 L35,74 Q32,78 36,84 Q34,94 48,96 Q62,98 62,114" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>'+
+      '<!-- 上腭曲线 -->'+
+      '<path d="M49,60 Q72,42 104,60" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>'+
+      '<!-- 上下牙齿 -->'+
+      '<ellipse cx="46" cy="64" rx="2.6" ry="5" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>'+
+      '<ellipse cx="47" cy="76" rx="2.4" ry="4.5" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>'+
+      '<!-- 橙红色舌位 -->'+
+      '<path class="m-tongue" d="'+c.t+'" fill="#dc4c24" opacity=".92"/>'+
+      (c.v?'<circle cx="62" cy="108" r="5" fill="#ef4444" opacity=".85"/>':'')+
+    '</svg>'+
+    '<span class="voice-badge '+(c.v?"on":"off")+'">'+(c.v?"浊音·声带振动":"清音·不振动")+'</span>'+
+  '</div>';
+}
+
+// 精确切分音标字符串为标准音标 token（最长优先，杜绝一题多解）
+const ALL_PHON_TOKENS=PHONEMES.map(p=>p.sym.replace(/\//g,"")).sort((a,b)=>b.length-a.length);
+function extractIpaTokens(ipa){
+  let s=(ipa||"").replace(/[\/ˈˌ()r]/g,"").replace(/g/g,"ɡ").replace(/:/g,"ː");
+  const found=new Set();
+  let i=0;
+  while(i<s.length){
+    let matched=false;
+    for(const tk of ALL_PHON_TOKENS){
+      if(s.startsWith(tk,i)){found.add("/"+tk+"/");i+=tk.length;matched=true;break;}
+    }
+    if(!matched)i++;
+  }
+  return found;
+}
+
+// 常见字母组合高亮（帮助孩子把单词拼写与音标建立联系）
+const PHON_SPELL_PAT={
+  "iː":/(ee|ea|ie|e(?=[bcdfghjklmnpqrstvwxyz]e\b))/i,"ɪ":/(i|y)/i,"e":/(ea|e)/i,"æ":/(a)/i,"ɑː":/(ar|a)/i,
+  "ɒ":/(o|a)/i,"ɔː":/(or|aw|au|al|oo|ou|a)/i,"ʊ":/(oo|u|ou)/i,"uː":/(oo|ue|ew|ou|u)/i,"ʌ":/(u|o)/i,
+  "ɜː":/(ir|er|ur|ear|or)/i,"ə":/(er|or|ar|a|e|o|u)/i,"eɪ":/(ai|ay|a(?=[bcdfghjklmnpqrstvwxyz]e)|a)/i,
+  "aɪ":/(igh|ie|i|y)/i,"ɔɪ":/(oi|oy)/i,"aʊ":/(ou|ow)/i,"əʊ":/(oa|ow|o)/i,"ɪə":/(eer|ear|ere)/i,
+  "eə":/(air|ear|are|ere)/i,"ʊə":/(our|ure|oor)/i,"p":/(pp|p)/i,"b":/(bb|b)/i,"t":/(tt|t)/i,"d":/(dd|d)/i,
+  "k":/(ck|k|c)/i,"ɡ":/(gg|g)/i,"f":/(ph|gh|ff|f)/i,"v":/(v)/i,"θ":/(th)/i,"ð":/(th)/i,"s":/(ss|ce|ci|s|c)/i,
+  "z":/(zz|z|s)/i,"ʃ":/(sh|ti|ci|ce)/i,"ʒ":/(si|su|s)/i,"tʃ":/(tch|ch|tu|t)/i,"dʒ":/(dge|ge|gi|j|g)/i,
+  "m":/(mm|m)/i,"n":/(nn|kn|n)/i,"ŋ":/(ng|n)/i,"h":/(wh|h)/i,"l":/(ll|l)/i,"r":/(rr|wr|r)/i,"j":/(y|u|ew)/i,"w":/(wh|w)/i
+};
+function highlightWord(en,sym){
+  const key=(sym||"").replace(/\//g,"");
+  const pat=PHON_SPELL_PAT[key];
+  const safe=escHtml(en);
+  if(!pat)return safe;
+  return safe.replace(pat,'<span class="ph-hl">$1</span>');
+}
+
 let pTab="all",pSel=null,pQuiz=null;
 function isMastered(p){return (S.phonics.n[p.sym]||0)>=2;}
 function renderPhonics(){
@@ -2149,23 +2434,52 @@ function renderPhonics(){
 }
 function openPhon(sym,keep){
   pSel=sym;const p=PHONEMES.find(x=>x.sym===sym);if(!p)return;
-  const pool=PHONEMES.flatMap(x=>x.exs);
-  const pickD=(ans,arr,n)=>shuffle(arr.filter(x=>x!==ans)).slice(0,n);
-  const w=rnd(p.exs);
+  // 构建干净的单词池（合并当前课本单词 + 音标示例词，排除长短语）
+  const allPool=bookWords().concat(PHONEMES.flatMap(x=>x.exs)).filter(w=>w.ipa&&w.en&&!w.en.includes(" "));
+  const cleanExs=p.exs.filter(e=>!e.en.includes(" "));
+  const w=rnd(cleanExs.length?cleanExs:p.exs);
+  const wTokens=extractIpaTokens(w.ipa);
+  wTokens.add(p.sym);
+
   const modes=["pick","target","listen"];
   const mode=rnd(modes);
   let opts=[],right="",qText="";
-  if(mode==="pick"){qText="下面哪个单词含有 "+p.sym+" 这个音？";right=w.en;opts=shuffle([right].concat(pickD(right,pool.map(x=>x.en).filter(x=>!x.includes(" ")),3)));}
-  else if(mode==="target"){qText="单词 "+w.en+"（"+w.cn+"）中含有的音标是哪一个？";right=p.sym;opts=shuffle([right].concat(pickD(right,PHONEMES.map(x=>x.sym),3)));}
-  else{qText="听发音，这个单词含有的音标是哪一个？";right=p.sym;opts=shuffle([right].concat(pickD(right,PHONEMES.map(x=>x.sym),3)));}
+  if(mode==="pick"){
+    qText="下面哪个单词含有 "+p.sym+" 这个音？（唯一答案）";
+    right=w.en;
+    // 严格排除所有 ipa 里同样含有 p.sym 的词
+    const dist=[];
+    for(const cand of shuffle(allPool)){
+      if(cand.en===right||dist.includes(cand.en))continue;
+      if(!extractIpaTokens(cand.ipa).has(p.sym)){
+        dist.push(cand.en);
+        if(dist.length>=3)break;
+      }
+    }
+    opts=shuffle([right].concat(dist));
+  }else{
+    qText=mode==="target"
+      ?("单词 "+w.en+"（"+w.cn+"）中含有下面哪个音标？（唯一答案）")
+      :"听发音，这个单词中含有下面哪个音标？（唯一答案）";
+    right=p.sym;
+    // 严格排除目标单词 ipa 中包含的其他所有音标，彻底杜绝多解
+    const distSyms=shuffle(PHONEMES.map(x=>x.sym).filter(s=>!wTokens.has(s))).slice(0,3);
+    opts=shuffle([right].concat(distSyms));
+  }
   pQuiz={p,opts,right,w};
   const box=document.getElementById("phonDetail");box.style.display="block";
-  box.innerHTML='<div class="pd-top"><div class="pd-sym">'+p.sym+'</div><div class="pd-info"><h3>'+p.ex+' '+p.exIpa+'</h3><p>'+p.tip+'</p><p class="note">掌握进度：'+Math.min(2,S.phonics.n[p.sym]||0)+' / 2</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="playPhonSound">🔊 听标准音标</button><button class="btn ghost" id="playPhon">听示例词</button></div></div>'+
-    '<div class="ph-exs">'+p.exs.slice(0,5).map(e=>'<span class="ph-ex">'+e.en+' <small>'+e.ipa+'</small></span>').join("")+'</div>'+
+  box.innerHTML=
+    '<div class="pd-top"><div class="pd-sym">'+p.sym+'</div><div class="pd-info"><h3>'+highlightWord(p.ex,p.sym)+' <small style="color:var(--muted)">'+p.exIpa+'</small></h3><p>'+p.tip+'</p><p class="note">掌握进度：'+Math.min(2,S.phonics.n[p.sym]||0)+' / 2</p></div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="playPhonSound">🔊 听标准音标</button><button class="btn ghost" id="playPhon">听示例词</button></div></div>'+
+    '<div class="phon-visual-row">'+renderMouthSVG(p.sym)+'<div style="flex:1;min-width:170px"><div style="font-size:13px;font-weight:800;margin-bottom:4px">发音口型与示例词（红字发 '+p.sym+'）</div><div class="ph-exs">'+
+      p.exs.slice(0,5).map(e=>'<button type="button" class="ph-ex" data-say="'+escHtml(e.en)+'">'+highlightWord(e.en,p.sym)+' <small>'+e.ipa+'</small></button>').join("")+
+    '</div></div></div>'+
     '<div class="note" style="margin-top:12px;font-weight:700;color:var(--ink)">'+qText+'</div>'+
-    '<div class="quiz-options" id="phonOpts">'+opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="k">'+String.fromCharCode(65+i)+'</span><span>'+o+'</span></button>').join("")+'</div><div class="note" id="phonFeedback" style="margin-top:8px;font-weight:700"></div>';
+    '<div class="quiz-options" id="phonOpts">'+opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="k">'+String.fromCharCode(65+i)+'</span><span>'+o+'</span></button>').join("")+'</div>'+
+    '<div class="note" id="phonFeedback" style="margin-top:8px;font-weight:700"></div>';
   document.getElementById("playPhonSound").onclick=()=>speakPhonSound(p.sym);
   document.getElementById("playPhon").onclick=()=>speak(p.ex);
+  box.querySelectorAll(".ph-ex[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));
   if(mode==="listen")speak(w.en);
   document.querySelectorAll("#phonOpts .opt").forEach(b=>b.onclick=()=>answerPhon(+b.dataset.i));
   if(!keep)box.scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -2176,11 +2490,11 @@ function answerPhon(i){
   S.phonics.attempts++;
   if(val===pQuiz.right){
     S.phonics.correct++;S.phonics.n[pQuiz.p.sym]=(S.phonics.n[pQuiz.p.sym]||0)+1;save();beep(780,.13);
-    fb.style.color="var(--green)";fb.textContent="✅ 答对了！（"+pQuiz.w.en+" = "+pQuiz.w.cn+"）";
+    fb.style.color="var(--green)";fb.textContent="✅ 答对了！（"+pQuiz.w.en+" "+pQuiz.w.ipa+" = "+pQuiz.w.cn+"）";
     document.querySelectorAll("#phonOpts .opt")[i].classList.add("ok");
-    setTimeout(()=>renderPhonics(),1000);
+    setTimeout(()=>renderPhonics(),1050);
   }else{
-    beep(180,.2,"square");fb.style.color="var(--red)";fb.textContent="❌ 再想想，可点上方按钮重听。";
+    beep(180,.2,"square");fb.style.color="var(--red)";fb.textContent="❌ 再想想，点上方「听标准音标」或「听示例词」对照。";
     document.querySelectorAll("#phonOpts .opt")[i].classList.add("no");
   }
 }
@@ -2341,8 +2655,15 @@ document.getElementById("spHintBtn").onclick=spellHintLetter;
 document.getElementById("spKeyHintBtn").onclick=spellHintLetter;
 document.getElementById("spShowAnsBtn").onclick=()=>{if(L&&L.curSpell&&!L.curSpell.done){L.curSpell.peeked=true;handleSpellResult(false,"");}};
 document.getElementById("spKeyShowBtn").onclick=()=>{if(L&&L.curSpell&&!L.curSpell.done){L.curSpell.peeked=true;handleSpellResult(false,"");}};
-document.getElementById("spSubmitBtn").onclick=submitSpellKeyboard;
-document.getElementById("spInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitSpellKeyboard();}});
+document.addEventListener("keydown",e=>{
+  if(!L||L.phase!=="spell"||L.spellMode!=="key"||!L.curSpell||L.curSpell.done)return;
+  if(!document.getElementById("learn").classList.contains("active"))return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^[a-zA-Z]$/.test(e.key)){e.preventDefault();vkbPress(e.key.toLowerCase());}
+  else if(e.key==="-"||e.key===" "){e.preventDefault();vkbPress(e.key);}
+  else if(e.key==="Backspace"){e.preventDefault();vkbPress("DEL");}
+  else if(e.key==="Enter"){e.preventDefault();vkbPress("OK");}
+});
 document.getElementById("sumNextRound").onclick=()=>startRound(false);
 document.getElementById("sumPlayGame").onclick=()=>{miniReturnTarget="summary";openPickMiniModal(true);};
 document.getElementById("sumReport").onclick=()=>document.getElementById("toReport").click();
@@ -2401,6 +2722,27 @@ document.getElementById("soundBtn").textContent="声音："+(S.settings.sound?"�
 document.addEventListener("touchend",unlockAll,{once:true,passive:true});
 document.addEventListener("pointerdown",unlockAll,{once:true});
 document.addEventListener("click",unlockAll,{once:true});
+
+// 切回前台时强制重启宝可梦 GIF 动图与 CSS 动画（修复安卓/苹果后台休眠冻结定格）
+function wakeUpPets(){
+  const p=S.pet;if(!p||!p.adopted)return;
+  const info=pokeInfo(p.type,p.lv),sid=String(info.cur.id);
+  ["fpImg","homePetImg"].forEach(id=>{
+    const oldEl=document.getElementById(id);if(!oldEl||!oldEl.parentNode)return;
+    const neo=oldEl.cloneNode(false);
+    neo.dataset.loadedId="";
+    oldEl.parentNode.replaceChild(neo,oldEl);
+    setPokeImg(neo,sid);
+  });
+  ["fpBody","petImgWrap"].forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    el.style.animation="none";void el.offsetWidth;el.style.animation="";
+  });
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wakeUpPets();});
+window.addEventListener("pageshow",e=>{if(e.persisted)wakeUpPets();});
+window.addEventListener("focus",()=>wakeUpPets());
+
 renderKeypad();
 loadBookScript(S.book,()=>renderHome());
 if(/MicroMessenger/i.test(navigator.userAgent||"")){
