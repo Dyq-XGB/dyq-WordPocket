@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>英语贪吃蛇 · 六年级上册</title>
+<title>英语贪吃蛇 · 人教版 3–9 年级宝可梦版</title>
 <style>
+
 :root{
   --bg:#f4f7fb; --card:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#e5e9f0;
   --blue:#185fa5; --blue2:#378add; --blueBg:#e6f1fb;
@@ -240,6 +241,151 @@ canvas{display:block;width:100%;height:auto;border-radius:11px;background:#f8faf
   .dpad button{font-size:23px;border-radius:11px}
   .controls{padding:12px 8px}
 }
+
+/* ===== 升级样式：按单元勾选 / 宠物模块 / 弹窗 / 手机竖屏切换 ===== */
+.book-switch-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 16px}
+.book-pill{padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:600;color:var(--muted);transition:.15s}
+.book-pill.on{background:var(--blueBg);border-color:var(--blue);color:var(--blue)}
+.unit-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 10px;flex-wrap:wrap}
+.unit-head .section-title{margin:0}
+.unit-ops{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.unit-ops button{padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:12px;color:var(--blue);font-weight:600}
+.unit-chip{position:relative;cursor:pointer;transition:.15s;user-select:none;text-align:left;opacity:.58}
+.unit-chip.selected{opacity:1;border-color:var(--blue2);background:#f3f8fe}
+.unit-chip .u-chk{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:1.5px solid #cbd5e1;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:#fff}
+.unit-chip.selected .u-chk{background:var(--blue);border-color:var(--blue)}
+.right-col{display:flex;flex-direction:column;gap:14px}
+/* 宠物小窝卡片 */
+.pet-card{background:linear-gradient(145deg,#fffdf5,#f4f9ff);border:1.5px solid #dbe7f5;border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.pet-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pet-name-wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pet-name{font-size:17px;font-weight:800;color:var(--ink)}
+.pet-lv{padding:2px 8px;border-radius:999px;background:var(--purpleBg);color:var(--purple);font-size:12px;font-weight:800}
+.pet-stage-tag{padding:2px 8px;border-radius:999px;background:var(--amberBg);color:var(--amber);font-size:11px;font-weight:700}
+.pet-stage{display:flex;align-items:center;justify-content:center;height:126px;position:relative;cursor:pointer;user-select:none}
+.pet-svg-wrap{width:116px;height:116px;display:grid;place-items:center;animation:petFloat 2.6s ease-in-out infinite}
+.pet-svg-wrap.egg{animation:eggWobble 2.2s ease-in-out infinite}
+.pet-svg-wrap.jump{animation:petJump .48s ease}
+@keyframes petFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes eggWobble{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+@keyframes petJump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-18px) scale(1.08)}70%{transform:translateY(-4px) scale(.96)}100%{transform:translateY(0) scale(1)}}
+.pet-pop{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-size:14px;font-weight:800;color:var(--green);pointer-events:none;animation:petPopUp .85s ease-out forwards;white-space:nowrap}
+@keyframes petPopUp{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}25%{opacity:1;transform:translate(-50%,-4px) scale(1.08)}100%{opacity:0;transform:translate(-50%,-28px) scale(1)}}
+.pet-exp-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.pet-bar{height:8px;border-radius:999px;background:#e2eaf4;overflow:hidden;margin:4px 0 12px}
+.pet-bar i{display:block;height:100%;background:linear-gradient(90deg,#639922,#8cc63f);border-radius:999px;transition:width .35s}
+.pet-feed-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.feed-btn{min-height:40px;padding:6px 10px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;transition:.12s}
+.feed-btn:active{transform:scale(.96)}
+.feed-btn.biscuit{border-color:#f0dcbb;background:#fffbf2;color:#854f0b}
+.feed-btn.meat{border-color:#f0cccc;background:#fff5f5;color:#a32d2d}
+.feed-btn:disabled{opacity:.45;cursor:not-allowed}
+.pet-adopt-empty{text-align:center;padding:12px 6px}
+.pet-adopt-empty p{margin:6px 0 12px;font-size:13px;color:var(--muted)}
+.pet-mini-actions{display:flex;gap:6px;margin-top:8px;justify-content:flex-end}
+.pet-mini-actions button{font-size:12px;color:var(--muted);padding:3px 8px;border-radius:8px;border:1px solid var(--line);background:#fff}
+/* 通用弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-mask.show{display:flex}
+.modal-box{background:#fff;border-radius:18px;max-width:440px;width:100%;max-height:88vh;overflow-y:auto;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.22);position:relative}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.modal-head h3{margin:0;font-size:18px}
+.modal-close{width:32px;height:32px;border-radius:8px;background:#f1f5f9;font-size:18px;display:grid;place-items:center;color:var(--muted)}
+.adopt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.adopt-opt{border:2px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;background:#fbfcfe;transition:.15s}
+.adopt-opt.on{border-color:var(--blue);background:var(--blueBg)}
+.adopt-opt .a-name{font-size:14px;font-weight:700;margin-top:4px}
+.adopt-opt .a-desc{font-size:11px;color:var(--muted)}
+.code-area{width:100%;min-height:84px;padding:10px;border:1.5px solid var(--line);border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;resize:vertical;word-break:break-all;background:#f8fafc}
+/* 自选小游戏弹层 */
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.pick-card{border:1.5px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;background:#fbfcfe;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pick-card:hover,.pick-card:active{border-color:var(--blue);background:var(--blueBg);transform:translateY(-2px)}
+.pick-ico{font-size:30px;line-height:1}
+.pick-name{font-size:14px;font-weight:700;color:var(--ink)}
+.pick-sub{font-size:11px;color:var(--muted)}
+/* 战报预览 */
+.report-img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;margin:10px 0}
+/* 手机竖屏答题/游戏自动切换 */
+.mobile-game-bar{display:none;gap:8px;margin-top:6px}
+.mobile-game-bar .btn{flex:1;min-height:40px;font-size:13px}
+@media(max-width:900px){
+  #game.mode-answer .arena-card{display:none!important}
+  #game.mode-answer .controls{display:none!important}
+  #game.mode-answer .mobile-game-bar{display:flex}
+  #game.mode-play .q-card{display:none!important}
+  #game.mode-play .mobile-game-bar{display:none!important}
+  #game.mode-play.mini-dom .controls{display:none!important}
+  #game.mode-play.mini-snake .game-wrap{display:flex;flex-direction:column}
+  #game.mode-play.mini-snake .game-side{display:contents}
+  #game.mode-play.mini-snake .hud{order:1}
+  #game.mode-play.mini-snake .reward-bar{order:2}
+  #game.mode-play.mini-snake .arena-card{order:3}
+  #game.mode-play.mini-snake .controls{order:4;margin-top:2px}
+}
+
+
+
+/* ===== V2 升级样式：3-9年级联动 / 宝可梦图鉴 / 悬浮桌宠与食物 / 真打地鼠 ===== */
+.grade-bar{display:flex;flex-wrap:wrap;gap:7px;margin:-4px 0 14px}
+.grade-chip{padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:700;color:var(--muted);transition:.15s}
+.grade-chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(24,95,165,.22)}
+.grade-chip.loading{opacity:.6;pointer-events:none}
+.poke-img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(15,23,42,.18));transition:transform .25s,filter .25s;user-select:none;-webkit-user-drag:none}
+.poke-img.evo-flash{animation:evoFlash .9s ease}
+@keyframes evoFlash{0%{filter:brightness(1) drop-shadow(0 0 0 #fff);transform:scale(1)}35%{filter:brightness(3.5) drop-shadow(0 0 24px #fbbf24);transform:scale(1.22)}65%{filter:brightness(2.5) drop-shadow(0 0 18px #fff);transform:scale(.92)}100%{filter:brightness(1) drop-shadow(0 6px 10px rgba(15,23,42,.18));transform:scale(1)}}
+.evo-chain{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 10px;font-size:11.5px;color:var(--muted)}
+.evo-node{padding:2px 7px;border-radius:999px;background:#eef2f7;color:var(--muted);font-weight:600}
+.evo-node.now{background:var(--purpleBg);color:var(--purple);border:1px solid #c7c3f4}
+.adopt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+@media(max-width:460px){.adopt-grid{grid-template-columns:repeat(2,1fr)}}
+.adopt-opt img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto}
+/* 悬浮宝可梦桌宠 + 身边食物 */
+.float-pet-wrap{position:fixed;right:14px;bottom:18px;z-index:55;touch-action:none;user-select:none;display:flex;flex-direction:column;align-items:center}
+.float-pet-wrap.minimized .fp-body,.float-pet-wrap.minimized .fp-foods,.float-pet-wrap.minimized .fp-bubble,.float-pet-wrap.minimized .fp-toggle{display:none!important}
+.fp-mini-ball{display:none;width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#ef4444 46%,#1f2937 46%,#1f2937 54%,#fff 54%);border:3px solid #1f2937;box-shadow:0 6px 18px rgba(0,0,0,.22);position:relative;cursor:pointer}
+.fp-mini-ball::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #1f2937}
+.float-pet-wrap.minimized .fp-mini-ball{display:block}
+.fp-stage{position:relative;width:118px;height:118px;display:flex;align-items:center;justify-content:center}
+.float-pet-wrap.minimized .fp-stage{display:none}
+.fp-body{position:relative;width:88px;height:88px;display:grid;place-items:center;cursor:grab;animation:petFloat 2.8s ease-in-out infinite}
+.fp-body.jump{animation:petJump .48s ease}
+.fp-body img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2));pointer-events:none}
+.fp-lv-pill{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);background:rgba(31,41,55,.86);color:#fff;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.fp-toggle{position:absolute;top:-2px;right:-2px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid var(--line);color:var(--muted);font-size:12px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.1);z-index:3}
+.fp-foods{position:absolute;inset:0;pointer-events:none}
+.fp-food{position:absolute;pointer-events:auto;min-width:44px;height:28px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.95);border:1.5px solid #f0dcbb;box-shadow:0 3px 10px rgba(0,0,0,.12);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:transform .15s,opacity .15s}
+.fp-food:active{transform:scale(.88)}
+.fp-food.berry{left:-16px;bottom:8px;color:#534ab7;border-color:#d8d5f7}
+.fp-food.candy{left:-18px;top:10px;color:#a32d2d;border-color:#f3c6c6}
+.fp-food.empty{opacity:.45}
+.fp-bubble{position:absolute;bottom:112px;right:4px;background:#1f2937;color:#fff;font-size:12px;font-weight:600;padding:6px 11px;border-radius:12px 12px 2px 12px;max-width:185px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.2);opacity:0;transform:translateY(6px);transition:.22s;pointer-events:none}
+.fp-bubble.show{opacity:1;transform:translateY(0)}
+.fp-heart{position:absolute;top:10px;left:50%;font-size:18px;pointer-events:none;animation:petPopUp .9s ease-out forwards}
+/* 真·打地鼠（绿草地 + 泥土洞 + 地鼠顶单词牌 + 木锤） */
+.mg-whack-v2{position:relative;width:100%;max-width:480px;height:360px;background:linear-gradient(180deg,#8fd16a 0%,#68b647 55%,#539c36 100%);border:3px solid #427d29;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;padding:18px 14px 14px;box-shadow:inset 0 8px 18px rgba(255,255,255,.25)}
+.mg-hole-v2{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.mg-dirt-back{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:86%;height:26px;border-radius:50%;background:#3e2715;box-shadow:inset 0 5px 8px rgba(0,0,0,.6);z-index:1}
+.mg-dirt-front{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:94%;height:18px;border-radius:50% 50% 40% 40%;background:linear-gradient(180deg,#8c5a32,#653e1f);border-top:2px solid #a87246;z-index:4;pointer-events:none}
+.mg-mole-v2{position:absolute;bottom:8px;left:50%;transform:translateX(-50%) translateY(108%);width:92%;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .16s cubic-bezier(.22,1.28,.36,1);z-index:2;cursor:pointer}
+.mg-mole-v2.up{transform:translateX(-50%) translateY(0)}
+.mg-mole-v2.whacked{transform:translateX(-50%) translateY(18%) scaleY(.82)}
+.mg-board{background:#fff8e6;border:2px solid #8c5a32;border-radius:8px;padding:2px 6px;font-size:13px;font-weight:800;color:#1f2937;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.18);margin-bottom:-4px;z-index:3}
+.mg-mole-v2.good .mg-board{background:var(--greenBg);border-color:var(--green2);color:var(--green)}
+.mg-mole-v2.bad .mg-board{background:var(--redBg);border-color:#d66;color:var(--red)}
+.mg-mole-svg{width:62px;height:52px;display:block;pointer-events:none}
+.mg-hammer{position:absolute;top:-6px;right:2px;font-size:30px;z-index:6;pointer-events:none;animation:hammerHit .32s ease-out forwards}
+@keyframes hammerHit{0%{transform:rotate(35deg) scale(1.2);opacity:1}45%{transform:rotate(-40deg) scale(1);opacity:1}100%{transform:rotate(-20deg) scale(.85);opacity:0}}
+.mg-timer-row{width:100%;max-width:480px;display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.mg-timer-bar{flex:1;height:10px;border-radius:999px;background:#dbe6f2;overflow:hidden}
+.mg-timer-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#639922,#ef9f27);border-radius:999px;transition:width .1s linear}
+@media(max-width:560px){
+  .mg-whack-v2{height:310px;padding:14px 8px 10px;gap:6px}
+  .mg-board{font-size:12px;padding:2px 4px}
+  .mg-mole-svg{width:54px;height:46px}
+  .float-pet-wrap{right:8px;bottom:12px}
+}
+
 </style>
 </head>
 <body>
@@ -252,36 +398,49 @@ canvas{display:block;width:100%;height:auto;border-radius:11px;background:#f8faf
   <section id="home" class="screen active">
     <div class="home-hero">
       <div class="hero-main">
-        <h1>边玩边记，答对才能吃</h1>
-        <p>人教版 PEP 六年级上册 · 先答题，再操控小蛇吃掉正确答案。</p>
+        <h1>边玩边记，养大你的宝可梦</h1>
+        <p>人教版新版 3–9 年级全套词库 · 先选年级再选单元，答对 3 题解锁自选小游戏！</p>
+        <div class="section-title" style="margin:6px 0 8px">第一步：选择年级与册次</div>
+        <div class="grade-bar" id="gradeBar"></div>
         <div class="home-actions">
           <button class="btn primary" id="startBtn">开始闯关</button>
+          <button class="btn green" id="toReport">今日战报</button>
           <button class="btn ghost" id="toPhonics">音标实验室</button>
           <button class="btn ghost" id="toMistakes">错题本<span class="wb-badge" id="wbBadge" style="display:none">0</span></button>
+          <button class="btn ghost" id="toSync">存档码</button>
           <button class="btn ghost" id="toParent">家长端</button>
         </div>
         <div class="rank-select">
           <div class="rank-select-label">段位自选（仅改难度，不影响分数）</div>
           <div class="rank-select-row" id="rankSelectRow"></div>
         </div>
-        <div class="section-title">本册单元</div>
+        <div class="unit-head">
+          <div class="section-title">第二步：勾选闯关单元</div>
+          <div class="unit-ops">
+            <span id="unitSelInfo">已选全部</span>
+            <button type="button" id="unitAllBtn">全选</button>
+          </div>
+        </div>
         <div class="unit-grid" id="homeUnits"></div>
       </div>
-      <div class="rank-card">
-        <div><div class="rank-badge" id="homeRank">青铜</div><div class="rank-sub" id="homeRankSub">距离下一阶段还有 150 分</div>
-          <div class="bar"><i id="homeBar" style="width:0%"></i></div>
-          <div class="note" id="scoreLine">累计得分 0</div>
-        </div>
-        <div class="mini-stats">
-          <div class="mini"><b id="miniAcc">—</b><span>答题正确率</span></div>
-          <div class="mini"><b id="miniPhon">0/44</b><span>音标已掌握</span></div>
-          <div class="mini"><b id="miniQ">0</b><span>累计答题</span></div>
-          <div class="mini"><b id="miniBest">青铜</b><span>历史段位</span></div>
+      <div class="right-col">
+        <div class="pet-card" id="petCard"></div>
+        <div class="rank-card">
+          <div><div class="rank-badge" id="homeRank">青铜</div><div class="rank-sub" id="homeRankSub">距离下一阶段还有 150 分</div>
+            <div class="bar"><i id="homeBar" style="width:0%"></i></div>
+            <div class="note" id="scoreLine">累计得分 0</div>
+          </div>
+          <div class="mini-stats">
+            <div class="mini"><b id="miniAcc">—</b><span>答题正确率</span></div>
+            <div class="mini"><b id="miniPhon">0/44</b><span>音标已掌握</span></div>
+            <div class="mini"><b id="miniQ">0</b><span>累计答题</span></div>
+            <div class="mini"><b id="miniBest">青铜</b><span>历史段位</span></div>
+          </div>
         </div>
       </div>
     </div>
     <div class="card" style="margin-top:16px">
-      <div class="note" id="bookNote">教材版本：2026 新版 PEP（三年级起点）六年级上册。若与课本不一致，可在家长端切换为经典版。</div>
+      <div class="note" id="bookNote">当前词库：加载中… 学习记录与宝可梦进度自动保存在本机，换设备可通过「存档码」一键搬家。</div>
     </div>
   </section>
 
@@ -289,15 +448,19 @@ canvas{display:block;width:100%;height:auto;border-radius:11px;background:#f8faf
     <div class="game-wrap">
       <div class="game-side">
         <div class="hud"><span>段位 <b id="hudRank">青铜</b></span><span>得分 <b id="hudScore">0</b></span><span>连对 <b id="hudCombo">0</b></span><span class="hearts" id="hudHearts">生命 3/3</span></div>
-        <div class="reward-bar" id="rewardBar"><span class="reward-label">奖励进度</span><span class="reward-track"><i id="rewardFill"></i></span><span class="reward-text" id="rewardText">再答对 5 题解锁小游戏</span></div>
+        <div class="reward-bar" id="rewardBar"><span class="reward-label">奖励进度</span><span class="reward-track"><i id="rewardFill"></i></span><span class="reward-text" id="rewardText">再答对 3 题解锁小游戏</span></div>
         <div class="q-card">
           <div class="q-meta"><span id="qUnit">Unit 1</span><span id="qType">中译英</span></div>
           <div class="q-rule" id="qRule" style="display:none"></div>
           <div class="q-text" id="qText">—</div>
-          <div class="q-sub" id="qSub">点一个答案，然后操控小蛇吃掉它</div>
+          <div class="q-sub" id="qSub">点一个答案，答对赚树果喂宝可梦！</div>
           <div class="listen-row" id="listenRow" style="display:none"><button class="btn ghost" id="replayBtn">再听一次</button></div>
           <div class="options" id="options"></div>
           <div class="feedback" id="feedback"></div>
+        </div>
+        <div class="mobile-game-bar">
+          <button class="btn ghost" id="mRestartBtn">重新开始</button>
+          <button class="btn ghost" id="mQuitBtn">返回首页</button>
         </div>
         <div class="controls">
           <div class="dpad">
@@ -325,7 +488,7 @@ canvas{display:block;width:100%;height:auto;border-radius:11px;background:#f8faf
           <span><i style="background:#eaf3de;border:2px solid #639922"></i>正确答案</span>
           <span><i style="background:#fff;border:1.5px solid #ccd3dc"></i>干扰答案</span>
           <span><i style="background:#5f5e5a"></i>障碍物</span>
-          <span>平板可直接滑动屏幕控制方向</span>
+          <span>手机/平板可直接滑动屏幕控制方向</span>
         </div>
         <div class="legend" id="miniLegend" style="display:none"></div>
       </div>
@@ -335,7 +498,7 @@ canvas{display:block;width:100%;height:auto;border-radius:11px;background:#f8faf
   <section id="phonics" class="screen">
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div><h2 style="margin:0;font-size:20px">音标实验室</h2><div class="note">每个音标答对 2 次即算掌握。点一个音标开始练习。</div></div>
+        <div><h2 style="margin:0;font-size:20px">音标实验室</h2><div class="note">标准真人音标发音 · 每个音标答对 2 次即算掌握。点一个音标开始练习。</div></div>
         <button class="btn ghost" id="phonBack">返回首页</button>
       </div>
       <div class="bar" style="max-width:420px"><i id="phonBar" style="width:0%;background:#639922"></i></div>
@@ -349,7 +512,7 @@ canvas{display:block;width:100%;height:auto;border-radius:11px;background:#f8faf
   <section id="mistakes" class="screen">
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div><h2 style="margin:0;font-size:20px">错题本</h2><div class="note">做错的题会自动收进来；复习时连续答对 2 次即算掌握，自动移出。</div></div>
+        <div><h2 style="margin:0;font-size:20px">错题本</h2><div class="note">做错的题会自动收进来；复习时连续答对 2 次即算掌握，自动移出并奖励宝可梦 🍬×3。</div></div>
         <button class="btn ghost" id="wbBack">返回首页</button>
       </div>
       <div class="wb-sum" id="wbSum"></div>
@@ -365,7 +528,7 @@ canvas{display:block;width:100%;height:auto;border-radius:11px;background:#f8faf
   <section id="parentGate" class="screen">
     <div class="card gate">
       <h2 style="margin:0">家长端</h2>
-      <div class="note">默认密码 1234，进入后可修改</div>
+      <div class="note">请输入 4 位家长密码</div>
       <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
       <div class="keypad" id="keypad"></div>
       <div style="margin-top:16px"><button class="btn ghost" id="gateBack">返回</button></div>
@@ -384,7 +547,7 @@ canvas{display:block;width:100%;height:auto;border-radius:11px;background:#f8faf
       <div class="stat"><b id="stPhon">0/44</b><span>音标掌握</span></div>
     </div>
     <div class="two-col" style="margin-top:16px">
-      <div class="card"><h3 style="margin:0 0 8px;font-size:15px">各单元正确率</h3><div id="unitStats"></div></div>
+      <div class="card"><h3 style="margin:0 0 8px;font-size:15px">当前册次各单元正确率</h3><div id="unitStats"></div></div>
       <div class="card"><h3 style="margin:0 0 8px;font-size:15px">易错词（最近累积）</h3><div class="wrong-list" id="wrongStats"></div><p class="note" id="wrongEmpty">暂无记录，先玩几局吧。</p></div>
     </div>
     <div class="card" style="margin-top:16px">
@@ -402,10 +565,9 @@ canvas{display:block;width:100%;height:auto;border-radius:11px;background:#f8faf
     </div>
     <div class="card" style="margin-top:16px">
       <h3 style="margin:0 0 8px;font-size:15px">设置</h3>
-      <div class="settings-row"><span>题库版本</span><span><select id="bookSelect" style="padding:8px;border:1px solid var(--line);border-radius:8px"><option value="new">2026 新版 PEP（六上）</option><option value="old">经典版 PEP（六上）</option></select></span></div>
       <div class="settings-row"><span>蛇移动速度</span><span><select id="speedSelect" style="padding:8px;border:1px solid var(--line);border-radius:8px"><option value="1">标准</option><option value="0.8">慢一点</option><option value="1.2">快一点</option></select></span></div>
-      <div class="settings-row"><span>发音口音</span><span><select id="accentSelect" style="padding:8px;border:1px solid var(--line);border-radius:8px"><option value="us">美式</option><option value="uk">英式</option></select></span></div>
-      <div class="note" style="margin-top:8px">发音使用在线词典接口（美式/英式可切换，需要联网）；设备支持英语语音时优先使用自带语音。断网时无法发音。标准读音以课本配套音频为准。</div>
+      <div class="settings-row"><span>单词发音口音</span><span><select id="accentSelect" style="padding:8px;border:1px solid var(--line);border-radius:8px"><option value="us">美式</option><option value="uk">英式</option></select></span></div>
+      <div class="note" style="margin-top:8px">音标实验室优先播放本地标准真人音标 MP3（./audio/phonics/），单词发音使用在线词典接口。</div>
     </div>
     <div class="card" style="margin-top:16px">
       <h3 style="margin:0 0 8px;font-size:15px">最近答题记录</h3>
@@ -414,6 +576,73 @@ canvas{display:block;width:100%;height:auto;border-radius:11px;background:#f8faf
   </section>
 </div>
 <audio id="audioPlayer" preload="auto" style="display:none"></audio>
+
+<!-- 悬浮宝可梦桌宠 + 身边食物 -->
+<div class="float-pet-wrap" id="floatPet" style="display:none">
+  <button type="button" class="fp-mini-ball" id="fpExpandBtn" title="唤出宝可梦"></button>
+  <div class="fp-bubble" id="fpBubble"></div>
+  <div class="fp-stage">
+    <button type="button" class="fp-toggle" id="fpCollapseBtn" title="收进精灵球">–</button>
+    <div class="fp-foods">
+      <button type="button" class="fp-food candy" id="fpCandyBtn" title="点击喂神奇糖果 (+30经验)">🍬<span id="fpCandyNum">0</span></button>
+      <button type="button" class="fp-food berry" id="fpBerryBtn" title="点击喂树果 (+10经验)">🫐<span id="fpBerryNum">0</span></button>
+    </div>
+    <div class="fp-body" id="fpBody">
+      <img id="fpImg" alt="宝可梦">
+      <span class="fp-lv-pill" id="fpLv">Lv.1</span>
+    </div>
+  </div>
+</div>
+
+<!-- 宝可梦领养弹窗 -->
+<div class="modal-mask" id="adoptModal">
+  <div class="modal-box" style="max-width:520px">
+    <div class="modal-head"><h3>⚪ 选择你的初始宝可梦</h3><button class="modal-close" data-close="adoptModal">×</button></div>
+    <div class="note">挑选一只宝可梦伙伴并起个昵称，背单词赚树果、消灭错题赢神奇糖果，一路喂养进化！</div>
+    <div class="adopt-grid" id="adoptGrid"></div>
+    <div style="margin:12px 0">
+      <input id="adoptName" maxlength="10" placeholder="给宝可梦起个昵称（留空则用原名）" style="width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;font-size:15px">
+    </div>
+    <button class="btn primary" id="adoptConfirm" style="width:100%">就决定是你了！</button>
+  </div>
+</div>
+
+<!-- 存档码弹窗 -->
+<div class="modal-mask" id="syncModal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>📦 存档码（换设备搬家 / 备份）</h3><button class="modal-close" data-close="syncModal">×</button></div>
+    <div class="note" style="margin-bottom:8px">你的宝可梦等级、树果、段位和错题本都保存在本机浏览器里。换手机/平板时，复制下方存档码到新设备粘贴即可无缝同步！</div>
+    <div style="font-size:13px;font-weight:700;margin:8px 0 6px">1. 导出本机存档码</div>
+    <textarea class="code-area" id="exportCodeBox" readonly></textarea>
+    <button class="btn primary" id="copyCodeBtn" style="width:100%;margin-top:8px">一键复制存档码</button>
+    <div style="font-size:13px;font-weight:700;margin:16px 0 6px">2. 导入存档码（将覆盖本机进度）</div>
+    <textarea class="code-area" id="importCodeBox" placeholder="在这里粘贴以 SEPET1: 开头的存档码..."></textarea>
+    <button class="btn green" id="importCodeBtn" style="width:100%;margin-top:8px">恢复存档数据</button>
+  </div>
+</div>
+
+<!-- 自选小游戏弹窗 -->
+<div class="modal-mask" id="pickMiniModal">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="pickMiniTitle">🎉 奖励时间！选一款小游戏</h3></div>
+    <div class="note" id="pickMiniSub">答对 3 题解锁奖励！挑一个你最想玩的吧：</div>
+    <div class="pick-grid" id="pickMiniGrid"></div>
+  </div>
+</div>
+
+<!-- 今日战报弹窗 -->
+<div class="modal-mask" id="reportModal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>📸 今日学习打卡战报</h3><button class="modal-close" data-close="reportModal">×</button></div>
+    <div class="note">长按下方图片即可保存到相册，发到微信群打卡吧！</div>
+    <img id="reportImg" class="report-img" alt="今日学习战报">
+    <div style="display:flex;gap:8px">
+      <button class="btn primary" id="downloadReportBtn" style="flex:1">保存战报图片</button>
+      <button class="btn ghost" data-close="reportModal">关闭</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <div class="wx-tip" id="wxTip">
   <div class="arrow">↗</div>
@@ -437,30 +666,37 @@ const RANKS=[
   {name:"星耀",score:1200,speed:165,obstacles:8,options:5},
   {name:"王者",score:1800,speed:135,obstacles:10,options:5}
 ];
-const WORDS_NEW=[
-["was","/wɒz/","是（过去式）",1],["climb","/klaɪm/","攀登；爬",1],["kilometre","/ˈkɪləmiːtə(r)/","千米；公里",1],["gingerbread house","/ˈdʒɪndʒəbred haʊs/","姜饼屋",1],["go","/ɡəʊ/","去；走",1],["send","/send/","邮寄；发送",1],["thousand","/ˈθaʊznd/","一千",1],["clay","/kleɪ/","黏土；陶土",1],["see","/siː/","看见",1],["village","/ˈvɪlɪdʒ/","村庄；村镇",1],["eat","/iːt/","吃",1],["dry","/draɪ/","干的",1],["take","/teɪk/","做（某动作）",1],["view","/vjuː/","景色",1],["inspiring","/ɪnˈspaɪərɪŋ/","鼓舞人心的",1],["bamboo","/ˌbæmˈbuː/","竹子",1],["pumpkin","/ˈpʌmpkɪn/","南瓜",1],["restaurant","/ˈrestərɒnt/","餐馆；餐厅",1],["airport","/ˈeəpɔːt/","机场",1],["New Zealand","/ˌnjuː ˈziːlənd/","新西兰",1],["Paris","/ˈpærɪs/","巴黎",1],["Eiffel Tower","/ˌaɪfl ˈtaʊə(r)/","埃菲尔铁塔",1],
-["dress","/dres/","穿衣服",2],["paste","/peɪst/","粘贴",2],["gala","/ˈɡɑːlə/","演出；庆典",2],["count down","/ˈkaʊnt daʊn/","倒计时",2],["marathon","/ˈmærəθən/","马拉松赛跑",2],["as","/əz/","作为",2],["race","/reɪs/","赛跑；速度竞赛",2],["run","/rʌn/","跑；奔跑",2],["cheer","/tʃɪə(r)/","欢呼；加油",2],["book fair","/ˈbʊk feə(r)/","书市",2],["read","/riːd/","阅读",2],["writer","/ˈraɪtə(r)/","作家；作者",2],["make","/meɪk/","做；使出现",2],["sing","/sɪŋ/","唱（歌）",2],["wear","/weə(r)/","穿；戴",2],["yesterday","/ˈjestədeɪ/","昨天",2],["notice","/ˈnəʊtɪs/","通知",2],["wake","/weɪk/","醒；醒来",2],["later","/ˈleɪtə(r)/","随后；后来",2],["judge","/dʒʌdʒ/","裁判",2],["win","/wɪn/","获胜",2],["begin","/bɪˈɡɪn/","开始",2],["winner","/ˈwɪnə(r)/","获胜者",2],["exciting","/ɪkˈsaɪtɪŋ/","令人激动的",2],
-["cold","/kəʊld/","感冒",3],["ill","/ɪl/","不舒服；有病",3],["head","/hed/","头；头部",3],["runny nose","/ˈrʌni nəʊz/","流鼻涕",3],["soon","/suːn/","很快；马上",3],["fever","/ˈfiːvə(r)/","发烧；发热",3],["cough","/kɒf/","咳嗽",3],["discuss","/dɪˈskʌs/","讨论；商量",3],["diet","/ˈdaɪət/","日常饮食",3],["stay up","/steɪ ʌp/","熬夜",3],["cry","/kraɪ/","哭；哭泣",3],["another","/əˈnʌðə(r)/","另一；不同的",3],["call","/kɔːl/","打电话",3],["email","/ˈiːmeɪl/","电子邮件",3],["unhappy","/ʌnˈhæpi/","不快乐的；难过的",3],["glass","/ɡlɑːs/","一杯（的量）；玻璃",3],["may","/meɪ/","也许；可能",3],["add","/æd/","增加；补充说",3],["video","/ˈvɪdiəʊ/","视频；录像",3],["better","/ˈbetə(r)/","好转的",3],
-["money","/ˈmʌni/","钱",4],["pocket money","/ˈpɒkɪt ˌmʌni/","零花钱",4],["schoolbag","/ˈskuːlbæɡ/","书包",4],["goods","/ɡʊdz/","商品",4],["drink","/drɪŋk/","饮料",4],["service","/ˈsɜːvɪs/","服务",4],["haircut","/ˈheəkʌt/","理发；发型",4],["microscope","/ˈmaɪkrəskəʊp/","显微镜",4],["lucky","/ˈlʌki/","幸运的",4],["save up","/seɪv ʌp/","攒钱",4],["sale","/seɪl/","特价销售；出售",4],["ticket","/ˈtɪkɪt/","票",4],["manage","/ˈmænɪdʒ/","管理",4],["difficult","/ˈdɪfɪkəlt/","困难的",4],["sell","/sel/","出售；售卖",4],["half","/hɑːf/","一半",4],["for example","/fər ɪɡˈzɑːmpl/","例如",4],
-["planet","/ˈplænɪt/","行星",5],["earth","/ɜːθ/","地球",5],["sky","/skaɪ/","天；天空",5],["daytime","/ˈdeɪtaɪm/","白天",5],["cloud","/klaʊd/","云",5],["moon","/muːn/","月球；月亮",5],["star","/stɑː(r)/","恒星；星",5],["space","/speɪs/","太空；空间",5],["outer space","/ˌaʊtə ˈspeɪs/","外层空间",5],["space station","/ˈspeɪs steɪʃn/","空间站",5],["ocean","/ˈəʊʃn/","大海；海洋",5],["marble","/ˈmɑːbl/","玻璃弹子",5],["satellite","/ˈsætəlaɪt/","人造卫星",5],["soil","/sɔɪl/","土壤",5],["alien","/ˈeɪliən/","外星生物",5],["sunrise","/ˈsʌnraɪz/","日出",5],["rover","/ˈrəʊvə(r)/","探测器",5],["into","/ˈɪntuː/","朝；进入",5],["telescope","/ˈtelɪskəʊp/","望远镜",5],["astronaut","/ˈæstrənɔːt/","宇航员",5],["month","/mʌnθ/","月；月份",5],["spaceship","/ˈspeɪsʃɪp/","宇宙飞船",5],["cloth","/klɒθ/","布；织物",5],["toothpaste","/ˈtuːθpeɪst/","牙膏",5],["taikonaut","/ˈtaɪkənɔːt/","中国航天员",5],["question","/ˈkwestʃən/","问题",5],["time","/taɪm/","次；回",5],["sunset","/ˈsʌnset/","日落",5],["Mars","/mɑːz/","火星",5],
-["power","/ˈpaʊə(r)/","能；能量",6],["electricity","/ɪˌlekˈtrɪsəti/","电",6],["solar","/ˈsəʊlə(r)/","太阳的",6],["type","/taɪp/","类型；种类",6],["energy","/ˈenədʒi/","能源",6],["light","/laɪt/","照亮",6],["source","/sɔːs/","来源",6],["heat","/hiːt/","加热；热量",6],["cool","/kuːl/","冷却；变凉",6],["resource","/rɪˈsɔːs/","资源",6],["run out","/rʌn aʊt/","用完",6],["few","/fjuː/","不多；很少",6],["change","/tʃeɪndʒ/","改变",6],["quick","/kwɪk/","迅速的；快的",6],["shower","/ˈʃaʊə(r)/","淋浴",6],["unplug","/ˌʌnˈplʌɡ/","拔掉电源插头",6],["difference","/ˈdɪfrəns/","差别；不同",6],["reduce","/rɪˈdjuːs/","减少",6],["air conditioner","/ˈeə kənˌdɪʃənə(r)/","空调机",6],["drive","/draɪv/","驾驶；开车",6],["reuse","/ˌriːˈjuːz/","再次使用",6],["own","/əʊn/","自己的",6],["market","/ˈmɑːkɪt/","集市；市场",6],["top","/tɒp/","最高的",6],["bottle","/ˈbɒtl/","瓶子",6],["dirty","/ˈdɜːti/","脏的",6],["side","/saɪd/","一面；一边",6],["useful","/ˈjuːsfl/","有用的",6]
-].map(w=>({en:w[0],ipa:w[1],cn:w[2],unit:w[3]}));
-const WORDS_OLD=[
-["science museum","科学博物馆",1],["post office","邮局",1],["bookstore","书店",1],["cinema","电影院",1],["hospital","医院",1],["crossing","十字路口",1],["turn left","左转",1],["turn right","右转",1],["go straight","直走",1],["interesting","有趣的",1],["restaurant","餐馆",1],["pizza","比萨饼",1],["street","街道",1],["ask","问",1],["sir","先生",1],["subway","地铁",1],["north","北",1],["south","南",1],["east","东",1],["west","西",1],
-["on foot","步行",2],["by bus","乘公共汽车",2],["by plane","乘飞机",2],["by taxi","乘出租汽车",2],["by ship","乘船",2],["by train","乘火车",2],["by bike","骑自行车",2],["traffic light","交通灯",2],["traffic rule","交通规则",2],["stop","停下",2],["wait","等待",2],["slow down","慢下来",2],["helmet","头盔",2],["must","必须",2],["wear","戴",2],["attention","注意",2],["sled","雪橇",2],["fast","快的",2],["ferry","轮渡",2],
-["visit","拜访",3],["tomorrow","明天",3],["tonight","今晚",3],["next week","下周",3],["comic book","连环画册",3],["word book","单词书",3],["dictionary","词典",3],["post card","明信片",3],["newspaper","报纸",3],["lesson","课",3],["take a trip","去旅行",3],["need","需要",3],["together","一起",3],["space","太空",3],["half","一半",3],["price","价格",3],["moon","月亮",3],["mooncake","月饼",3],["festival","节日",3],["poem","诗",3],["travel","旅行",3],
-["hobby","业余爱好",4],["ride a bike","骑自行车",4],["dive","跳水",4],["play the violin","拉小提琴",4],["make kites","制作风筝",4],["collect stamps","集邮",4],["live","居住",4],["teach","教",4],["watch","观看",4],["pen pal","笔友",4],["dancing","跳舞",4],["singing","唱歌",4],["reading stories","读故事",4],["playing football","踢足球",4],["doing kung fu","练功夫",4],["usually","通常",4],["sometimes","有时",4],["often","经常",4],["always","总是",4],["amazing","令人惊奇的",4],["hiking","远足",4],["club","俱乐部",4],["idea","想法",4],["join","加入",4],["puzzle","谜",4],["share","分享",4],
-["factory worker","工厂工人",5],["postman","邮递员",5],["businessman","商人",5],["police officer","警察",5],["fisherman","渔民",5],["scientist","科学家",5],["pilot","飞行员",5],["coach","教练",5],["head teacher","校长",5],["university","大学",5],["country","国家",5],["sea","大海",5],["use","使用",5],["machine","机器",5],["stay","保持",5],["healthy","健康的",5],["life","生活",5],["easy","容易的",5],["hard","困难的",5],["reporter","记者",5],["secretary","秘书",5],["type","打字",5],["quickly","迅速地",5],["gym","体育馆",5],
-["angry","生气的",6],["afraid","害怕的",6],["sad","难过的",6],["worried","担心的",6],["happy","高兴的",6],["should","应该",6],["see a doctor","看医生",6],["take a deep breath","深呼吸",6],["count to ten","数到十",6],["chase","追赶",6],["mouse","老鼠",6],["hurt","受伤",6],["ill","有病的",6],["hear","听见",6],["worry","担心",6],["feel","感觉",6],["well","健康地",6],["grass","草坪",6],["pull","拉",6],["mud","泥",6],["stuck","陷住的",6],["ant","蚂蚁",6],["wrong","有毛病的",6],["more","更多的",6]
-].map(w=>({en:w[0],ipa:"",cn:w[1],unit:w[2]}));
-const SENTENCES=[
-["We ____ the Great Wall last summer.","climbed",1],["I ____ a postcard to my friend.","sent",1],["The view was very ____.","inspiring",1],["There is a small ____ near the river.","village",1],["We ____ pizza for lunch yesterday.","ate",1],["The Eiffel Tower is in ____.","Paris",1],
-["She ____ in the race yesterday.","ran",2],["We ____ songs at the school gala.","sang",2],["I ____ up late this morning.","woke",2],["The game was very ____.","exciting",2],["He is the ____ of the marathon.","winner",2],["Don't ____ in class.","sleep",2],
-["I have a ____ , so I stay in bed.","fever",3],["You should see a doctor ____.","soon",3],["Don't ____ up late every night.","stay",3],["She feels ____ today.","unhappy",3],["He has a bad ____.","cough",3],["We ____ the problem in class.","discuss",3],
-["I want to save up for a new ____.","schoolbag",4],["I bought a ____ to the show.","ticket",4],["It's ____ to finish the work.","difficult",4],["This ____ is very useful.","microscope",4],["Can you help me ____ the money?","manage",4],
-["The ____ goes around the earth.","moon",5],["An ____ may live on another planet.","alien",5],["We can see many ____ at night.","stars",5],["A(n) ____ travels into space.","astronaut",5],["The ____ is beautiful this morning.","sunrise",5],["A ____ is a Chinese space traveller.","taikonaut",5],
-["We should ____ waste.","reduce",6],["Please ____ the charger.","unplug",6],["The bottle is ____.","dirty",6],["This book is very ____.","useful",6],["Solar power is a clean ____ of energy.","source",6],["We use ____ power in summer.","solar",6]
-].map(s=>({text:s[0],answer:s[1],unit:s[2]}));
+const BOOKS=[
+  {id:"g3a",grade:3,label:"三上"},{id:"g3b",grade:3,label:"三下"},
+  {id:"g4a",grade:4,label:"四上"},{id:"g4b",grade:4,label:"四下"},
+  {id:"g5a",grade:5,label:"五上"},{id:"g5b",grade:5,label:"五下"},
+  {id:"g6a",grade:6,label:"六上"},{id:"g6b",grade:6,label:"六下"},
+  {id:"g7a",grade:7,label:"七上"},{id:"g7b",grade:7,label:"七下"},
+  {id:"g8a",grade:8,label:"八上"},{id:"g8b",grade:8,label:"八下"},
+  {id:"g9",grade:9,label:"九全"}
+];
+window.BOOK_DATA=window.BOOK_DATA||{};
+let CUR_BOOK=null;
+function loadBookScript(bookId, cb){
+  if(window.BOOK_DATA[bookId]){CUR_BOOK=normalizeBook(window.BOOK_DATA[bookId]);if(cb)cb(CUR_BOOK);return;}
+  const sc=document.createElement("script");
+  sc.src="./words/"+bookId+".js";
+  sc.onload=()=>{
+    if(window.BOOK_DATA[bookId]){CUR_BOOK=normalizeBook(window.BOOK_DATA[bookId]);if(cb)cb(CUR_BOOK);}
+    else{toast("词库数据加载异常");if(cb)cb(null);}
+  };
+  sc.onerror=()=>{toast("未能加载 words/"+bookId+".js，请确认 words 文件夹已上传");if(cb)cb(null);};
+  document.head.appendChild(sc);
+}
+function normalizeBook(raw){
+  if(raw._norm)return raw;
+  raw.words=raw.words.map(w=>Array.isArray(w)?{en:w[0],ipa:w[1]||"",cn:w[2],unit:w[3]}:w);
+  raw.sentences=(raw.sentences||[]).map(s=>Array.isArray(s)?{text:s[0],answer:s[1],unit:s[2]}:s);
+  raw._norm=true;
+  return raw;
+}
+function curGrade(){return CUR_BOOK?CUR_BOOK.grade:6;}
+
 const PHONEMES=[
 ["/iː/","vowel","see","/siː/","嘴角向两边拉开，声音拉长",[["kilometre","/ˈkɪləmiːtə(r)/","千米；公里"],["see","/siː/","看见"],["eat","/iːt/","吃"],["New Zealand","/ˌnjuː ˈziːlənd/","新西兰"],["read","/riːd/","阅读"]]],
 ["/ɪ/","vowel","village","/ˈvɪlɪdʒ/","短促，嘴比 /iː/ 放松",[["kilometre","/ˈkɪləmiːtə(r)/","千米；公里"],["gingerbread house","/ˈdʒɪndʒəbred haʊs/","姜饼屋"],["village","/ˈvɪlɪdʒ/","村庄；村镇"],["inspiring","/ɪnˈspaɪərɪŋ/","鼓舞人心的"],["pumpkin","/ˈpʌmpkɪn/","南瓜"]]],
@@ -671,8 +907,12 @@ const GRAMMAR=[
  ]}
 ];
 const KEY="snakeEnglish_v1";
-function defaultState(){return{v:1,book:"new",totalScore:0,bestRank:0,manualRank:-1,stats:{answered:0,correct:0,perUnit:{},wrongWords:{},recent:[]},phonics:{n:{},attempts:0,correct:0},settings:{sound:true,speed:1,accent:"us"},pin:"1234",wrongBook:[]};}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1){const d=defaultState();const m=Object.assign(d,s,{stats:Object.assign(d.stats,s.stats||{}),phonics:Object.assign(d.phonics,s.phonics||{}),settings:Object.assign(d.settings,s.settings||{})});if(!Array.isArray(m.wrongBook))m.wrongBook=[];return m;}}catch(e){}return defaultState();}
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function defaultPet(){return{adopted:false,type:"dino",name:"",lv:1,exp:0,biscuit:0,meat:0,totalFed:0};}
+function defaultToday(){return{date:todayStr(),answered:0,correct:0,clearedWrong:0,score:0};}
+function defaultState(){return{v:1,book:"new",totalScore:0,bestRank:0,manualRank:-1,selectedUnits:[1,2,3,4,5,6],stats:{answered:0,correct:0,perUnit:{},wrongWords:{},recent:[]},phonics:{n:{},attempts:0,correct:0},settings:{sound:true,speed:1,accent:"us"},pin:"1234",wrongBook:[],pet:defaultPet(),today:defaultToday()};}
+function ensureToday(st){const t=todayStr();if(!st.today||st.today.date!==t)st.today=defaultToday();}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1){const d=defaultState();const m=Object.assign(d,s,{stats:Object.assign(d.stats,s.stats||{}),phonics:Object.assign(d.phonics,s.phonics||{}),settings:Object.assign(d.settings,s.settings||{}),pet:Object.assign(defaultPet(),s.pet||{}),today:Object.assign(defaultToday(),s.today||{})});if(!Array.isArray(m.wrongBook))m.wrongBook=[];if(!Array.isArray(m.selectedUnits)||!m.selectedUnits.length)m.selectedUnits=[1,2,3,4,5,6];ensureToday(m);return m;}}catch(e){}return defaultState();}
 let S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function bookWords(){return S.book==="new"?WORDS_NEW:WORDS_OLD;}
@@ -741,21 +981,42 @@ function speakPhonSound(sym){
 }
 
 function renderHome(){
+  ensureToday(S);
   const r=rankIdx();const now=RANKS[r],next=RANKS[r+1];
   document.getElementById("topRank").textContent=now.name;
   document.getElementById("homeRank").textContent=now.name;
   document.getElementById("homeRankSub").textContent=next?"距离 "+next.name+" 还有 "+Math.max(0,next.score-S.totalScore)+" 分":"已达最高段位";
   document.getElementById("homeBar").style.width=next?Math.min(100,Math.max(0,(S.totalScore-now.score)/(next.score-now.score)*100))+"%":"100%";
-  document.getElementById("scoreLine").textContent="累计得分 "+S.totalScore;
+  document.getElementById("scoreLine").textContent="累计得分 "+S.totalScore+" · 今日答对 "+S.today.correct+" 题";
   const a=S.stats.answered,c=S.stats.correct;
   document.getElementById("miniAcc").textContent=a?Math.round(c/a*100)+"%":"—";
   document.getElementById("miniQ").textContent=a;
   document.getElementById("miniPhon").textContent=PHONEMES.filter(p=>(S.phonics.n[p.sym]||0)>=2).length+"/44";
   document.getElementById("miniBest").textContent=RANKS[S.bestRank||0].name;
-  document.getElementById("bookNote").innerHTML="教材版本："+(S.book==="new"?"2026 新版 PEP（三年级起点）六年级上册":"经典版 PEP（三年级起点）六年级上册")+"。若与课本不一致，可在家长端切换。";
+  document.getElementById("bookNote").innerHTML="教材版本："+(S.book==="new"?"2026 新版 PEP（三年级起点）六年级上册":"经典版 PEP（三年级起点）六年级上册")+"。学习记录与宠物进度自动保存在本机，换设备可通过「存档码」一键搬家。";
+  const pNew=document.getElementById("bookPillNew"),pOld=document.getElementById("bookPillOld");
+  if(pNew&&pOld){pNew.classList.toggle("on",S.book==="new");pOld.classList.toggle("on",S.book==="old");}
   const units=S.book==="new"?["Amazing places","Getting together","Healthy life","Managing money well","Exploring space","Energy, nature and us"]:["How can I get there?","Ways to go to school","My weekend plan","I have a pen pal","What does he do?","How do you feel?"];
-  document.getElementById("homeUnits").innerHTML=units.map((u,i)=>{const k=S.book+"-"+(i+1),st=S.stats.perUnit[k]||{a:0,c:0};return '<div class="unit-chip"><b>Unit '+(i+1)+' · '+u+'</b>'+uCn(i,S.book)+' · 已答 '+st.a+' 题'+(st.a?' · 正确率 '+Math.round(st.c/st.a*100)+'%':'')+'</div>';}).join("");
+  if(!Array.isArray(S.selectedUnits)||!S.selectedUnits.length)S.selectedUnits=[1,2,3,4,5,6];
+  const selInfo=document.getElementById("unitSelInfo");
+  if(selInfo)selInfo.textContent="已选 "+S.selectedUnits.length+"/6";
+  document.getElementById("homeUnits").innerHTML=units.map((u,i)=>{
+    const uNum=i+1,on=S.selectedUnits.includes(uNum);
+    const k=S.book+"-"+uNum,st=S.stats.perUnit[k]||{a:0,c:0};
+    return '<button type="button" class="unit-chip'+(on?" selected":"")+'" data-u="'+uNum+'"><span class="u-chk">'+(on?"✓":"")+'</span><b>Unit '+uNum+' · '+u+'</b>'+uCn(i,S.book)+' · 已答 '+st.a+' 题'+(st.a?' · '+Math.round(st.c/st.a*100)+'%':'')+'</button>';
+  }).join("");
+  document.querySelectorAll("#homeUnits .unit-chip").forEach(b=>b.onclick=()=>{
+    const u=+b.dataset.u;
+    if(S.selectedUnits.includes(u)){
+      if(S.selectedUnits.length<=1){toast("至少保留 1 个单元哦");return;}
+      S.selectedUnits=S.selectedUnits.filter(x=>x!==u);
+    }else{
+      S.selectedUnits.push(u);S.selectedUnits.sort((x,y)=>x-y);
+    }
+    save();renderHome();
+  });
   renderRankSelect();
+  renderPetCard();
   const badge=document.getElementById("wbBadge");
   if(badge){badge.textContent=S.wrongBook.length;badge.style.display=S.wrongBook.length?"inline-block":"none";}
 }
@@ -783,37 +1044,342 @@ function makeQuestion(){
     if(!e){G.reviewQueue.shift();return makeQuestion();}
     G.reviewId=id;
     const opts=shuffle(e.options.map(o=>({label:o.label,sub:o.sub})));
+const PAST_VERBS=[
+["watch","watched"],["wash","washed"],["clean","cleaned"],["paste","pasted"],["live","lived"],["like","liked"],["travel","travelled"],["stop","stopped"],["plan","planned"],["trip","tripped"],["study","studied"],["worry","worried"],["cry","cried"],
+["am/is","was"],["are","were"],["do/does","did"],["have/has","had"],["go","went"],["begin","began"],["come","came"],["draw","drew"],["drink","drank"],["eat","ate"],["feel","felt"],["get","got"],["give","gave"],["hurt","hurt"],["learn","learnt"],
+["make","made"],["read","read"],["run","ran"],["say","said"],["see","saw"],["sing","sang"],["sit","sat"],["sleep","slept"],["swim","swam"],["take","took"],["tell","told"],["think","thought"],["wake","woke"],["wear","wore"],["win","won"],["write","wrote"]
+].map(v=>({base:v[0],past:v[1]}));
+const GRAMMAR=[
+{id:"past",name:"动词过去式",unit:2,
+ rule:"一般过去时表示已经发生的动作，动词要用过去式。规则变化：一般+ed；以不发音e结尾+d；辅元辅双写末尾字母+ed；辅音+y去y变i+ed。不规则变化需单独记忆。",
+ items:[
+  {ex:"I ____ (watch) TV last night.",a:"watched",opts:["watch","watches","watching"]},
+  {ex:"She ____ (go) to school yesterday.",a:"went",opts:["go","goes","going"]},
+  {ex:"We ____ (eat) mooncakes last night.",a:"ate",opts:["eat","eats","eating"]},
+  {ex:"He ____ (see) a film just now.",a:"saw",opts:["see","sees","seeing"]},
+  {ex:"They ____ (run) in the race.",a:"ran",opts:["run","runs","running"]},
+  {ex:"I ____ (wake) up late this morning.",a:"woke",opts:["wake","wakes","waking"]}
+ ]},
+{id:"tense",name:"四种时态辨析",unit:2,
+ rule:"一般现在时：经常性动作，用原形或三单；现在进行时：正在发生，be+动词ing；一般将来时：将要发生，be going to/will+原形；一般过去时：已发生，用过去式。",
+ items:[
+  {ex:"Look! The children ____ (play) football.",a:"are playing",opts:["play","plays","played"]},
+  {ex:"I ____ (visit) my grandma tomorrow.",a:"will visit",opts:["visit","visited","visits"]},
+  {ex:"She often ____ (go) for a walk.",a:"goes",opts:["go","went","going"]},
+  {ex:"We ____ (see) a film last weekend.",a:"saw",opts:["see","sees","seeing"]},
+  {ex:"He ____ (read) a book now.",a:"is reading",opts:["reads","read","reads"]},
+  {ex:"My mum is going to ____ (take) me to hospital.",a:"take",opts:["takes","took","taking"]}
+ ]},
+{id:"neg",name:"否定句转换",unit:2,
+ rule:"找be动词(is/am/are/was/were)：在be动词后加not；找情态动词(can/may/must/will等)：在其后加not；都没有则借助助动词don't/doesn't/didn't，且动词打回原形。",
+ items:[
+  {ex:"He went to Paris. → He ____ ____ to Paris.",a:"didn't go",opts:["didn't went","doesn't go","not went"]},
+  {ex:"She washes clothes. → She ____ ____ clothes.",a:"doesn't wash",opts:["doesn't washes","don't wash","not wash"]},
+  {ex:"We are in class. → We ____ in class.",a:"aren't",opts:["isn't","not","don't"]},
+  {ex:"I will go. → I ____ go.",a:"won't",opts:["will not to","don't will","not will"]}
+ ]},
+{id:"q",name:"一般疑问句转换",unit:2,
+ rule:"有be动词就把be动词提前；有情态动词就把情态动词提前；都没有则句首加Do/Does/Did，动词打回原形。",
+ items:[
+  {ex:"He went to Paris. → ____ he ____ to Paris?",a:"Did…go",opts:["Did…went","Does…go","Do…went"]},
+  {ex:"She washes clothes. → ____ she ____ clothes?",a:"Does…wash",opts:["Does…washes","Do…wash","Did…wash"]},
+  {ex:"We are in class. → ____ you in class?",a:"Are",opts:["Is","Do","Did"]},
+  {ex:"You eat mooncakes. → ____ you ____ mooncakes?",a:"Did…eat",opts:["Did…ate","Do…ate","Does…eat"]}
+ ]},
+{id:"wh",name:"对划线部分提问",unit:2,
+ rule:"先根据划线部分确定特殊疑问词(What/Where/How/Who/When)，再改成一般疑问句，句末用问号。",
+ items:[
+  {ex:"I travelled to Hangzhou. (对Hangzhou提问)",a:"Where did you travel?",opts:["What did you do?","How did you travel?","When did you travel?"]},
+  {ex:"My weekend was great. (对great提问)",a:"How was your weekend?",opts:["What was your weekend?","Where was your weekend?","Who was your weekend?"]},
+  {ex:"I saw a film with my friend. (对my friend提问)",a:"Who did you see a film with?",opts:["What did you see?","Where did you see a film?","When did you see a film?"]},
+  {ex:"She often goes for a walk. (对goes for a walk提问)",a:"What does she often do?",opts:["How does she often do?","Where does she often go?","When does she often do?"]}
+ ]},
+{id:"fixed",name:"固定搭配：动词原形 / ing",unit:4,
+ rule:"助动词(do/does/did)、情态动词(can/may/must/will)、to、let/help/why not 后面用动词原形；介词(at/in/for/about)、like、be动词 后面用动词ing。",
+ items:[
+  {ex:"Let Mike ____ (clean) the blackboard.",a:"clean",opts:["cleans","cleaned","cleaning"]},
+  {ex:"Why not ____ (go) on Tuesday?",a:"go",opts:["goes","went","going"]},
+  {ex:"My brother is good at ____ (swim).",a:"swimming",opts:["swim","swims","swam"]},
+  {ex:"He likes ____ (listen) to music.",a:"listening",opts:["listen","listens","listened"]},
+  {ex:"Can you help me ____ (do) housework?",a:"do",opts:["does","did","doing"]},
+  {ex:"Thank you for ____ (come).",a:"coming",opts:["come","came","comes"]}
+ ]},
+{id:"comp",name:"形容词比较级",unit:6,
+ rule:"一般+er(taller)；以不发音e结尾+r(nicer)；辅元辅双写末尾+er(bigger)；辅音+y去y变i+er(heavier)；不规则：good/well-better，many/much-more。",
+ items:[
+  {ex:"The elephant is ____ (big) than the cat.",a:"bigger",opts:["biger","big","more big"]},
+  {ex:"My bag is ____ (heavy) than yours.",a:"heavier",opts:["heavyer","heavy","more heavy"]},
+  {ex:"This park is ____ (nice) than that one.",a:"nicer",opts:["niceer","nice","more nice"]},
+  {ex:"She sings ____ (well) than me.",a:"better",opts:["gooder","weller","more well"]},
+  {ex:"He is ____ (tall) than his brother.",a:"taller",opts:["tall","more tall","tallest"]}
+ ]}
+];
+
+const PHON_AUDIO_FILE={
+  "iː":"i_long","ɪ":"i_short","e":"e","æ":"ae","ɑː":"a_long","ɒ":"o_short","ɔː":"o_long","ʊ":"u_short","uː":"u_long","ʌ":"uh","ɜː":"er_long","ə":"schwa",
+  "eɪ":"ei","aɪ":"ai","ɔɪ":"oi","aʊ":"au","əʊ":"ou","ɪə":"ie","eə":"ea","ʊə":"ue",
+  "p":"p","b":"b","t":"t","d":"d","k":"k","ɡ":"g","f":"f","v":"v","θ":"th_unvoiced","ð":"th_voiced","s":"s","z":"z",
+  "ʃ":"sh","ʒ":"zh","tʃ":"ch","dʒ":"jh","m":"m","n":"n","ŋ":"ng","h":"h","l":"l","r":"r","j":"j","w":"w"
+};
+const PHON_FALLBACK_WORD={
+  "iː":"see","ɪ":"sit","e":"bed","æ":"cat","ɑː":"car","ɒ":"hot","ɔː":"door","ʊ":"book","uː":"too","ʌ":"cup","ɜː":"bird","ə":"about",
+  "eɪ":"day","aɪ":"my","ɔɪ":"boy","aʊ":"now","əʊ":"go","ɪə":"ear","eə":"air","ʊə":"tour",
+  "p":"pen","b":"bed","t":"ten","d":"dog","k":"cat","ɡ":"go","f":"fish","v":"van","θ":"think","ð":"this","s":"sun","z":"zoo",
+  "ʃ":"she","ʒ":"vision","tʃ":"chair","dʒ":"jam","m":"man","n":"no","ŋ":"sing","h":"hat","l":"leg","r":"red","j":"yes","w":"wet"
+};
+
+const POKEMONS={
+  bulbasaur:{name:"妙蛙种子",desc:"草系 · 三阶进化",stages:[{lv:1,id:1,name:"妙蛙种子"},{lv:5,id:2,name:"妙蛙草"},{lv:10,id:3,name:"妙蛙花"}]},
+  charmander:{name:"小火龙",desc:"火系 · 三阶进化",stages:[{lv:1,id:4,name:"小火龙"},{lv:5,id:5,name:"火恐龙"},{lv:10,id:6,name:"喷火龙"}]},
+  squirtle:{name:"杰尼龟",desc:"水系 · 三阶进化",stages:[{lv:1,id:7,name:"杰尼龟"},{lv:5,id:8,name:"卡咪龟"},{lv:10,id:9,name:"水箭龟"}]},
+  pichu:{name:"皮卡丘",desc:"电系 · 皮丘三阶进化",stages:[{lv:1,id:172,name:"皮丘"},{lv:5,id:25,name:"皮卡丘"},{lv:10,id:26,name:"雷丘"}]},
+  rattata:{name:"小拉达",desc:"一般系 · 二阶进化",stages:[{lv:1,id:19,name:"小拉达"},{lv:6,id:20,name:"拉达"}]},
+  ponyta:{name:"小火马",desc:"火系 · 二阶进化",stages:[{lv:1,id:77,name:"小火马"},{lv:6,id:78,name:"烈焰马"}]},
+  slowpoke:{name:"呆呆兽",desc:"水/超能 · 二阶进化",stages:[{lv:1,id:79,name:"呆呆兽"},{lv:6,id:80,name:"呆壳兽"}]},
+  cubone:{name:"卡拉卡拉",desc:"地面系 · 二阶进化",stages:[{lv:1,id:104,name:"卡拉卡拉"},{lv:6,id:105,name:"嘎啦嘎啦"}]}
+};
+function pokeInfo(type,lv){
+  const fam=POKEMONS[type]||POKEMONS.pichu;
+  let cur=fam.stages[0],idx=0;
+  for(let i=0;i<fam.stages.length;i++){if(lv>=fam.stages[i].lv){cur=fam.stages[i];idx=i;}}
+  const next=fam.stages[idx+1]||null;
+  return {fam,cur,idx,next};
+}
+function pokeLocalSrc(id){return "./img/pokemon/"+id+".png";}
+function pokeRemoteSrc(id){return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/"+id+".png";}
+function setPokeImg(imgEl,id){
+  imgEl.dataset.fallback="";
+  imgEl.onerror=function(){if(!this.dataset.fallback){this.dataset.fallback="1";this.src=pokeRemoteSrc(id);}};
+  imgEl.src=pokeLocalSrc(id);
+}
+
+const KEY="snakeEnglish_v1";
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function defaultPet(){return{adopted:false,type:"pichu",name:"",lv:1,exp:0,biscuit:0,meat:0,totalFed:0,minimized:false};}
+function defaultToday(){return{date:todayStr(),answered:0,correct:0,clearedWrong:0,score:0};}
+function defaultState(){return{v:1,book:"g6a",totalScore:0,bestRank:0,manualRank:-1,selectedByBook:{},stats:{answered:0,correct:0,perUnit:{},wrongWords:{},recent:[]},phonics:{n:{},attempts:0,correct:0},settings:{sound:true,speed:1,accent:"us"},pin:"1234",wrongBook:[],pet:defaultPet(),today:defaultToday()};}
+function ensureToday(st){const t=todayStr();if(!st.today||st.today.date!==t)st.today=defaultToday();}
+function migratePetType(t){
+  if(POKEMONS[t])return t;
+  const map={dino:"bulbasaur",shiba:"charmander",cat:"pichu"};
+  return map[t]||"pichu";
+}
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY));
+    if(s&&s.v===1){
+      const d=defaultState();
+      const m=Object.assign(d,s,{
+        stats:Object.assign(d.stats,s.stats||{}),
+        phonics:Object.assign(d.phonics,s.phonics||{}),
+        settings:Object.assign(d.settings,s.settings||{}),
+        pet:Object.assign(defaultPet(),s.pet||{}),
+        today:Object.assign(defaultToday(),s.today||{})
+      });
+      if(!BOOKS.some(b=>b.id===m.book))m.book="g6a";
+      m.pet.type=migratePetType(m.pet.type);
+      if(!Array.isArray(m.wrongBook))m.wrongBook=[];
+      if(!m.selectedByBook||typeof m.selectedByBook!=="object")m.selectedByBook={};
+      ensureToday(m);return m;
+    }
+  }catch(e){}
+  return defaultState();
+}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function bookWords(){return CUR_BOOK?CUR_BOOK.words:[];}
+function bookSentences(){return CUR_BOOK?CUR_BOOK.sentences:[];}
+function getSelectedUnits(){
+  if(!CUR_BOOK)return [1];
+  const all=CUR_BOOK.units.map(u=>u.u);
+  const saved=S.selectedByBook[S.book];
+  if(!Array.isArray(saved)||!saved.length)return all;
+  const valid=saved.filter(u=>all.includes(u));
+  return valid.length?valid:all;
+}
+function rankIdx(){let r=0;for(let i=0;i<RANKS.length;i++)if(S.totalScore>=RANKS[i].score)r=i;return r;}
+function effRank(){return S.manualRank>=0?Math.min(S.manualRank,RANKS.length-1):rankIdx();}
+function effRankObj(){return RANKS[effRank()];}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2200);}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);if(id==="home")renderHome();if(id==="phonics")renderPhonics();if(id==="parent")renderParent();if(id==="mistakes")renderWrongBook();}
+
+let audioCtx=null;
+function beep(freq,dur,type){if(!S.settings.sound)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur+.02);}catch(e){}}
+const speechSupported=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+const SILENT_AUDIO="data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
+let remoteAudio=null,speechWarned=false;
+function speechWarn(msg){if(speechWarned)return;speechWarned=true;toast(msg);setTimeout(()=>{speechWarned=false;},4000);}
+function unlockAudio(){try{if(!remoteAudio)remoteAudio=document.getElementById("audioPlayer")||new Audio();if(!remoteAudio.src){remoteAudio.src=SILENT_AUDIO;remoteAudio.load();}const p=remoteAudio.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function unlockSpeech(){if(!speechSupported)return;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;u.lang="en-US";window.speechSynthesis.speak(u);window.speechSynthesis.resume();}catch(e){}}
+function unlockAll(){unlockAudio();unlockSpeech();}
+function playAudioSrc(src,msg,onFail){
+  try{
+    if(!remoteAudio)remoteAudio=document.getElementById("audioPlayer")||new Audio();
+    remoteAudio.pause();
+    remoteAudio.onerror=()=>{if(onFail)onFail();else speechWarn(msg||"音频加载失败");};
+    remoteAudio.src=src;
+    remoteAudio.load();
+    const p=remoteAudio.play();
+    if(p&&p.catch)p.catch(()=>{if(onFail)onFail();else speechWarn(msg||"播放被拦截，请再点一次");});
+    return true;
+  }catch(e){if(onFail)onFail();return false;}
+}
+function playRemote(text){
+  if(!text)return;
+  playAudioSrc("https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(text)+"&type="+(S.settings.accent==="uk"?"1":"2"),"发音播放失败，请检查网络");
+}
+const isIOS=/iP(ad|hone|od)/.test(navigator.platform)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function speak(text){
+  if(!text)return;
+  if(!S.settings.sound){speechWarn("声音已关闭，请在右上角打开");return;}
+  if(!speechSupported||isIOS){playRemote(text);return;}
+  let fellBack=false;
+  const fallback=()=>{if(fellBack)return;fellBack=true;playRemote(text);};
+  try{
+    const ss=window.speechSynthesis;ss.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang=S.settings.accent==="uk"?"en-GB":"en-US";u.rate=.85;u.pitch=1;u.volume=1;
+    const vs=ss.getVoices()||[];const pref=S.settings.accent==="uk"?/^en[-_]GB/i:/^en[-_]US/i;
+    const v=vs.find(x=>pref.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));
+    if(v)u.voice=v;
+    let done=false;u.onstart=()=>{done=true;};u.onend=()=>{done=true;};u.onerror=()=>{done=true;fallback();};
+    ss.speak(u);setTimeout(()=>{try{ss.resume();}catch(e){}},120);
+    setTimeout(()=>{if(!done)fallback();},1300);
+  }catch(e){fallback();}
+}
+function truncate(s,n){return s.length>n?s.slice(0,n-1)+"…":s;}
+function speakPhonSound(sym){
+  if(!S.settings.sound){speechWarn("声音已关闭，请在右上角打开");return;}
+  const key=(sym||"").replace(/\//g,"");
+  const file=PHON_AUDIO_FILE[key];
+  const fallback=()=>{
+    const w=PHON_FALLBACK_WORD[key]||key;
+    playRemote(w);
+    speechWarn("未检测到本地音标 MP3，已播放示范词「"+w+"」（上传 audio/phonics 后即播放纯音标）");
+  };
+  if(file){playAudioSrc("./audio/phonics/"+file+".mp3",null,fallback);}
+  else fallback();
+}
+
+function renderGradeBar(){
+  const bar=document.getElementById("gradeBar");if(!bar)return;
+  bar.innerHTML=BOOKS.map(b=>'<button type="button" class="grade-chip'+(S.book===b.id?" on":"")+'" data-b="'+b.id+'">'+b.label+'</button>').join("");
+  bar.querySelectorAll(".grade-chip").forEach(btn=>btn.onclick=()=>{
+    const bid=btn.dataset.b;if(bid===S.book&&CUR_BOOK)return;
+    btn.classList.add("loading");
+    S.book=bid;save();
+    loadBookScript(bid, bk=>{
+      btn.classList.remove("loading");
+      if(bk){renderHome();toast("已切换为："+bk.title+"（"+bk.words.length+"词）");}
+    });
+  });
+}
+function renderHome(){
+  ensureToday(S);
+  renderGradeBar();
+  const r=rankIdx();const now=RANKS[r],next=RANKS[r+1];
+  document.getElementById("topRank").textContent=now.name;
+  document.getElementById("homeRank").textContent=now.name;
+  document.getElementById("homeRankSub").textContent=next?"距离 "+next.name+" 还有 "+Math.max(0,next.score-S.totalScore)+" 分":"已达最高段位";
+  document.getElementById("homeBar").style.width=next?Math.min(100,Math.max(0,(S.totalScore-now.score)/(next.score-now.score)*100))+"%":"100%";
+  document.getElementById("scoreLine").textContent="累计得分 "+S.totalScore+" · 今日答对 "+S.today.correct+" 题";
+  const a=S.stats.answered,c=S.stats.correct;
+  document.getElementById("miniAcc").textContent=a?Math.round(c/a*100)+"%":"—";
+  document.getElementById("miniQ").textContent=a;
+  document.getElementById("miniPhon").textContent=PHONEMES.filter(p=>(S.phonics.n[p.sym]||0)>=2).length+"/44";
+  document.getElementById("miniBest").textContent=RANKS[S.bestRank||0].name;
+  if(CUR_BOOK){
+    document.getElementById("bookNote").textContent="当前词库："+CUR_BOOK.subtitle+" "+CUR_BOOK.title+"（共 "+CUR_BOOK.words.length+" 词）。学习记录与宝可梦进度自动保存在本机，换设备可通过「存档码」一键搬家。";
+    const sel=getSelectedUnits();
+    const selInfo=document.getElementById("unitSelInfo");
+    if(selInfo)selInfo.textContent="已选 "+sel.length+"/"+CUR_BOOK.units.length;
+    document.getElementById("homeUnits").innerHTML=CUR_BOOK.units.map(u=>{
+      const on=sel.includes(u.u);
+      const k=S.book+"-"+u.u,st=S.stats.perUnit[k]||{a:0,c:0};
+      return '<button type="button" class="unit-chip'+(on?" selected":"")+'" data-u="'+u.u+'"><span class="u-chk">'+(on?"✓":"")+'</span><b>Unit '+u.u+' · '+u.en+'</b>'+u.cn+' · 已答 '+st.a+' 题'+(st.a?' · '+Math.round(st.c/st.a*100)+'%':'')+'</button>';
+    }).join("");
+    document.querySelectorAll("#homeUnits .unit-chip").forEach(b=>b.onclick=()=>{
+      const u=+b.dataset.u;
+      let cur=getSelectedUnits().slice();
+      if(cur.includes(u)){
+        if(cur.length<=1){toast("至少保留 1 个单元哦");return;}
+        cur=cur.filter(x=>x!==u);
+      }else{cur.push(u);cur.sort((x,y)=>x-y);}
+      S.selectedByBook[S.book]=cur;save();renderHome();
+    });
+  }else{
+    document.getElementById("homeUnits").innerHTML='<div class="note">正在加载词库…</div>';
+  }
+  renderRankSelect();
+  renderPetCard();
+  renderFloatPet();
+  const badge=document.getElementById("wbBadge");
+  if(badge){badge.textContent=S.wrongBook.length;badge.style.display=S.wrongBook.length?"inline-block":"none";}
+}
+function renderRankSelect(){
+  const row=document.getElementById("rankSelectRow");if(!row)return;
+  const autoOn=S.manualRank<0;
+  row.innerHTML='<button class="rank-chip '+(autoOn?"on":"auto")+'" data-r="-1">自动（'+RANKS[rankIdx()].name+'）</button>'+
+    RANKS.map((r,i)=>'<button class="rank-chip '+(S.manualRank===i?"on":"")+'" data-r="'+i+'">'+r.name+'</button>').join("");
+  row.querySelectorAll(".rank-chip").forEach(b=>b.onclick=()=>{
+    const r=parseInt(b.dataset.r,10);
+    S.manualRank=r;save();renderRankSelect();
+    toast(r<0?"已切换为自动段位（"+RANKS[rankIdx()].name+"）":"已自选难度："+RANKS[r].name+"（不影响累计得分）");
+  });
+}
+function uCn(unitNum){
+  if(!CUR_BOOK)return "";
+  const f=CUR_BOOK.units.find(x=>x.u===unitNum);
+  return f?f.cn:"";
+}
+
+let G=null,canvas,ctx,CW=720,CH=420,CWU=30,CHU=30,RAF=0;
+const COLS=24,ROWS=14;
+function setupCanvas(){canvas=document.getElementById("arena");ctx=canvas.getContext("2d");const w=Math.max(300,canvas.parentElement.clientWidth-20);CW=w;CH=Math.round(w*(window.innerWidth<700?.78:.62));CWU=CW/COLS;CHU=CH/ROWS;const dpr=window.devicePixelRatio||1;canvas.width=CW*dpr;canvas.height=CH*dpr;canvas.style.height=CH+"px";ctx.setTransform(dpr,0,0,dpr,0,0);if(G)draw();}
+function makeQuestion(){
+  if(G&&G.reviewMode){
+    if(!G.reviewQueue.length)return null;
+    const id=G.reviewQueue[0],e=wbFind(id);
+    if(!e){G.reviewQueue.shift();return makeQuestion();}
+    G.reviewId=id;
+    const opts=shuffle(e.options.map(o=>({label:o.label,sub:o.sub})));
     return{type:e.type,prompt:e.prompt,sub:e.sub,answer:e.answer,options:opts,
       correctIndex:opts.findIndex(o=>o.label===e.answer),unit:e.unit,key:e.key,
       speakText:e.speakText,speakWord:e.speakWord,rule:e.rule};
   }
-  const words=bookWords(),r=effRank();let types=["cn2en","en2cn","listen"];
-  if(r>=2&&S.book==="new")types.push("sentence");
-  if(r>=2&&S.book==="new")types.push("past"); // 动词过去式（较基础）
-  if(r>=3&&S.book==="new"){types.push("ipa2en");types.push("en2ipa");}
-  if(r>=3&&S.book==="new")types.push("grammar"); // 语法题（含例题）
-  const type=rnd(types);let prompt="",sub="",answer="",options=[],unit=0,speakText="",speakWord="",key="",rule="";
+  const allWords=bookWords();
+  const selUnits=getSelectedUnits();
+  const words=allWords.filter(w=>selUnits.includes(w.unit));
+  const activeWords=words.length?words:allWords;
+  const allSents=bookSentences();
+  const activeSents=allSents.filter(s=>selUnits.includes(s.unit));
+  const activeGrams=S.book==="g6a"?GRAMMAR.filter(g=>selUnits.includes(g.unit)):[];
+  const r=effRank();let types=["cn2en","en2cn","listen"];
+  if(r>=1&&activeSents.length)types.push("sentence");
+  if(r>=2&&S.book==="g6a"&&selUnits.includes(2))types.push("past");
+  if(r>=2&&curGrade()>=5&&activeWords.some(w=>w.ipa)){types.push("ipa2en");types.push("en2ipa");}
+  if(r>=3&&activeGrams.length)types.push("grammar");
+  const type=rnd(types);let prompt="",sub="",answer="",options=[],unit=1,speakText="",speakWord="",key="",rule="";
   function distractors(pool,correct,n,get){const out=[];const cand=shuffle(pool.filter(x=>get(x)!==correct));for(const x of cand){const v=get(x);if(v&&!out.includes(v)){out.push(v);if(out.length>=n-1)break;}}while(out.length<n-1)out.push("—");return shuffle(out.concat([correct]));}
   if(type==="sentence"){
-    const s=rnd(SENTENCES);unit=s.unit;answer=s.answer;prompt=s.text;sub="选出填入空格最恰当的单词";speakWord=s.text.replace("____",s.answer);
-    const pool=SENTENCES.filter(x=>x.answer!==answer&&x.unit===unit);options=distractors(pool.length>=4?pool:SENTENCES,answer,RANKS[r].options,x=>x.answer);
+    const s=rnd(activeSents);unit=s.unit;answer=s.answer;prompt=s.text;sub="选出填入空格最恰当的单词";speakWord=s.text.replace("____",s.answer);
+    const pool=allSents.filter(x=>x.answer!==answer&&x.unit===unit);options=distractors(pool.length>=4?pool:allSents,answer,RANKS[r].options,x=>x.answer);
   }else if(type==="past"){
-    // 动词过去式：给原形，选过去式
     const v=rnd(PAST_VERBS);unit=2;answer=v.past;prompt=v.base+" 的过去式是？";sub="选出正确的过去式形式";speakWord=v.past;
     const pool=PAST_VERBS.filter(x=>x.past!==answer);options=distractors(pool,answer,Math.min(RANKS[r].options,4),x=>x.past);
     key="past|"+v.base;
   }else if(type==="grammar"){
-    // 语法题：先展示语法规则与例题，再做一道练习
-    const g=rnd(GRAMMAR);const it=rnd(g.items);unit=g.unit;answer=it.a;prompt=it.ex;sub=g.name+" · 选出正确答案";rule=g.rule;
+    const g=rnd(activeGrams);const it=rnd(g.items);unit=g.unit;answer=it.a;prompt=it.ex;sub=g.name+" · 选出正确答案";rule=g.rule;
     options=distractors(it.opts.map(o=>({v:o})),answer,Math.min(RANKS[r].options,it.opts.length+1),x=>x.v);
     key="gram|"+g.id+"|"+it.ex;
   }else{
-    const w=rnd(words);unit=w.unit;key=w.en+"|"+w.cn;speakWord=w.en;
-    if(type==="cn2en"){prompt=w.cn;sub="选出对应的英文";answer=w.en;options=distractors(words.filter(x=>x.unit===unit&&x.en!==w.en).length>=RANKS[r].options?words.filter(x=>x.unit===unit):words,answer,RANKS[r].options,x=>x.en);}
-    else if(type==="en2cn"){prompt=w.en;sub="选出正确的中文意思";answer=w.cn;options=distractors(words.filter(x=>x.unit===unit&&x.cn!==w.cn).length>=RANKS[r].options?words.filter(x=>x.unit===unit):words,answer,RANKS[r].options,x=>x.cn);}
-    else if(type==="listen"){prompt="听一听，选出你听到的单词";sub="点击“再听一次”可以重复播放";speakText=w.en;answer=w.cn;options=distractors(words.filter(x=>x.unit===unit&&x.cn!==w.cn).length>=RANKS[r].options?words.filter(x=>x.unit===unit):words,answer,RANKS[r].options,x=>x.cn);}
-    else if(type==="ipa2en"){prompt="选出音标 "+w.ipa+" 对应的单词";sub="看音标，找单词";answer=w.en;options=distractors(words.filter(x=>x.ipa&&x.unit===unit).length>=RANKS[r].options?words.filter(x=>x.ipa&&x.unit===unit):words.filter(x=>x.ipa),answer,RANKS[r].options,x=>x.en);}
-    else{prompt=w.en;sub="选出它正确的音标";answer=w.ipa;options=distractors(words.filter(x=>x.ipa&&x.unit===unit&&x.ipa!==w.ipa).length>=RANKS[r].options?words.filter(x=>x.ipa&&x.unit===unit):words.filter(x=>x.ipa),answer,RANKS[r].options,x=>x.ipa);}
+    const w=rnd(activeWords);unit=w.unit;key=w.en+"|"+w.cn;speakWord=w.en;
+    if(type==="cn2en"){prompt=w.cn;sub="选出对应的英文";answer=w.en;options=distractors(allWords.filter(x=>x.unit===unit&&x.en!==w.en).length>=RANKS[r].options?allWords.filter(x=>x.unit===unit):allWords,answer,RANKS[r].options,x=>x.en);}
+    else if(type==="en2cn"){prompt=w.en;sub="选出正确的中文意思";answer=w.cn;options=distractors(allWords.filter(x=>x.unit===unit&&x.cn!==w.cn).length>=RANKS[r].options?allWords.filter(x=>x.unit===unit):allWords,answer,RANKS[r].options,x=>x.cn);}
+    else if(type==="listen"){prompt="听一听，选出你听到的单词";sub="点击“再听一次”可以重复播放";speakText=w.en;answer=w.cn;options=distractors(allWords.filter(x=>x.unit===unit&&x.cn!==w.cn).length>=RANKS[r].options?allWords.filter(x=>x.unit===unit):allWords,answer,RANKS[r].options,x=>x.cn);}
+    else if(type==="ipa2en"){const ipaw=w.ipa?w:rnd(activeWords.filter(x=>x.ipa));unit=ipaw.unit;key=ipaw.en+"|"+ipaw.cn;speakWord=ipaw.en;prompt="选出音标 "+ipaw.ipa+" 对应的单词";sub="看音标，找单词";answer=ipaw.en;options=distractors(allWords.filter(x=>x.ipa&&x.unit===unit).length>=RANKS[r].options?allWords.filter(x=>x.ipa&&x.unit===unit):allWords.filter(x=>x.ipa),answer,RANKS[r].options,x=>x.en);}
+    else{const ipaw=w.ipa?w:rnd(activeWords.filter(x=>x.ipa));unit=ipaw.unit;key=ipaw.en+"|"+ipaw.cn;speakWord=ipaw.en;prompt=ipaw.en;sub="选出它正确的音标";answer=ipaw.ipa;options=distractors(allWords.filter(x=>x.ipa&&x.unit===unit&&x.ipa!==ipaw.ipa).length>=RANKS[r].options?allWords.filter(x=>x.ipa&&x.unit===unit):allWords.filter(x=>x.ipa),answer,RANKS[r].options,x=>x.ipa);}
   }
   const labels=options.map(o=>({label:o,sub:""}));
   const correctIndex=options.indexOf(answer);
@@ -835,7 +1401,15 @@ function placeObstacles(n){
   }
 }
 function resetSnake(){G.snake=[{x:3,y:7},{x:2,y:7},{x:1,y:7}];G.dir={x:1,y:0};G.nextDir={x:1,y:0};G.turns=[];}
+function setGameViewMode(mode, sub){
+  const sec=document.getElementById("game");if(!sec)return;
+  sec.classList.remove("mode-answer","mode-play","mini-snake","mini-dom");
+  sec.classList.add(mode==="play"?"mode-play":"mode-answer");
+  if(mode==="play"&&sub)sec.classList.add(sub);
+  if(mode==="play"&&sub==="mini-snake"){requestAnimationFrame(()=>{setupCanvas();draw();});}
+}
 function nextQuestion(){
+  setGameViewMode("answer");
   if(G.reviewMode&&(!G.reviewQueue||G.reviewQueue.length===0)){endReview();return;}
   G.question=makeQuestion();if(!G.question){endReview();return;}
   G.phase="answer";G.target=-1;G.wrongTries=0;G.acc=0;
@@ -846,22 +1420,19 @@ function nextQuestion(){
   document.getElementById("miniLegend").style.display="none";
   document.getElementById("snakeLegend").style.display="";
   document.getElementById("arena").style.display="";
-  // 判定本题是否为「奖励题」：段位彩蛋关优先，其次每 rewardEvery 题答对触发一次
-  // 复习模式为纯巩固练习，不触发小游戏/彩蛋/障碍物
   G.isEgg=false;
   if(G.reviewMode){G.isReward=false;G.egg=false;}
   else if(G.egg){G.isReward=true;G.isEgg=true;G.egg=false;}
   else G.isReward=(G.rewardCount%G.rewardEvery===G.rewardEvery-1);
   resetSnake();placeFoods(G.question.options.length);placeObstacles(G.isReward?effRankObj().obstacles:0);
   const q=G.question;
-  document.getElementById("qUnit").textContent="Unit "+q.unit+" · "+uCn(q.unit-1,S.book);
+  document.getElementById("qUnit").textContent=(CUR_BOOK?CUR_BOOK.title+" · ":"")+"Unit "+q.unit+" · "+uCn(q.unit);
   document.getElementById("qType").textContent=(G.reviewMode?"复习 · ":"")+(TYPE_NAMES[q.type]||q.type)+(G.isReward?" 🎮":"");
   document.getElementById("qText").textContent=q.prompt;
-  // 语法题：展示语法规则（先讲后练）
   const ruleEl=document.getElementById("qRule");
   if(q.rule){ruleEl.innerHTML="<b>📖 语法点：</b>"+q.rule;ruleEl.style.display="block";}
   else{ruleEl.style.display="none";ruleEl.innerHTML="";}
-  document.getElementById("qSub").textContent=G.reviewMode?"错题复习：连续答对 2 次即掌握，答错会再出现":(G.isEgg?"段位彩蛋！答对就能玩小游戏，双倍得分！":(G.isReward?"答对就能玩小游戏！先选对答案":q.sub));
+  document.getElementById("qSub").textContent=G.reviewMode?"错题复习：连续答对 2 次即掌握，答错会再出现":(G.isEgg?"段位彩蛋！答对就能玩小游戏，双倍得分！":(G.isReward?"答对就能自选小游戏！先选对答案":q.sub));
   document.getElementById("feedback").textContent="";document.getElementById("feedback").className="feedback";
   document.getElementById("listenRow").style.display=q.speakWord?"flex":"none";
   document.getElementById("replayBtn").textContent=q.type==="listen"?"再听一次":"听发音";
@@ -869,12 +1440,11 @@ function nextQuestion(){
   document.querySelectorAll("#options .opt").forEach(b=>b.onclick=()=>choose(+b.dataset.i));
   renderHUD();draw();if(q.type==="listen"&&q.speakWord)speak(q.speakWord);
 }
-// ===== 错题本 =====
+
 const TYPE_NAMES={cn2en:"中译英",en2cn:"英译中",listen:"听音选词",ipa2en:"音标选词",en2ipa:"单词选音标",sentence:"句型填空",past:"动词过去式",grammar:"语法练习"};
 let wbTab="all";
 function wbId(q){return q.type+"|"+q.prompt+"|"+q.answer;}
 function wbFind(id){return S.wrongBook.find(x=>x.id===id)||null;}
-// 答错入本；复习模式答对推进掌握进度（连续答对 2 次移出）
 function wbRecord(q,ok,picked){
   const id=wbId(q);let e=wbFind(id);
   if(!ok){
@@ -886,12 +1456,10 @@ function wbRecord(q,ok,picked){
     e.wrongCount++;e.okStreak=0;e.lastWrong=Date.now();
     if(picked&&!e.myAnswers.includes(picked))e.myAnswers.push(picked);
     if(e.myAnswers.length>4)e.myAnswers=e.myAnswers.slice(-4);
-    // 上限保护，避免无限膨胀
     if(S.wrongBook.length>120)S.wrongBook=S.wrongBook.slice(-120);
   }else if(G&&G.reviewMode&&G.reviewId===id){
-    // 只在「复习这道题且答对」时推进掌握
     if(e){e.okStreak=(e.okStreak||0)+1;
-      if(e.okStreak>=2){S.wrongBook=S.wrongBook.filter(x=>x.id!==id);toast("🎉 已掌握，移出错题本！");}}
+      if(e.okStreak>=2){S.wrongBook=S.wrongBook.filter(x=>x.id!==id);ensureToday(S);S.today.clearedWrong++;S.pet.meat=(S.pet.meat||0)+3;renderFloatPet();toast("🎉 已掌握移出错题本！奖励宝可梦 🍬×3");floatPetReact("好棒！获得神奇糖果 🍬×3！",true);}}
   }
 }
 function wbRemove(id){S.wrongBook=S.wrongBook.filter(x=>x.id!==id);save();renderWrongBook();}
@@ -900,13 +1468,11 @@ function renderWrongBook(){
   const badge=document.getElementById("wbBadge");
   if(badge){badge.textContent=S.wrongBook.length;badge.style.display=S.wrongBook.length?"inline-block":"none";}
   const list=S.wrongBook.slice().sort((a,b)=>(b.wrongCount||0)-(a.wrongCount||0)||(b.lastWrong||0)-(a.lastWrong||0));
-  // 汇总
   const totalWrong=list.reduce((n,e)=>n+(e.wrongCount||0),0);
   const near=list.filter(e=>(e.okStreak||0)>=1).length;
   const high=list.filter(e=>(e.wrongCount||0)>=2).length;
   const sum=document.getElementById("wbSum");
   if(sum)sum.innerHTML='<div class="s">错题 <b>'+list.length+'</b> 道</div><div class="s">累计错 <b>'+totalWrong+'</b> 次</div><div class="s">高频易错 <b>'+high+'</b> 道</div><div class="s">即将掌握 <b>'+near+'</b> 道</div>';
-  // 筛选标签
   const units=[...new Set(list.map(e=>e.unit))].sort((a,b)=>a-b);
   const tabs=[["all","全部"]].concat(units.map(u=>["u"+u,"Unit "+u])).concat([["near","即将掌握"],["high","高频易错"]]);
   const tabBox=document.getElementById("wbTabs");
@@ -914,13 +1480,13 @@ function renderWrongBook(){
     tabBox.innerHTML=tabs.map(t=>'<button class="tab'+(wbTab===t[0]?" on":"")+'" data-t="'+t[0]+'">'+t[1]+'</button>').join("");
     tabBox.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{wbTab=b.dataset.t;renderWrongBook();});
   }
-  let show=list;
-  if(wbTab==="near")show=list.filter(e=>(e.okStreak||0)>=1);
-  else if(wbTab==="high")show=list.filter(e=>(e.wrongCount||0)>=2);
-  else if(wbTab[0]==="u")show=list.filter(e=>e.unit===+wbTab.slice(1));
+  let showList=list;
+  if(wbTab==="near")showList=list.filter(e=>(e.okStreak||0)>=1);
+  else if(wbTab==="high")showList=list.filter(e=>(e.wrongCount||0)>=2);
+  else if(wbTab[0]==="u")showList=list.filter(e=>e.unit===+wbTab.slice(1));
   const box=document.getElementById("wbList");if(!box)return;
-  if(!show.length){box.innerHTML='<div class="wb-empty">'+(list.length?'这个分类下暂时没有错题 🎈':'错题本还是空的！<br>去「开始闯关」答题，做错的题会自动收进这里。')+'</div>';return;}
-  box.innerHTML=show.map(e=>{
+  if(!showList.length){box.innerHTML='<div class="wb-empty">'+(list.length?'这个分类下暂时没有错题 🎈':'错题本还是空的！<br>去「开始闯关」答题，做错的题会自动收进这里。')+'</div>';return;}
+  box.innerHTML=showList.map(e=>{
     const streak=e.okStreak||0,nearOk=streak>=1;
     const ansHtml='<div class="wb-ans">✅ 正确答案：<span class="right">'+escHtml(e.answer)+'</span>'+
       (e.myAnswers&&e.myAnswers.length?'<br>❌ 曾错选：<span class="mine">'+e.myAnswers.map(escHtml).join(" / ")+'</span>':'')+'</div>';
@@ -937,19 +1503,17 @@ function renderWrongBook(){
       '</div>';
   }).join("");
   box.querySelectorAll(".wb-del").forEach(b=>b.onclick=()=>{wbRemove(b.dataset.id);toast("已移出错题本");});
-  box.querySelectorAll(".wb-one").forEach(b=>b.onclick=()=>{
-    if(wbFind(b.dataset.id))startGame(true,b.dataset.id);
-  });
+  box.querySelectorAll(".wb-one").forEach(b=>b.onclick=()=>{if(wbFind(b.dataset.id))startGame(true,b.dataset.id);});
 }
 function recordAnswer(ok,picked){
   const q=G.question,k=S.book+"-"+q.unit;
+  ensureToday(S);S.today.answered++;if(ok)S.today.correct++;
   S.stats.answered++;if(ok)S.stats.correct++;
   S.stats.perUnit[k]=S.stats.perUnit[k]||{a:0,c:0};S.stats.perUnit[k].a++;if(ok)S.stats.perUnit[k].c++;
   if(q.key){const w=S.stats.wrongWords;w[q.key]=w[q.key]||{en:q.key.split("|")[0],cn:q.key.split("|")[1],unit:q.unit,n:0};w[q.key].n=Math.max(0,w[q.key].n+(ok?-1:1));if(w[q.key].n===0)delete w[q.key];}
   wbRecord(q,ok,picked);
   S.stats.recent.unshift({t:Date.now(),u:q.unit,type:q.type,en:q.answer,ok:ok});S.stats.recent=S.stats.recent.slice(0,60);save();
 }
-// 复习队列推进：当前题移出队首；若仍未掌握则放到队尾再练
 function wbAdvance(){
   if(!G||!G.reviewMode||!G.reviewId)return;
   const id=G.reviewId,idx=G.reviewQueue.indexOf(id);
@@ -957,7 +1521,6 @@ function wbAdvance(){
   if(wbFind(id))G.reviewQueue.push(id);
   G.reviewId=null;
 }
-// 复习模式反馈：不加分、不扣血，直接延迟进入下一题
 function reviewNext(msg,bad,delay){
   setFeedback(msg,bad);G.phase="celebrate";
   clearTimeout(G.timer);G.timer=setTimeout(()=>{if(G&&G.phase==="celebrate")nextQuestion();},delay||1300);
@@ -976,18 +1539,16 @@ function choose(i){
       return;
     }
     if(G.isReward){
-      // 奖励题：答对后随机进入一款小游戏
       G.target=i;beep(760,.16,"sine");
       document.querySelectorAll("#options .opt").forEach((b,j)=>b.classList.toggle("dim",j!==i));
       launchMiniGame();
     }else{
-      // 普通题：答对即得分，轻量庆祝，不进蛇游戏
       celebrateAnswer();
     }
   }else{
     const btn=document.querySelectorAll("#options .opt")[i];if(btn)btn.classList.add("no");
+    floatPetReact("没关系，再仔细想想！💪");
     if(G.reviewMode){
-      // 复习模式答错：不扣血、不进蛇游戏，明确告知正确答案并再次安排此题
       recordAnswer(false,q.options[i]?q.options[i].label:"");wbAdvance();beep(180,.2,"square");
       reviewNext("再想想！正确答案是 "+q.answer+" ，这道题稍后还会再出现。",true,1800);
       return;
@@ -995,6 +1556,7 @@ function choose(i){
     G.wrongTries++;recordAnswer(false,q.options[i]?q.options[i].label:"");G.hearts--;beep(180,.22,"square");
     if(G.wrongTries>=2||G.hearts<=0){
       G.phase="navigate";G.target=q.correctIndex;
+      if(G.hearts>0)setGameViewMode("play","mini-snake");
       setFeedback("正确答案是 "+q.answer+" ，把它吃掉吧。",true);
       document.querySelectorAll("#options .opt").forEach((b,j)=>b.classList.toggle("dim",j!==q.correctIndex));
     }else setFeedback("再想想！还有 "+(2-G.wrongTries)+" 次机会。",true);
@@ -1015,20 +1577,20 @@ function renderReward(){
   rb.querySelector(".reward-label").textContent="奖励进度";
   const n=G.rewardCount%G.rewardEvery,left=G.rewardEvery-n;
   document.getElementById("rewardFill").style.width=((G.rewardEvery-left)/G.rewardEvery*100)+"%";
-  document.getElementById("rewardText").textContent=G.isReward?"答对本题玩小游戏！":("再答对 "+left+" 题解锁小游戏");
+  document.getElementById("rewardText").textContent=G.isReward?"答对本题自选小游戏！":("再答对 "+left+" 题解锁小游戏");
 }
 function loseHeart(){
   G.hearts--;beep(140,.3,"sawtooth");resetSnake();renderHUD();
   if(G.hearts<=0)gameOver();else setFeedback("撞到啦！重新来，目标不变。",true);
 }
 function applyScore(mult){
-  // mult 用于彩蛋关双倍
   const before=rankIdx(),base=20+Math.min(10,G.combo*2),gain=Math.round(base*(mult||1));
+  ensureToday(S);S.today.score+=gain;
   S.totalScore+=gain;G.combo++;G.sessionScore+=gain;
   const after=rankIdx();
   if(after>before){
     S.bestRank=Math.max(S.bestRank,after);
-    G.egg=true; // 段位升级 → 触发下一题彩蛋关
+    G.egg=true;
     toast("晋级 "+RANKS[after].name+"！下一题是彩蛋关，双倍得分！");beep(980,.3,"triangle");
   }
   save();renderHUD();
@@ -1041,51 +1603,74 @@ function comboBeep(){
 }
 function celebrateAnswer(){
   const gain=applyScore(1);
+  const excited=G.combo>=5;
+  const bAdd=excited?2:1;
+  S.pet.biscuit=(S.pet.biscuit||0)+bAdd;
+  save();renderFloatPet();
+  floatPetReact(excited?"太神啦！树果 🫐×2！":"答对啦！树果 🫐+1",true);
   comboBeep();
+  if(G.question&&G.question.speakWord&&S.settings.sound){speak(G.question.speakWord);}
   G.phase="celebrate";
-  setFeedback("+"+gain+" 分"+(G.combo>=3?" · 连对 "+G.combo+" 题！":"")+(G.egg?" · 下一题彩蛋关！":""),false);
+  setFeedback("+"+gain+" 分 · 🫐+"+bAdd+(excited?"（连对"+G.combo+"兴奋双倍！）":(G.combo>=3?" · 连对 "+G.combo+" 题！":""))+(G.egg?" · 下一题彩蛋关！":""),false);
   draw();
-  clearTimeout(G.timer);G.timer=setTimeout(()=>{if(G&&G.phase==="celebrate")nextQuestion();},900);
+  clearTimeout(G.timer);G.timer=setTimeout(()=>{if(G&&G.phase==="celebrate")nextQuestion();},1350);
 }
 function success(){
   const mult=G.isEgg?2:1;
   const gain=applyScore(mult);
+  S.pet.biscuit=(S.pet.biscuit||0)+2;save();renderFloatPet();
+  floatPetReact("吃掉啦！奖励树果 🫐×2！",true);
   comboBeep();
   G.phase="celebrate";
   setFeedback("+"+gain+" 分"+(mult===2?"（彩蛋双倍）":"")+"！准备下一题…",false);draw();
   clearTimeout(G.timer);G.timer=setTimeout(()=>{if(G&&G.phase==="celebrate")nextQuestion();},950);
 }
-// ============ 小游戏系统（奖励题） ============
-const MINI_GAMES=["snake","whack","match","link","spell"];
+
 const MINI_NAMES={snake:"贪吃蛇",whack:"打地鼠选单词",match:"单词配对翻牌",link:"单词连连看",spell:"拼单词射击"};
-// 小游戏难度梯度（按有效段位 0-5）：
-//   whack: 冒头间隔(ms) / 同时冒出的地鼠数 / 需击中次数
-//   match: 配对组数（卡片对数）
-//   link:  配对组数
-//   spell: 目标词是否允许更长（字母上限）
+const MINI_META={
+  snake:{ico:"🐍",name:"英语贪吃蛇",sub:"滑屏吃掉正确答案"},
+  whack:{ico:"🔨",name:"真·打地鼠",sub:"地鼠顶词限时敲击"},
+  match:{ico:"🃏",name:"翻牌配对",sub:"记忆中英文配对"},
+  link:{ico:"🔗",name:"单词连连看",sub:"点中英文快速消除"},
+  spell:{ico:"🎯",name:"拼单词射击",sub:"按顺序点出字母"}
+};
 function miniDiff(){
-  const r=effRank();
+  const r=effRank(),g=curGrade();
+  const stayMs=g<=4?2000:(g<=6?1500:1200);
+  const totalSec=g<=4?25:(g<=6?22:20);
   return {
     rank:r,
-    whackInterval:Math.max(500,900-r*80),   // 青铜900ms → 王者500ms
-    whackUp:2+Math.floor(r/2),              // 同时冒 2~4 只
-    whackNeed:3,                            // 击中次数（保持3）
-    matchPairs:3+Math.min(3,Math.floor(r/1.5)), // 3~6 组
+    whackStayMs:stayMs,
+    whackTotalSec:totalSec,
+    whackUp:g<=4?2:(g<=6?3:4),
+    whackNeed:3,
+    matchPairs:3+Math.min(3,Math.floor(r/1.5)),
     linkPairs:3+Math.min(3,Math.floor(r/1.5)),
-    spellMaxLen:4+Math.min(6,r*2)           // 字母数上限 4~10
+    spellMaxLen:4+Math.min(6,r*2)
   };
 }
 function launchMiniGame(){
-  // 随机选一款（贪吃蛇仍是其一）
-  G.miniType=rnd(MINI_GAMES);
-  G.phase="minigame";
-  if(G.miniType==="snake"){startSnakeMini();}else{startDomMini();}
-  renderHUD();
+  G.phase="pickmini";
+  const others=shuffle(["whack","match","link","spell"]).slice(0,2);
+  const choices=shuffle(["snake"].concat(others));
+  document.getElementById("pickMiniTitle").textContent=G.isEgg?"🌟 段位彩蛋关！双倍得分":"🎉 奖励时间！选一款小游戏";
+  document.getElementById("pickMiniSub").textContent=G.isEgg?"晋级奖励！挑一款小游戏拿双倍得分：":"答对 3 题解锁奖励！挑一个你最想玩的吧：";
+  const grid=document.getElementById("pickMiniGrid");
+  grid.innerHTML=choices.map(k=>'<button type="button" class="pick-card" data-m="'+k+'"><span class="pick-ico">'+MINI_META[k].ico+'</span><span class="pick-name">'+MINI_META[k].name+'</span><span class="pick-sub">'+MINI_META[k].sub+'</span></button>').join("");
+  grid.querySelectorAll(".pick-card").forEach(b=>b.onclick=()=>{
+    document.getElementById("pickMiniModal").classList.remove("show");
+    G.miniType=b.dataset.m;
+    G.phase="minigame";
+    if(G.miniType==="snake"){startSnakeMini();}else{startDomMini();}
+    renderHUD();
+  });
+  document.getElementById("pickMiniModal").classList.add("show");
 }
 function endMiniGame(){
-  // 小游戏完成 → 加分，进下一题
   const mult=G.isEgg?2:1;
   const gain=applyScore(mult);
+  S.pet.biscuit=(S.pet.biscuit||0)+2;save();renderFloatPet();
+  floatPetReact("小游戏过关！树果 🫐×2！",true);
   comboBeep();
   G.phase="celebrate";
   document.getElementById("options").style.display="";
@@ -1094,7 +1679,6 @@ function endMiniGame(){
   draw();
   clearTimeout(G.timer);G.timer=setTimeout(()=>{if(G&&G.phase==="celebrate")nextQuestion();},1100);
 }
-// 小游戏完成时的庆祝动画（撒花 + 成功音效），随后进入 endMiniGame
 function miniCelebrate(msg){
   G.phase="minigame";
   const box=document.getElementById("minigame");
@@ -1104,7 +1688,6 @@ function miniCelebrate(msg){
   clearMiniTimer();
   G.miniTimer=setTimeout(()=>{if(G&&G.phase==="minigame")endMiniGame();},700);
 }
-// 撒花粒子效果
 function burstConfetti(container){
   const colors=["#ef9f27","#639922","#185fa5","#e24b4a","#534ab7"];
   for(let i=0;i<26;i++){
@@ -1122,12 +1705,12 @@ function burstConfetti(container){
     setTimeout(()=>{try{p.remove();}catch(e){}},1500);
   }
 }
-function miniFail(msg){
-  // 小游戏失败（如打地鼠点错）：扣血但不重来，直接进入下一题
-  G.hearts--;beep(180,.25,"square");renderHUD();
+function miniFail(msg, noDamage){
+  if(!noDamage){G.hearts--;beep(180,.25,"square");renderHUD();}
+  else beep(320,.18,"sine");
   document.getElementById("options").style.display="";
   hideMini();
-  setFeedback(msg,true);
+  setFeedback(msg,!noDamage);
   G.phase="celebrate";
   clearTimeout(G.timer);G.timer=setTimeout(()=>{if(G&&G.phase==="celebrate"){if(G.hearts<=0)gameOver();else nextQuestion();}},1200);
 }
@@ -1143,10 +1726,15 @@ function showMiniTitle(){
   document.getElementById("miniTitle").textContent="🎮 奖励小游戏 · "+MINI_NAMES[G.miniType]+(G.isEgg?"（彩蛋双倍）":"");
   document.getElementById("miniTitle").style.display="flex";
 }
-function clearMiniTimer(){if(G&&G.miniTimer){clearInterval(G.miniTimer);clearTimeout(G.miniTimer);G.miniTimer=null;}}
+function clearMiniTimer(){
+  if(!G)return;
+  if(G.miniTimer){clearInterval(G.miniTimer);clearTimeout(G.miniTimer);G.miniTimer=null;}
+  if(G.miniTick){clearInterval(G.miniTick);G.miniTick=null;}
+  if(G.miniStay){clearTimeout(G.miniStay);G.miniStay=null;}
+}
 
-// --- 贪吃蛇小游戏 ---
 function startSnakeMini(){
+  setGameViewMode("play","mini-snake");
   document.getElementById("arena").style.display="";
   document.getElementById("minigame").style.display="none";
   document.getElementById("snakeLegend").style.display="";
@@ -1157,8 +1745,8 @@ function startSnakeMini(){
   setFeedback(G.isEgg?"彩蛋关！吃掉高亮的答案，双倍得分！":"答对啦！操控小蛇吃掉高亮的答案。",false);
   draw();
 }
-// --- 基于 DOM 的小游戏（打地鼠/翻牌/连连看/拼单词） ---
 function startDomMini(){
+  setGameViewMode("play","mini-dom");
   document.getElementById("arena").style.display="none";
   document.getElementById("snakeLegend").style.display="none";
   document.getElementById("miniLegend").style.display="";
@@ -1171,136 +1759,127 @@ function startDomMini(){
   else if(G.miniType==="spell")initSpell();
 }
 
-// 生成小游戏用的单词集合：目标英文单词 + 中文释义 + 干扰词
 function miniWords(){
   const q=G.question;
-  const all=WORDS_NEW.concat(WORDS_OLD);
+  const all=bookWords();
   const isCn=s=>/[\u4e00-\u9fff]/.test(s||"");
   const isIpa=s=>/^\/.*\/$/.test(s||"");
-  // 目标英文单词：优先 answer 若是英文单词；否则用 speakWord（listen 题的英文）
   let targetEn="";
-  if(q.answer&&!isCn(q.answer)&&!isIpa(q.answer)){targetEn=q.answer;}
-  else if(q.speakWord&&!isCn(q.speakWord)){targetEn=q.speakWord;}
-  // 若 speakWord 是句子（含空格多词），退回词表反查
+  if(q.answer&&!isCn(q.answer)&&!isIpa(q.answer))targetEn=q.answer;
+  else if(q.speakWord&&!isCn(q.speakWord))targetEn=q.speakWord;
   let rec=all.find(x=>x.en===targetEn);
-  if(!rec&&q.answer){
-    const byCn=all.find(x=>x.cn===q.answer);
-    if(byCn){targetEn=byCn.en;rec=byCn;}
-  }
-  if(!rec){
-    // 兜底：从同单元取一个词
-    rec=rnd(all.filter(x=>x.unit===q.unit&&x.en));
-    if(rec)targetEn=rec.en;
-  }
+  if(!rec&&q.answer){const byCn=all.find(x=>x.cn===q.answer);if(byCn){targetEn=byCn.en;rec=byCn;}}
+  if(!rec){rec=rnd(all.filter(x=>x.unit===q.unit&&x.en))||rnd(all);if(rec)targetEn=rec.en;}
   const targetCn=rec?rec.cn:(q.answer&&isCn(q.answer)?q.answer:"");
-  // 干扰词：从同单元词表取英文单词
   const unitPool=all.filter(x=>x.unit===q.unit&&x.en!==targetEn&&x.en&&!x.en.includes(" "));
-  const distract=shuffle(unitPool).slice(0,3).map(x=>x.en);
+  const fallbackPool=all.filter(x=>x.en!==targetEn&&x.en&&!x.en.includes(" "));
+  const distract=shuffle(unitPool.length>=3?unitPool:fallbackPool).slice(0,3).map(x=>x.en);
   return {target:targetEn,targetCn,distract,answer:q.answer};
 }
 
-// ---- 打地鼠选单词 ----
+const MOLE_SVG='<svg class="mg-mole-svg" viewBox="0 0 80 66"><ellipse cx="22" cy="18" rx="9" ry="9" fill="#8b5a2b"/><ellipse cx="58" cy="18" rx="9" ry="9" fill="#8b5a2b"/><ellipse cx="22" cy="18" rx="4.5" ry="4.5" fill="#d9a066"/><ellipse cx="58" cy="18" rx="4.5" ry="4.5" fill="#d9a066"/><path d="M12 66 C12 24 22 10 40 10 C58 10 68 24 68 66 Z" fill="#a66f3b" stroke="#6d431d" stroke-width="2.5"/><ellipse cx="40" cy="48" rx="18" ry="14" fill="#ecd2b0"/><circle cx="30" cy="30" r="4" fill="#1f2937"/><circle cx="50" cy="30" r="4" fill="#1f2937"/><circle cx="31.5" cy="28.5" r="1.4" fill="#fff"/><circle cx="51.5" cy="28.5" r="1.4" fill="#fff"/><ellipse cx="40" cy="39" rx="5.5" ry="3.8" fill="#e16b78"/><path d="M35 45 Q40 49 45 45" fill="none" stroke="#5b3416" stroke-width="2.2" stroke-linecap="round"/><path d="M18 40 L28 41 M18 45 L28 45 M62 40 L52 41 M62 45 L52 45" stroke="#6d431d" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
 function initWhack(){
-  const mw=miniWords();
-  const diff=miniDiff();
-  // 干扰词：从同单元取更多，保证每轮冒出的词各不相同
-  const all=WORDS_NEW.concat(WORDS_OLD);
-  const unitPool=all.filter(x=>x.unit===G.question.unit&&x.en&&x.en!==mw.target&&!x.en.includes(" ")).map(x=>x.en);
-  const distractPool=shuffle(unitPool).slice(0,8);
-  // 目标词+干扰词池：每轮随机排列，目标词只出现一次，其余都是不同干扰词
-  G.mini={hits:0,need:diff.whackNeed,target:mw.target,targetCn:mw.targetCn,distractPool,round:0,upCount:diff.whackUp};
+  const mw=miniWords(),diff=miniDiff();
+  const all=bookWords();
+  const pool1=all.filter(x=>x.unit===G.question.unit&&x.en&&x.en!==mw.target&&!x.en.includes(" ")).map(x=>x.en);
+  const pool2=all.filter(x=>x.en&&x.en!==mw.target&&!x.en.includes(" ")).map(x=>x.en);
+  const distractPool=shuffle(pool1.length>=6?pool1:pool2).slice(0,10);
+  const staySec=(diff.whackStayMs/1000).toFixed(1);
+  G.mini={hits:0,need:diff.whackNeed,target:mw.target,targetCn:mw.targetCn,distractPool,upCount:diff.whackUp,stayMs:diff.whackStayMs,totalSec:diff.whackTotalSec,endAt:Date.now()+diff.whackTotalSec*1000,locked:false};
   const box=document.getElementById("minigame");
-  box.innerHTML='<div class="mg-prompt">打地鼠！点出<b style="color:var(--green)">'+mw.target+'</b>（'+mw.targetCn+'）</div><div class="mg-sub">点对 <span id="whackDone">0</span>/'+diff.whackNeed+' 次过关，点错扣一颗心</div><div class="mg-whack" id="whackGrid"></div>';
+  box.innerHTML=
+    '<div class="mg-prompt">🔨 敲出顶着 <b style="color:var(--green)">'+escHtml(mw.target)+'</b>（'+escHtml(mw.targetCn)+'）的地鼠！</div>'+
+    '<div class="mg-sub">每波停留 <b>'+staySec+' 秒</b>（按'+curGrade()+'年级适配）· 漏掉不扣血 · 敲中 <span id="whackDone">0</span>/'+diff.whackNeed+' 次过关</div>'+
+    '<div class="mg-timer-row"><span>⏱ 剩余 <b id="whackSec">'+diff.whackTotalSec+'</b>s</span><div class="mg-timer-bar"><i id="whackTimeBar"></i></div></div>'+
+    '<div class="mg-whack-v2" id="whackGrid"></div>';
   const wg=document.getElementById("whackGrid");
-  // 9 个洞
   for(let i=0;i<9;i++){
-    const hole=document.createElement("div");hole.className="mg-hole";
-    const mole=document.createElement("div");mole.className="mg-mole";mole.dataset.w="";
-    mole.onclick=()=>whackHit(mole);
-    hole.appendChild(mole);wg.appendChild(hole);
+    const hole=document.createElement("div");hole.className="mg-hole-v2";
+    hole.innerHTML='<div class="mg-dirt-back"></div><div class="mg-mole-v2" data-w=""><div class="mg-board"></div>'+MOLE_SVG+'</div><div class="mg-dirt-front"></div>';
+    const mole=hole.querySelector(".mg-mole-v2");
+    mole.onclick=()=>whackHit(mole,hole);
+    wg.appendChild(hole);
   }
+  G.miniTick=setInterval(()=>{
+    if(!G||G.phase!=="minigame"||G.miniType!=="whack"){clearMiniTimer();return;}
+    const leftMs=Math.max(0,G.mini.endAt-Date.now());
+    const secEl=document.getElementById("whackSec"),barEl=document.getElementById("whackTimeBar");
+    if(secEl)secEl.textContent=Math.ceil(leftMs/1000);
+    if(barEl)barEl.style.width=(leftMs/(G.mini.totalSec*1000)*100)+"%";
+    if(leftMs<=0){clearMiniTimer();miniFail("时间到啦！不扣血，继续下一题加油~", true);}
+  },100);
   whackRound();
 }
 function whackRound(){
-  const wg=document.getElementById("whackGrid");if(!wg)return;
-  const moles=wg.querySelectorAll(".mg-mole");
-  moles.forEach(m=>m.classList.remove("up","good","bad"));
-  const m=G.mini;
-  // 每轮：1 个目标 + 若干不同干扰词，随机分配到不同洞
-  const roundWords=[m.target];
-  const dist=shuffle(m.distractPool).slice(0,m.upCount-1);
-  roundWords.push(...dist);
-  const idx=shuffle([...Array(moles.length).keys()]).slice(0,roundWords.length);
-  idx.forEach((mi,ki)=>{
-    moles[mi].dataset.w=roundWords[ki];
-    moles[mi].textContent=roundWords[ki];
-    moles[mi].classList.add("up");
+  const wg=document.getElementById("whackGrid");if(!wg||!G||G.phase!=="minigame"||G.miniType!=="whack")return;
+  const moles=wg.querySelectorAll(".mg-mole-v2");
+  moles.forEach(m=>{m.classList.remove("up","good","bad","whacked");m.dataset.w="";});
+  const m=G.mini;m.locked=false;
+  const roundWords=[m.target].concat(shuffle(m.distractPool).slice(0,m.upCount-1));
+  const idxs=shuffle([...Array(moles.length).keys()]).slice(0,roundWords.length);
+  idxs.forEach((mi,ki)=>{
+    const mole=moles[mi];
+    mole.dataset.w=roundWords[ki];
+    mole.querySelector(".mg-board").textContent=roundWords[ki];
+    mole.classList.add("up");
   });
-  m.round++;
+  clearTimeout(G.miniStay);
+  G.miniStay=setTimeout(()=>{
+    if(!G||G.phase!=="minigame"||G.miniType!=="whack"||m.locked)return;
+    moles.forEach(mm=>mm.classList.remove("up"));
+    G.miniTimer=setTimeout(()=>{if(G&&G.phase==="minigame"&&G.miniType==="whack")whackRound();},420);
+  },m.stayMs);
 }
-function whackHit(mole){
-  if(G.phase!=="minigame"||G.miniType!=="whack")return;
-  if(!mole.classList.contains("up"))return;
+function whackHit(mole,hole){
+  if(!G||G.phase!=="minigame"||G.miniType!=="whack")return;
+  if(!mole.classList.contains("up")||G.mini.locked)return;
   const m=G.mini,w=mole.dataset.w;
+  m.locked=true;
+  clearTimeout(G.miniStay);
+  const hm=document.createElement("div");hm.className="mg-hammer";hm.textContent="🔨";
+  hole.appendChild(hm);setTimeout(()=>{try{hm.remove();}catch(e){}},360);
   if(w===m.target){
-    mole.classList.add("good");mole.classList.add("pop");beep(760,.14);
-    m.hits++;document.getElementById("whackDone").textContent=m.hits;
-    if(m.hits>=m.need){clearMiniTimer();setTimeout(()=>miniCelebrate("全部打中！"),200);return;}
-    // 打中后短暂停顿，再进入下一轮
-    clearMiniTimer();
-    G.miniTimer=setTimeout(()=>{if(G.phase==="minigame"&&G.miniType==="whack")whackRound();},550);
+    mole.classList.add("good","whacked");beep(780,.14);
+    m.hits++;
+    const doneEl=document.getElementById("whackDone");if(doneEl)doneEl.textContent=m.hits;
+    if(m.hits>=m.need){clearMiniTimer();setTimeout(()=>miniCelebrate("🔨 全部敲中！"),220);return;}
+    G.miniTimer=setTimeout(()=>{if(G&&G.phase==="minigame"&&G.miniType==="whack")whackRound();},480);
   }else{
-    mole.classList.add("bad");beep(180,.2,"square");
+    mole.classList.add("bad","whacked");beep(180,.2,"square");
     clearMiniTimer();
-    const correct=m.target;
-    // 高亮正确答案
-    document.querySelectorAll("#whackGrid .mg-mole").forEach(mm=>{if(mm.dataset.w===correct)mm.classList.add("good");});
-    setTimeout(()=>miniFail("打错啦！正确是 "+correct+"（"+m.targetCn+"）"),500);
+    document.querySelectorAll("#whackGrid .mg-mole-v2").forEach(mm=>{if(mm.dataset.w===m.target)mm.classList.add("good");});
+    setTimeout(()=>miniFail("敲错地鼠啦！正确是 "+m.target+"（"+m.targetCn+"）",false),520);
   }
 }
 
-// ---- 单词配对翻牌 ----
 function initMatch(){
-  const mw=miniWords();
-  const diff=miniDiff();
-  // 组数随段位增加：3~6 组
-  const all=WORDS_NEW.concat(WORDS_OLD);
-  const unitPool=all.filter(x=>x.unit===G.question.unit&&x.en&&x.en!==mw.target&&!x.en.includes(" ")).map(x=>x.en);
-  const distract=shuffle(unitPool).slice(0,diff.matchPairs-1);
+  const mw=miniWords(),diff=miniDiff(),all=bookWords();
+  const pool1=all.filter(x=>x.unit===G.question.unit&&x.en&&x.en!==mw.target&&!x.en.includes(" ")).map(x=>x.en);
+  const pool2=all.filter(x=>x.en&&x.en!==mw.target&&!x.en.includes(" ")).map(x=>x.en);
+  const distract=shuffle(pool1.length>=diff.matchPairs?pool1:pool2).slice(0,diff.matchPairs-1);
   const pairWords=[mw.target].concat(distract);
-  const cnMap={};
-  pairWords.forEach(w=>{
-    const f=all.find(x=>x.en===w);cnMap[w]=f?f.cn:(w===mw.target?mw.targetCn:"");
-  });
-  let cards=[];
-  pairWords.forEach(w=>{
-    cards.push({k:w,label:w,kind:"en"});
-    cards.push({k:w,label:cnMap[w],kind:"cn"});
-  });
+  const cnMap={};pairWords.forEach(w=>{const f=all.find(x=>x.en===w);cnMap[w]=f?f.cn:(w===mw.target?mw.targetCn:"");});
+  let cards=[];pairWords.forEach(w=>{cards.push({k:w,label:w,kind:"en"});cards.push({k:w,label:cnMap[w],kind:"cn"});});
   cards=shuffle(cards);
-  const cols=pairWords.length<=3?4:(pairWords.length<=4?4:6);
+  const cols=pairWords.length<=4?4:6;
   G.mini={flipped:[],matched:0,total:pairWords.length,lock:false,miss:0,cnMap};
   const box=document.getElementById("minigame");
   box.innerHTML='<div class="mg-prompt">翻牌配对：把英文和中文配对</div><div class="mg-sub">已配对 <span id="matchDone">0</span>/'+pairWords.length+' · 失误 <span id="matchMiss">0</span></div><div class="mg-grid" style="grid-template-columns:repeat('+cols+',1fr)" id="matchGrid"></div>';
   const mg=document.getElementById("matchGrid");
   cards.forEach((c,i)=>{
     const cell=document.createElement("button");cell.className="mg-cell";cell.dataset.i=i;cell.dataset.k=c.k;cell.dataset.kind=c.kind;
-    cell.innerHTML='<span class="mg-face">?</span>';
-    cell.onclick=()=>matchFlip(cell,i,c);
-    mg.appendChild(cell);
+    cell.innerHTML='<span class="mg-face">?</span>';cell.onclick=()=>matchFlip(cell,i,c);mg.appendChild(cell);
   });
 }
 function matchFlip(cell,i,c){
-  // 锁定期间、已翻开的牌、已配对的牌，都不允许再点
   if(G.mini.lock||cell.classList.contains("flipped")||cell.classList.contains("good"))return;
-  // 翻开展示内容
-  cell.innerHTML='<span class="mg-face">'+c.label+'</span>';
+  cell.innerHTML='<span class="mg-face">'+escHtml(c.label)+'</span>';
   cell.classList.add("hit","flip","flipped");
   G.mini.flipped.push({i,cell,k:c.k,kind:c.kind});
   if(G.mini.flipped.length===2){
     G.mini.lock=true;
     const A=G.mini.flipped[0],B=G.mini.flipped[1];
-    // 正确配对：英文↔中文 且关键词相同（且不是同一张牌）
     const ok=(A.k===B.k)&&(A.kind!==B.kind)&&(A.i!==B.i);
     if(ok){
       G.mini.matched++;beep(760,.14);
@@ -1310,7 +1889,6 @@ function matchFlip(cell,i,c){
       G.mini.flipped=[];G.mini.lock=false;
       if(G.mini.matched>=G.mini.total){setTimeout(()=>miniCelebrate("全部配对成功！"),300);}
     }else{
-      // 配对失败：计一次失误，两张牌短暂停留后一起盖回
       G.mini.miss++;beep(240,.15,"triangle");
       document.getElementById("matchMiss").textContent=G.mini.miss;
       A.cell.classList.add("shake");B.cell.classList.add("shake");
@@ -1323,80 +1901,63 @@ function matchFlip(cell,i,c){
   }
 }
 
-// ---- 单词连连看 ----
 function initLink(){
-  const mw=miniWords();
-  const diff=miniDiff();
-  const all=WORDS_NEW.concat(WORDS_OLD);
-  const unitPool=all.filter(x=>x.unit===G.question.unit&&x.en&&x.en!==mw.target&&!x.en.includes(" ")).map(x=>x.en);
-  const distract=shuffle(unitPool).slice(0,diff.linkPairs-1);
+  const mw=miniWords(),diff=miniDiff(),all=bookWords();
+  const pool1=all.filter(x=>x.unit===G.question.unit&&x.en&&x.en!==mw.target&&!x.en.includes(" ")).map(x=>x.en);
+  const pool2=all.filter(x=>x.en&&x.en!==mw.target&&!x.en.includes(" ")).map(x=>x.en);
+  const distract=shuffle(pool1.length>=diff.linkPairs?pool1:pool2).slice(0,diff.linkPairs-1);
   const pairWords=[mw.target].concat(distract);
   const cnMap={};pairWords.forEach(w=>{const f=all.find(x=>x.en===w);cnMap[w]=f?f.cn:(w===mw.target?mw.targetCn:"");});
-  let cells=[];
-  pairWords.forEach(w=>{
-    cells.push({k:w,label:w,kind:"en"});
-    cells.push({k:w,label:cnMap[w],kind:"cn"});
-  });
+  let cells=[];pairWords.forEach(w=>{cells.push({k:w,label:w,kind:"en"});cells.push({k:w,label:cnMap[w],kind:"cn"});});
   cells=shuffle(cells);
-  const cols=pairWords.length<=3?4:(pairWords.length<=4?4:6);
+  const cols=pairWords.length<=4?4:6;
   G.mini={sel:null,matched:0,total:pairWords.length,cnMap};
   const box=document.getElementById("minigame");
   box.innerHTML='<div class="mg-prompt">连连看：点英文，再点它的中文</div><div class="mg-sub">已消除 <span id="linkDone">0</span>/'+pairWords.length+'</div><div class="mg-grid" style="grid-template-columns:repeat('+cols+',1fr)" id="linkGrid"></div>';
   const lg=document.getElementById("linkGrid");
   cells.forEach((c,i)=>{
     const cell=document.createElement("button");cell.className="mg-cell";cell.dataset.i=i;cell.dataset.k=c.k;
-    cell.innerHTML='<span>'+c.label+'</span>';cell.onclick=()=>linkPick(cell,i,c);
-    lg.appendChild(cell);
+    cell.innerHTML='<span>'+escHtml(c.label)+'</span>';cell.onclick=()=>linkPick(cell,i,c);lg.appendChild(cell);
   });
 }
 function linkPick(cell,i,c){
   if(cell.classList.contains("good"))return;
   if(G.mini.sel!==null&&G.mini.sel===i)return;
   const allCells=document.querySelectorAll("#linkGrid .mg-cell");
-  if(G.mini.sel===null){
-    G.mini.sel=i;cell.classList.add("target");
-  }else{
+  if(G.mini.sel===null){G.mini.sel=i;cell.classList.add("target");}
+  else{
     const prev=G.mini.sel,prevCell=allCells[prev];
-    const prevC=prevCell.dataset.k,curC=cell.dataset.k;
-    if(prevC===curC&&prev!==i){
+    if(prevCell.dataset.k===cell.dataset.k&&prev!==i){
       G.mini.matched++;beep(760,.14);
       document.getElementById("linkDone").textContent=G.mini.matched;
-      prevCell.classList.remove("target");
-      prevCell.classList.add("good","matched");cell.classList.add("good","matched");
+      prevCell.classList.remove("target");prevCell.classList.add("good","matched");cell.classList.add("good","matched");
       G.mini.sel=null;
       if(G.mini.matched>=G.mini.total){setTimeout(()=>miniCelebrate("全部消除！"),300);}
     }else{
       beep(240,.15,"triangle");
-      prevCell.classList.remove("target");
-      prevCell.classList.add("shake");
-      cell.classList.add("shake");
+      prevCell.classList.remove("target");prevCell.classList.add("shake");cell.classList.add("shake");
       setTimeout(()=>{prevCell.classList.remove("shake");cell.classList.remove("shake");},400);
       G.mini.sel=null;
     }
   }
 }
 
-// ---- 拼单词射击 ----
 function initSpell(){
-  const mw=miniWords();
-  const diff=miniDiff();
-  // 目标词：若太长，选同单元里长度合适的词（难度梯度控制长度上限）
+  const mw=miniWords(),diff=miniDiff(),all=bookWords();
   let word=mw.target;
-  const all=WORDS_NEW.concat(WORDS_OLD);
   if(word.replace(/\s/g,"").length>diff.spellMaxLen){
     const unitPool=all.filter(x=>x.unit===G.question.unit&&x.en&&x.en.replace(/\s/g,"").length<=diff.spellMaxLen&&x.en.replace(/\s/g,"").length>=3).map(x=>x.en);
-    if(unitPool.length)word=rnd(unitPool);
-    else word=word.replace(/\s/g,"");
+    if(unitPool.length)word=rnd(unitPool);else word=word.replace(/\s/g,"");
   }
   const wordRec=all.find(x=>x.en===word);
   const wordCn=wordRec?wordRec.cn:(word===mw.target?mw.targetCn:"");
-  const letters=word.replace(/\s/g,"").split("");
+  const letters=word.replace(/[^a-zA-Z]/g,"").toLowerCase().split("");
   const extraCount=Math.min(6,letters.length);
   const extra=shuffle("abcdefghijklmnopqrstuvwxyz".split("").filter(ch=>!letters.includes(ch))).slice(0,extraCount);
   const pool=shuffle(letters.concat(extra));
   G.mini={word,letters:letters.slice(),idx:0,wordCn};
   const box=document.getElementById("minigame");
-  box.innerHTML='<div class="mg-prompt">拼出单词（提示：'+wordCn+'）</div><div class="mg-word" id="spellWord">'+letters.map(()=>'<span class="slot">_</span>').join("")+'</div><div class="mg-letters" id="spellLetters">'+pool.map((l,i)=>'<button class="mg-letter" data-i="'+i+'" data-l="'+l+'">'+l.toUpperCase()+'</button>').join("")+'</div><div class="mg-sub">按正确顺序点击字母拼出单词</div>';
+  box.innerHTML='<div class="mg-prompt">拼出单词（提示：'+escHtml(wordCn)+'）</div><div class="mg-word" id="spellWord">'+letters.map(()=>'<span class="slot">_</span>').join("")+'</div><div class="mg-letters" id="spellLetters">'+pool.map((l,i)=>'<button class="mg-letter" data-i="'+i+'" data-l="'+l+'">'+l.toUpperCase()+'</button>').join("")+'</div><div class="mg-sub">按正确顺序点击字母拼出单词</div>';
   document.querySelectorAll("#spellLetters .mg-letter").forEach(b=>b.onclick=()=>spellPick(b));
 }
 function spellPick(b){
@@ -1406,15 +1967,10 @@ function spellPick(b){
     b.classList.add("used","pop");beep(660,.1);
     G.mini.idx++;
     const spans=document.querySelectorAll("#spellWord .slot");
-    if(spans[G.mini.idx-1]){
-      spans[G.mini.idx-1].textContent=l.toUpperCase();
-      spans[G.mini.idx-1].classList.add("filled");
-    }
+    if(spans[G.mini.idx-1]){spans[G.mini.idx-1].textContent=l.toUpperCase();spans[G.mini.idx-1].classList.add("filled");}
     if(G.mini.idx>=G.mini.letters.length){
       beep(880,.15);
-      // 成功动画：单词放大 + 撒花
-      const wordEl=document.getElementById("spellWord");
-      if(wordEl){wordEl.classList.add("done");}
+      const wordEl=document.getElementById("spellWord");if(wordEl)wordEl.classList.add("done");
       setTimeout(()=>miniCelebrate("拼对啦！"+G.mini.word),350);
     }
   }else{
@@ -1467,8 +2023,9 @@ function loop(ts){
   draw();RAF=requestAnimationFrame(loop);
 }
 function startGame(review,singleId){
+  if(!review&&(!CUR_BOOK||!CUR_BOOK.words.length)){toast("词库正在加载，请稍候…");return;}
   cancelAnimationFrame(RAF);clearMiniTimer();
-  G={hearts:3,combo:0,sessionScore:0,phase:"answer",question:null,target:-1,wrongTries:0,snake:[],dir:{x:1,y:0},nextDir:{x:1,y:0},turns:[],foods:[],obstacles:[],last:0,acc:0,rewardEvery:5,rewardCount:0,isReward:false,isEgg:false,egg:false,miniType:null,mini:null,miniTimer:null,
+  G={hearts:3,combo:0,sessionScore:0,phase:"answer",question:null,target:-1,wrongTries:0,snake:[],dir:{x:1,y:0},nextDir:{x:1,y:0},turns:[],foods:[],obstacles:[],last:0,acc:0,rewardEvery:3,rewardCount:0,isReward:false,isEgg:false,egg:false,miniType:null,mini:null,miniTimer:null,miniTick:null,miniStay:null,
      reviewMode:!!review,reviewId:null,reviewQueue:review?(singleId?[singleId]:shuffle(S.wrongBook.map(e=>e.id))):[],reviewTotal:0};
   if(G.reviewMode)G.reviewTotal=G.reviewQueue.length;
   resetSnake();document.getElementById("gameOverlay").style.display="none";show("game");setupCanvas();nextQuestion();RAF=requestAnimationFrame(loop);
@@ -1485,7 +2042,7 @@ function endReview(){
   toast(left?("复习完成！错题本还有 "+left+" 题，继续加油"):"🎉 全部掌握！错题本已清空");
 }
 function gameOver(){
-  cancelAnimationFrame(RAF);clearMiniTimer();G.phase="over";
+  cancelAnimationFrame(RAF);clearMiniTimer();G.phase="over";setGameViewMode("play","mini-dom");
   document.getElementById("options").style.display="";
   hideMini();
   document.getElementById("overTitle").textContent="这一局结束啦";
@@ -1515,9 +2072,7 @@ function renderPhonics(){
 }
 function openPhon(sym,keep){
   pSel=sym;const p=PHONEMES.find(x=>x.sym===sym);if(!p)return;
-  // 全局词库（含音标）用于生成干扰项
-  const pool=WORDS_NEW.filter(w=>w.ipa);
-  // 取 n 个与 answer 不同、且不含空格（纯单词更清晰）的干扰词
+  const pool=PHONEMES.flatMap(x=>x.exs);
   function distractWords(answer,n){
     const cand=shuffle(pool.map(w=>w.en)).filter(en=>en!==answer&&!en.includes(" "));
     const out=[];for(const en of cand){if(!out.includes(en))out.push(en);if(out.length>=n)break;}
@@ -1531,35 +2086,15 @@ function openPhon(sym,keep){
   const modes=["pick","target","listen","spell","odd"];
   const mode=modes[Math.floor(Math.random()*modes.length)];
   let opts=[],right="",qText="",listenText="";
-  if(mode==="pick"){
-    qText="下面哪个单词含有 "+p.sym+" 这个音？";
-    right=p.exs[0].en;
-    opts=shuffle([right].concat(distractWords(right,3)));
-  }else if(mode==="target"){
-    const w=p.exs[Math.floor(Math.random()*p.exs.length)];
-    qText="单词 "+w.en+" 中含有的音标是哪一个？";
-    right=p.sym;
-    opts=shuffle([right].concat(distractSyms(right,3)));
-  }else if(mode==="listen"){
-    const w=p.exs[0];listenText=w.en;
-    qText="听一听，这个单词的音标是哪一个？";
-    right=p.sym;
-    opts=shuffle([right].concat(distractSyms(right,3)));
-  }else if(mode==="spell"){
-    const w=p.exs[Math.floor(Math.random()*p.exs.length)];
-    qText="音标 "+w.ipa+" 对应哪个单词？";
-    right=w.en;
-    opts=shuffle([right].concat(distractWords(right,3)));
-  }else{
-    const w=p.exs[0];right=w.en;
-    qText="下面哪个单词的发音与其他不同？";
-    opts=shuffle([right].concat(distractWords(right,3)));
-  }
+  if(mode==="pick"){qText="下面哪个单词含有 "+p.sym+" 这个音？";right=p.exs[0].en;opts=shuffle([right].concat(distractWords(right,3)));}
+  else if(mode==="target"){const w=p.exs[Math.floor(Math.random()*p.exs.length)];qText="单词 "+w.en+" 中含有的音标是哪一个？";right=p.sym;opts=shuffle([right].concat(distractSyms(right,3)));}
+  else if(mode==="listen"){const w=p.exs[0];listenText=w.en;qText="听一听，这个单词含有的音标是哪一个？";right=p.sym;opts=shuffle([right].concat(distractSyms(right,3)));}
+  else if(mode==="spell"){const w=p.exs[Math.floor(Math.random()*p.exs.length)];qText="音标 "+w.ipa+" 对应哪个单词？";right=w.en;opts=shuffle([right].concat(distractWords(right,3)));}
+  else{const w=p.exs[0];right=w.en;qText="下面哪个单词的发音与其他不同？";opts=shuffle([right].concat(distractWords(right,3)));}
   pQuiz={p,mode,opts,right,listenText};
   const box=document.getElementById("phonDetail");box.style.display="block";
   const exsHtml=p.exs.slice(0,5).map(e=>'<span class="ph-ex" title="'+e.cn+'">'+e.en+' <small>'+e.ipa+'</small></span>').join("");
-  box.innerHTML='<div class="pd-top"><div class="pd-sym">'+p.sym+'</div><div class="pd-info"><h3>'+p.ex+' '+p.exIpa+'</h3><p>'+p.tip+'</p><p class="note">掌握进度：'+Math.min(2,S.phonics.n[p.sym]||0)+' / 2 次答对</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="playPhonSound">🔊 听音标发音</button><button class="btn ghost" id="playPhon">听示例单词</button></div></div>'+
-    '<p class="note" style="margin-top:8px">提示：「听音标发音」用声学合成发出独立的纯音素（元音用共振峰、辅音用噪声+滤波，不读单词），帮助听清单个音；真人标准读音请以课本配套音频为准，也可点「听示例单词」对照。</p>'+
+  box.innerHTML='<div class="pd-top"><div class="pd-sym">'+p.sym+'</div><div class="pd-info"><h3>'+p.ex+' '+p.exIpa+'</h3><p>'+p.tip+'</p><p class="note">掌握进度：'+Math.min(2,S.phonics.n[p.sym]||0)+' / 2 次答对</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="playPhonSound">🔊 听标准音标</button><button class="btn ghost" id="playPhon">听示例单词</button></div></div>'+
     '<div class="ph-exs">'+exsHtml+'</div>'+
     '<div class="q-sub" style="margin-top:14px;font-weight:600">'+qText+'</div>'+
     (mode==="listen"?'<div class="listen-row" style="margin-top:8px"><button class="btn ghost" id="playPhon2">再听一次</button></div>':'')+
@@ -1576,7 +2111,7 @@ function answerPhon(i){
     const n=S.phonics.n[pQuiz.p.sym];const fb=document.getElementById("phonFeedback");fb.className="feedback";fb.textContent=n>=2?"掌握啦！":"答对了，再答一次就掌握。";
     document.querySelectorAll("#phonOpts .opt")[i].classList.add("ok");
     setTimeout(()=>renderPhonics(),900);
-  }else{beep(180,.2,"square");document.getElementById("phonFeedback").className="feedback bad";document.getElementById("phonFeedback").textContent="再想想，可以点「听示例」或看上面的例词。";document.querySelectorAll("#phonOpts .opt")[i].classList.add("no");}
+  }else{beep(180,.2,"square");document.getElementById("phonFeedback").className="feedback bad";document.getElementById("phonFeedback").textContent="再想想，可以点「听示例单词」对照。";document.querySelectorAll("#phonOpts .opt")[i].classList.add("no");}
 }
 
 let pinBuf="";
@@ -1589,21 +2124,324 @@ function renderKeypad(){
 }
 function updateDots(){document.querySelectorAll("#pinDots i").forEach((d,i)=>d.classList.toggle("on",i<pinBuf.length));}
 function checkPin(){if(pinBuf===String(S.pin||"1234")){pinBuf="";updateDots();show("parent");}else{toast("密码不对，再试一次");pinBuf="";updateDots();}}
-
 function renderParent(){
   const a=S.stats.answered,c=S.stats.correct;
   document.getElementById("stTotal").textContent=a;document.getElementById("stAcc").textContent=a?Math.round(c/a*100)+"%":"—";
   document.getElementById("stRank").textContent=RANKS[rankIdx()].name;
   document.getElementById("stPhon").textContent=PHONEMES.filter(isMastered).length+"/44";
-  const units=S.book==="new"?["Amazing places","Getting together","Healthy life","Managing money","Exploring space","Energy & nature"]:["问路","出行方式","周末计划","笔友","职业","情绪"];
-  document.getElementById("unitStats").innerHTML=units.map((u,i)=>{const st=S.stats.perUnit[S.book+"-"+(i+1)]||{a:0,c:0};const pct=st.a?Math.round(st.c/st.a*100):0;return '<div class="unit-row"><span class="name">U'+(i+1)+' '+u.slice(0,6)+'</span><span class="bar"><i style="width:'+pct+'%;background:'+(pct>=80?"#639922":pct>=60?"#ef9f27":"#e24b4a")+'"></i></span><span class="val">'+(st.a?pct+"%":"—")+'</span></div>';}).join("");
+  const units=CUR_BOOK?CUR_BOOK.units:[];
+  document.getElementById("unitStats").innerHTML=units.map(u=>{const st=S.stats.perUnit[S.book+"-"+u.u]||{a:0,c:0};const pct=st.a?Math.round(st.c/st.a*100):0;return '<div class="unit-row"><span class="name">U'+u.u+' '+u.cn.slice(0,4)+'</span><span class="bar"><i style="width:'+pct+'%;background:'+(pct>=80?"#639922":pct>=60?"#ef9f27":"#e24b4a")+'"></i></span><span class="val">'+(st.a?pct+"%":"—")+'</span></div>';}).join("");
   const wrong=Object.values(S.stats.wrongWords).sort((x,y)=>y.n-x.n).slice(0,16);
   document.getElementById("wrongEmpty").style.display=wrong.length?"none":"block";
   document.getElementById("wrongStats").innerHTML=wrong.map(w=>'<span class="wrong-item"><b>'+w.en+'</b> '+w.cn+' ×'+w.n+'</span>').join("");
   document.getElementById("phonMini").innerHTML=PHONEMES.map(p=>'<div class="pp'+(isMastered(p)?" mastered":"")+'" title="'+p.sym+' '+p.ex+'">'+p.sym.replace(/\//g,"")+'</div>').join("");
-  document.getElementById("recentList").innerHTML=S.stats.recent.slice(0,12).map(r=>new Date(r.t).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+" · U"+r.u+" · "+r.type+" · "+r.en+" · "+(r.ok?"答对":"答错")).join("<br>")||"暂无记录";
-  document.getElementById("bookSelect").value=S.book;document.getElementById("speedSelect").value=String(S.settings.speed);document.getElementById("accentSelect").value=S.settings.accent||"us";
+  document.getElementById("recentList").innerHTML=S.stats.recent.slice(0,12).map(r=>new Date(r.t).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+" · U"+r.u+" · "+(TYPE_NAMES[r.type]||r.type)+" · "+r.en+" · "+(r.ok?"答对":"答错")).join("<br>")||"暂无记录";
+  document.getElementById("speedSelect").value=String(S.settings.speed);document.getElementById("accentSelect").value=S.settings.accent||"us";
 }
+
+function petExpNeed(lv){return 30+(lv-1)*20;}
+function renderPetCard(){
+  const box=document.getElementById("petCard");if(!box)return;
+  const p=S.pet||defaultPet();
+  if(!p.adopted){
+    box.innerHTML='<div class="pet-adopt-empty">'+
+      '<img id="homeAdoptPreview" class="poke-img" alt="皮卡丘" style="margin:0 auto;display:block">'+
+      '<div style="font-size:17px;font-weight:800;margin-top:4px">领养你的宝可梦伙伴</div>'+
+      '<p>妙蛙种子、小火龙、杰尼龟、皮卡丘等 8 只任选！答对赚树果 🫐，消灭错题赢糖果 🍬，一路进化！</p>'+
+      '<button class="btn primary" id="openAdoptBtn" style="width:100%">⚪ 立即免费领养</button></div>';
+    setPokeImg(document.getElementById("homeAdoptPreview"),25);
+    document.getElementById("openAdoptBtn").onclick=openAdoptModal;
+    return;
+  }
+  const info=pokeInfo(p.type,p.lv),need=petExpNeed(p.lv),pct=Math.min(100,Math.round(p.exp/need*100));
+  const chainHtml=info.fam.stages.map((s,i)=>'<span class="evo-node'+(i===info.idx?" now":"")+'">'+s.name+(s.lv>1?"(Lv."+s.lv+")":"")+'</span>').join("→");
+  box.innerHTML=
+    '<div class="pet-top"><div class="pet-name-wrap"><span class="pet-name">'+escHtml(p.name||info.cur.name)+'</span><span class="pet-lv">Lv.'+p.lv+'</span></div><span class="pet-stage-tag">'+info.cur.name+'</span></div>'+
+    '<div class="pet-stage" id="petStage"><div class="pet-svg-wrap" id="petSvgWrap"><img id="homePetImg" class="poke-img" alt="'+escHtml(info.cur.name)+'"></div></div>'+
+    '<div class="evo-chain">'+chainHtml+'</div>'+
+    '<div class="pet-exp-row"><span>成长经验'+(info.next?'（Lv.'+info.next.lv+'进化）':'（已满阶）')+'</span><span>'+p.exp+' / '+need+'</span></div>'+
+    '<div class="pet-bar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="pet-feed-row">'+
+      '<button class="feed-btn biscuit" id="feedBiscuitBtn" '+(p.biscuit>0?"":"disabled")+'>🫐 喂树果 ('+(p.biscuit||0)+')</button>'+
+      '<button class="feed-btn meat" id="feedMeatBtn" '+(p.meat>0?"":"disabled")+'>🍬 喂糖果 ('+(p.meat||0)+')</button>'+
+    '</div>'+
+    '<div class="pet-mini-actions"><button type="button" id="petRenameBtn">改名/换宝可梦</button></div>';
+  setPokeImg(document.getElementById("homePetImg"),info.cur.id);
+  document.getElementById("petStage").onclick=()=>{
+    const w=document.getElementById("petSvgWrap");
+    if(w){w.classList.remove("jump");void w.offsetWidth;w.classList.add("jump");}
+    beep(680,.08,"sine");
+    showPetPop("💖 "+info.cur.name+"很开心！");
+  };
+  document.getElementById("feedBiscuitBtn").onclick=()=>feedPet("biscuit");
+  document.getElementById("feedMeatBtn").onclick=()=>feedPet("meat");
+  document.getElementById("petRenameBtn").onclick=openAdoptModal;
+}
+function showPetPop(text){
+  const st=document.getElementById("petStage");if(!st)return;
+  const el=document.createElement("div");el.className="pet-pop";el.textContent=text;
+  st.appendChild(el);setTimeout(()=>{try{el.remove();}catch(e){}},900);
+}
+function renderFloatPet(){
+  const wrap=document.getElementById("floatPet");if(!wrap)return;
+  const p=S.pet||defaultPet();
+  if(!p.adopted){wrap.style.display="none";return;}
+  wrap.style.display="flex";
+  wrap.classList.toggle("minimized",!!p.minimized);
+  const info=pokeInfo(p.type,p.lv);
+  setPokeImg(document.getElementById("fpImg"),info.cur.id);
+  document.getElementById("fpLv").textContent="Lv."+p.lv+" "+info.cur.name;
+  document.getElementById("fpBerryNum").textContent=p.biscuit||0;
+  document.getElementById("fpCandyNum").textContent=p.meat||0;
+  document.getElementById("fpBerryBtn").classList.toggle("empty",!(p.biscuit>0));
+  document.getElementById("fpCandyBtn").classList.toggle("empty",!(p.meat>0));
+}
+let fpBubbleTimer=null;
+function floatPetReact(text,happy){
+  const p=S.pet;if(!p||!p.adopted||p.minimized)return;
+  const b=document.getElementById("fpBubble"),body=document.getElementById("fpBody");
+  if(b){b.textContent=text;b.classList.add("show");clearTimeout(fpBubbleTimer);fpBubbleTimer=setTimeout(()=>b.classList.remove("show"),2200);}
+  if(happy&&body){
+    body.classList.remove("jump");void body.offsetWidth;body.classList.add("jump");
+    const h=document.createElement("div");h.className="fp-heart";h.textContent="💖";
+    body.appendChild(h);setTimeout(()=>{try{h.remove();}catch(e){}},900);
+  }
+}
+function feedPet(kind){
+  const p=S.pet;if(!p||!p.adopted)return;
+  const addExp=kind==="meat"?30:10;
+  if(kind==="meat"){if((p.meat||0)<=0){toast("没有神奇糖果啦，去错题本消灭错题就能获得 🍬×3！");return;}p.meat--;}
+  else{if((p.biscuit||0)<=0){toast("没有树果啦，答对题目就能获得 🫐！");return;}p.biscuit--;}
+  p.totalFed=(p.totalFed||0)+1;
+  const before=pokeInfo(p.type,p.lv);
+  p.exp+=addExp;
+  let leveled=false;
+  while(p.exp>=petExpNeed(p.lv)){p.exp-=petExpNeed(p.lv);p.lv++;leveled=true;}
+  const after=pokeInfo(p.type,p.lv);
+  save();renderPetCard();renderFloatPet();
+  const w=document.getElementById("petSvgWrap"),hi=document.getElementById("homePetImg"),fi=document.getElementById("fpImg");
+  if(w){w.classList.remove("jump");void w.offsetWidth;w.classList.add("jump");}
+  if(after.idx>before.idx){
+    if(hi)hi.classList.add("evo-flash");
+    if(fi)fi.classList.add("evo-flash");
+    beep(980,.2,"triangle");setTimeout(()=>beep(1180,.25,"triangle"),140);
+    showPetPop("✨ 进化成「"+after.cur.name+"」！");
+    floatPetReact("✨ 进化成 "+after.cur.name+" 啦！",true);
+    toast("🎉 恭喜！你的宝可梦进化成「"+after.cur.name+"」啦！");
+  }else if(leveled){
+    beep(880,.18,"triangle");
+    showPetPop("⬆️ 升级 Lv."+p.lv+"！");
+    floatPetReact("⬆️ 升到 Lv."+p.lv+" 啦！",true);
+    toast("🎉 "+(p.name||after.cur.name)+" 升到 Lv."+p.lv+" 啦！");
+  }else{
+    beep(720,.1,"sine");
+    showPetPop((kind==="meat"?"🍬":"🫐")+" 经验 +"+addExp);
+    floatPetReact((kind==="meat"?"🍬 好吃！经验+30":"🫐 嚼嚼嚼~ 经验+10"),true);
+  }
+}
+
+(function initFloatPetDrag(){
+  const wrap=document.getElementById("floatPet"),body=document.getElementById("fpBody");
+  let dragging=false,moved=false,sx=0,sy=0,sr=14,sb=18;
+  body.addEventListener("pointerdown",e=>{
+    dragging=true;moved=false;sx=e.clientX;sy=e.clientY;
+    const rect=wrap.getBoundingClientRect();
+    sr=window.innerWidth-rect.right;sb=window.innerHeight-rect.bottom;
+    body.setPointerCapture(e.pointerId);
+  });
+  body.addEventListener("pointermove",e=>{
+    if(!dragging)return;
+    const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)>6||Math.abs(dy)>6)moved=true;
+    if(!moved)return;
+    const nr=Math.max(6,Math.min(window.innerWidth-120,sr-dx));
+    const nb=Math.max(6,Math.min(window.innerHeight-120,sb-dy));
+    wrap.style.right=nr+"px";wrap.style.bottom=nb+"px";
+  });
+  body.addEventListener("pointerup",()=>{
+    if(!dragging)return;dragging=false;
+    if(!moved){
+      beep(680,.08,"sine");
+      const lines=["继续背单词，我要进化！✨","点左边树果可以喂我哦 🫐","答对 3 题就能玩小游戏啦 🎮","加油！你是最棒的训练家！💪"];
+      floatPetReact(rnd(lines),true);
+    }
+  });
+  document.getElementById("fpBerryBtn").onclick=e=>{e.stopPropagation();feedPet("biscuit");};
+  document.getElementById("fpCandyBtn").onclick=e=>{e.stopPropagation();feedPet("meat");};
+  document.getElementById("fpCollapseBtn").onclick=e=>{e.stopPropagation();S.pet.minimized=true;save();renderFloatPet();};
+  document.getElementById("fpExpandBtn").onclick=e=>{e.stopPropagation();S.pet.minimized=false;save();renderFloatPet();floatPetReact("我出来陪你学习啦！✨",true);};
+})();
+
+let adoptChoice="pichu";
+function openAdoptModal(){
+  adoptChoice=(S.pet&&POKEMONS[S.pet.type])?S.pet.type:"pichu";
+  document.getElementById("adoptName").value=(S.pet&&S.pet.name)||"";
+  renderAdoptGrid();
+  document.getElementById("adoptModal").classList.add("show");
+}
+function renderAdoptGrid(){
+  const g=document.getElementById("adoptGrid");
+  g.innerHTML=Object.keys(POKEMONS).map(k=>{
+    const fam=POKEMONS[k],first=fam.stages[0];
+    return '<button type="button" class="adopt-opt'+(adoptChoice===k?" on":"")+'" data-k="'+k+'">'+
+      '<img data-pid="'+first.id+'" alt="'+fam.name+'">'+
+      '<div class="a-name">'+fam.name+'</div><div class="a-desc">'+fam.desc+'</div></button>';
+  }).join("");
+  g.querySelectorAll("img[data-pid]").forEach(img=>setPokeImg(img,img.dataset.pid));
+  g.querySelectorAll(".adopt-opt").forEach(b=>b.onclick=()=>{adoptChoice=b.dataset.k;renderAdoptGrid();});
+}
+document.getElementById("adoptConfirm").onclick=()=>{
+  const fam=POKEMONS[adoptChoice];
+  const nm=(document.getElementById("adoptName").value||"").trim()||fam.stages[0].name;
+  const first=!S.pet.adopted;
+  S.pet.adopted=true;S.pet.type=adoptChoice;S.pet.name=nm;S.pet.minimized=false;
+  if(first){S.pet.biscuit=(S.pet.biscuit||0)+2;}
+  save();document.getElementById("adoptModal").classList.remove("show");renderPetCard();renderFloatPet();
+  toast(first?("⚪ 领养成功！送你 2 颗树果，快喂喂 "+nm+" 吧！"):"已切换宝可梦伙伴！");
+};
+
+function encodeSaveCode(st){
+  const slim=JSON.parse(JSON.stringify(st));
+  if(slim.stats&&Array.isArray(slim.stats.recent))slim.stats.recent=slim.stats.recent.slice(0,15);
+  const bytes=new TextEncoder().encode(JSON.stringify(slim));
+  let bin="";for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return "SEPET1:"+btoa(bin);
+}
+function decodeSaveCode(code){
+  const clean=(code||"").trim().replace(/\s+/g,"");
+  if(!clean.startsWith("SEPET1:"))throw new Error("格式不对");
+  const bin=atob(clean.slice(7));
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const obj=JSON.parse(new TextDecoder().decode(bytes));
+  if(!obj||obj.v!==1)throw new Error("版本不兼容");
+  const d=defaultState();
+  const m=Object.assign(d,obj,{
+    stats:Object.assign(d.stats,obj.stats||{}),
+    phonics:Object.assign(d.phonics,obj.phonics||{}),
+    settings:Object.assign(d.settings,obj.settings||{}),
+    pet:Object.assign(defaultPet(),obj.pet||{}),
+    today:Object.assign(defaultToday(),obj.today||{})
+  });
+  if(!BOOKS.some(b=>b.id===m.book))m.book="g6a";
+  m.pet.type=migratePetType(m.pet.type);
+  if(!Array.isArray(m.wrongBook))m.wrongBook=[];
+  if(!m.selectedByBook||typeof m.selectedByBook!=="object")m.selectedByBook={};
+  ensureToday(m);
+  return m;
+}
+document.getElementById("toSync").onclick=()=>{
+  document.getElementById("exportCodeBox").value=encodeSaveCode(S);
+  document.getElementById("importCodeBox").value="";
+  document.getElementById("syncModal").classList.add("show");
+};
+document.getElementById("copyCodeBtn").onclick=()=>{
+  const val=document.getElementById("exportCodeBox").value;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(val).then(()=>toast("存档码已复制！快发到新设备吧")).catch(()=>fallbackCopy(val));
+  }else fallbackCopy(val);
+};
+function fallbackCopy(val){
+  const ta=document.getElementById("exportCodeBox");ta.focus();ta.select();
+  try{document.execCommand("copy");toast("存档码已复制！");}catch(e){toast("请长按上方文本框手动全选复制");}
+}
+document.getElementById("importCodeBtn").onclick=()=>{
+  const raw=document.getElementById("importCodeBox").value;
+  if(!raw.trim()){toast("请先粘贴存档码");return;}
+  try{
+    const next=decodeSaveCode(raw);
+    if(!confirm("确认用该存档码覆盖当前设备的宝可梦和学习进度吗？"))return;
+    S=next;save();
+    document.getElementById("syncModal").classList.remove("show");
+    loadBookScript(S.book, ()=>{renderHome();toast("🎉 存档恢复成功！欢迎回来");});
+  }catch(e){toast("存档码无效，请检查是否复制完整");}
+};
+
+function drawRoundRect(c,x,y,w,h,r){
+  c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
+}
+function generateReportImage(cb){
+  ensureToday(S);
+  const cv=document.createElement("canvas");cv.width=750;cv.height=1020;
+  const c=cv.getContext("2d");
+  const bg=c.createLinearGradient(0,0,750,1020);
+  bg.addColorStop(0,"#e6f1fb");bg.addColorStop(0.55,"#f4f7fb");bg.addColorStop(1,"#eaf3de");
+  c.fillStyle=bg;c.fillRect(0,0,750,1020);
+  c.fillStyle="#ffffff";drawRoundRect(c,38,44,674,932,32);c.fill();
+  c.strokeStyle="#dce6f2";c.lineWidth=3;c.stroke();
+  const hdr=c.createLinearGradient(38,44,712,188);
+  hdr.addColorStop(0,"#185fa5");hdr.addColorStop(1,"#378add");
+  c.fillStyle=hdr;drawRoundRect(c,38,44,674,148,32);c.fill();
+  c.fillRect(38,140,674,52);
+  c.fillStyle="#ffffff";c.font="bold 40px -apple-system,PingFang SC,sans-serif";c.textAlign="center";
+  c.fillText("英语贪吃蛇 · 今日学习战报",375,112);
+  const d=new Date();
+  c.fillStyle="rgba(255,255,255,.88)";c.font="24px -apple-system,PingFang SC,sans-serif";
+  c.fillText(d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日 · "+(CUR_BOOK?CUR_BOOK.title:"人教版"),375,158);
+  const p=S.pet||defaultPet(),info=pokeInfo(p.type,p.lv);
+  const finishDraw=(petImg)=>{
+    c.fillStyle="#f8fbff";drawRoundRect(c,76,222,598,250,24);c.fill();
+    c.strokeStyle="#e2ecf7";c.lineWidth=2;c.stroke();
+    if(petImg){try{c.drawImage(petImg,106,246,196,196);}catch(e){}}
+    else{
+      c.fillStyle="#eaf3de";c.beginPath();c.arc(204,344,76,0,Math.PI*2);c.fill();
+      c.fillStyle="#3b6d11";c.font="bold 50px sans-serif";c.textAlign="center";c.fillText("Lv."+p.lv,204,362);
+    }
+    c.textAlign="left";
+    c.fillStyle="#1f2937";c.font="bold 34px -apple-system,PingFang SC,sans-serif";
+    c.fillText(p.adopted?(p.name||info.cur.name):"未领养宝可梦",328,292);
+    c.fillStyle="#534ab7";c.font="bold 24px -apple-system,PingFang SC,sans-serif";
+    c.fillText(p.adopted?("Lv."+p.lv+" · "+info.cur.name):"快去首页领养一只吧",328,334);
+    c.fillStyle="#faeeda";drawRoundRect(c,328,358,200,46,23);c.fill();
+    c.fillStyle="#854f0b";c.font="bold 24px -apple-system,PingFang SC,sans-serif";c.textAlign="center";
+    c.fillText("当前段位："+RANKS[rankIdx()].name,428,389);
+    c.textAlign="left";c.fillStyle="#6b7280";c.font="20px -apple-system,PingFang SC,sans-serif";
+    c.fillText("累计得分："+S.totalScore+" 分  |  音标掌握："+PHONEMES.filter(isMastered).length+"/44",328,442);
+    const acc=S.today.answered?Math.round(S.today.correct/S.today.answered*100)+"%":"—";
+    const stats=[
+      {v:String(S.today.answered),l:"今日答题",c:"#185fa5",bg:"#e6f1fb"},
+      {v:acc,l:"今日正确率",c:"#3b6d11",bg:"#eaf3de"},
+      {v:String(S.today.clearedWrong),l:"消灭错题",c:"#a32d2d",bg:"#fcebeb"},
+      {v:"+"+S.today.score,l:"今日得分",c:"#854f0b",bg:"#faeeda"}
+    ];
+    stats.forEach((s,i)=>{
+      const col=i%2,row=Math.floor(i/2);
+      const x=76+col*310,y=504+row*160;
+      c.fillStyle=s.bg;drawRoundRect(c,x,y,288,136,22);c.fill();
+      c.fillStyle=s.c;c.font="bold 50px -apple-system,PingFang SC,sans-serif";c.textAlign="center";
+      c.fillText(s.v,x+144,y+72);
+      c.fillStyle="#4b5563";c.font="24px -apple-system,PingFang SC,sans-serif";
+      c.fillText(s.l,x+144,y+112);
+    });
+    const msg=S.today.answered>=20?"太棒了！今天的学习状态超级神勇！":(S.today.answered>=10?"表现优秀！每天进步一点点，继续加油！":"迈出第一步就是胜利，再多背几个单词喂宝可梦吧！");
+    c.fillStyle="#f3f8fe";drawRoundRect(c,76,836,598,98,20);c.fill();
+    c.fillStyle="#185fa5";c.font="bold 24px -apple-system,PingFang SC,sans-serif";c.textAlign="center";
+    c.fillText("🌟 "+msg,375,894);
+    try{cb(cv.toDataURL("image/png"));}catch(e){cb("");}
+  };
+  const img=new Image();img.crossOrigin="anonymous";
+  img.onload=()=>finishDraw(img);
+  img.onerror=()=>{
+    const img2=new Image();img2.crossOrigin="anonymous";
+    img2.onload=()=>finishDraw(img2);
+    img2.onerror=()=>finishDraw(null);
+    img2.src=pokeRemoteSrc(p.adopted?info.cur.id:25);
+  };
+  img.src=pokeLocalSrc(p.adopted?info.cur.id:25);
+}
+document.getElementById("toReport").onclick=()=>{
+  generateReportImage(url=>{
+    if(!url){toast("战报生成失败");return;}
+    document.getElementById("reportImg").src=url;
+    document.getElementById("reportModal").classList.add("show");
+  });
+};
+document.getElementById("downloadReportBtn").onclick=()=>{
+  const url=document.getElementById("reportImg").src;if(!url)return;
+  const a=document.createElement("a");a.href=url;a.download="英语贪吃蛇_今日战报_"+todayStr()+".png";
+  document.body.appendChild(a);a.click();setTimeout(()=>{try{a.remove();}catch(e){}},1000);
+  toast("若苹果手机未自动保存，请直接长按上方图片保存");
+};
 
 document.getElementById("startBtn").onclick=()=>startGame(false);
 document.getElementById("toPhonics").onclick=()=>show("phonics");
@@ -1622,29 +2460,40 @@ document.getElementById("wbClear").onclick=()=>{
 };
 document.getElementById("quitBtn").onclick=()=>{cancelAnimationFrame(RAF);clearMiniTimer();clearTimeout(G&&G.timer);G=null;show("home");};
 document.getElementById("restartBtn").onclick=()=>startGame(false);
+document.getElementById("mRestartBtn").onclick=()=>startGame(false);
+document.getElementById("mQuitBtn").onclick=()=>{cancelAnimationFrame(RAF);clearMiniTimer();clearTimeout(G&&G.timer);G=null;show("home");};
 document.getElementById("overAgain").onclick=()=>startGame(false);
 document.getElementById("replayBtn").onclick=()=>{if(G)speak(G.question.speakWord||G.question.speakText||G.question.answer);};
 document.querySelectorAll(".dpad button[data-dir]").forEach(b=>b.addEventListener("pointerdown",e=>{e.preventDefault();setDir(b.dataset.dir);}));
 document.getElementById("soundBtn").onclick=()=>{S.settings.sound=!S.settings.sound;save();document.getElementById("soundBtn").textContent="声音："+(S.settings.sound?"开":"关");if(S.settings.sound){unlockAll();speak("hello");}};
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{pTab=t.dataset.ptab;renderPhonics();});
-document.getElementById("bookSelect").onchange=e=>{S.book=e.target.value;save();renderParent();toast("题库已切换为"+(S.book==="new"?"2026新版":"经典版"));};
 document.getElementById("speedSelect").onchange=e=>{S.settings.speed=parseFloat(e.target.value);save();};
 document.getElementById("accentSelect").onchange=e=>{S.settings.accent=e.target.value;save();toast("发音已切换为"+(S.settings.accent==="uk"?"英式":"美式"));speak("hello");};
 document.getElementById("changePinBtn").onclick=()=>{const d=document.getElementById("pinChange");d.style.display=d.style.display==="none"?"flex":"none";};
 document.getElementById("savePinBtn").onclick=()=>{const v=document.getElementById("newPin").value;if(/^\d{4}$/.test(v)){S.pin=v;save();document.getElementById("pinChange").style.display="none";document.getElementById("newPin").value="";toast("密码已修改");}else toast("请输入 4 位数字");};
-document.getElementById("resetBtn").onclick=()=>{if(confirm("确定清空全部学习数据吗？此操作不可恢复。")){S=defaultState();save();renderParent();toast("已清空");}};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("确定清空全部学习数据吗？此操作不可恢复。")){S=defaultState();save();loadBookScript(S.book,()=>{renderParent();renderFloatPet();toast("已清空");});}};
 document.getElementById("exportBtn").onclick=()=>{
   const rows=[["时间","单元","题型","答案","结果"]].concat(S.stats.recent.map(r=>[new Date(r.t).toLocaleString("zh-CN"),"Unit "+r.u,r.type,r.en,r.ok?"正确":"错误"]));
   const csv="\ufeff"+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="英语贪吃蛇_学习记录.csv";document.body.appendChild(a);a.click();setTimeout(()=>{try{URL.revokeObjectURL(a.href);a.remove();}catch(e){}},2000);
 };
+document.getElementById("unitAllBtn").onclick=()=>{
+  if(!CUR_BOOK)return;
+  S.selectedByBook[S.book]=CUR_BOOK.units.map(u=>u.u);save();renderHome();toast("已全选全部单元");
+};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{
+  const el=document.getElementById(b.dataset.close);if(el)el.classList.remove("show");
+});
+document.querySelectorAll(".modal-mask").forEach(m=>m.addEventListener("click",e=>{
+  if(e.target===m&&m.id!=="pickMiniModal")m.classList.remove("show");
+}));
+
 let touchStart=null,touchFired=false;
 function swipeDir(dx,dy){
   if(Math.max(Math.abs(dx),Math.abs(dy))<12)return false;
   if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?"right":"left");else setDir(dy>0?"down":"up");
   return true;
 }
-canvasInit();
 function canvasInit(){
   setupCanvas();
   canvas.addEventListener("touchstart",e=>{e.preventDefault();const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY};touchFired=false;},{passive:false});
@@ -1652,12 +2501,13 @@ function canvasInit(){
   canvas.addEventListener("touchend",e=>{if(!touchStart)return;const t=e.changedTouches[0];if(!touchFired)swipeDir(t.clientX-touchStart.x,t.clientY-touchStart.y);touchStart=null;touchFired=false;e.preventDefault();},{passive:false});
   window.addEventListener("resize",()=>setupCanvas());
 }
+canvasInit();
 document.getElementById("soundBtn").textContent="声音："+(S.settings.sound?"开":"关");
 document.addEventListener("touchend",unlockAll,{once:true,passive:true});
 document.addEventListener("pointerdown",unlockAll,{once:true});
 document.addEventListener("click",unlockAll,{once:true});
-renderKeypad();renderHome();
-// 微信内置浏览器功能受限：自动播报/本地存储/全屏适配都不可靠，提示跳转到系统浏览器
+renderKeypad();
+loadBookScript(S.book, ()=>renderHome());
 if(/MicroMessenger/i.test(navigator.userAgent||"")){
   document.getElementById("wxTip").classList.add("show");
 }
