@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#f6f8fc">
 <title>词灵口袋 · 人教版 3–9 年级背单词</title>
 <script src="./img/pokemon_pack.js" defer></script>
+<script src="./words/grammar.js" defer></script>
 <style>
 :root{
   --bg:#f6f8fc; --card:#ffffff; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
@@ -537,6 +538,47 @@ input,select,textarea{font:inherit}
   .cloud-form-row{grid-template-columns:1fr}
 }
 
+
+/* ===== V6 独立语法闯关模块样式 ===== */
+.gm-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px}
+.gm-note-card{
+  background:linear-gradient(150deg,#f8fafc,#eff6ff);border:1px solid #dbeafe;
+  border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:5px;
+}
+.gm-note-card b{font-size:13.5px;color:var(--blue)}
+.gm-note-card p{margin:0;font-size:12.5px;color:var(--ink);line-height:1.55}
+.gm-ex-btn{
+  align-self:flex-start;margin-top:auto;padding:3px 9px;border-radius:8px;
+  background:#fff;border:1px solid #bfdbfe;color:var(--blue);font-size:12px;font-weight:600;text-align:left;
+}
+.gm-quiz-card{
+  background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px 18px;
+  box-shadow:0 4px 16px rgba(15,23,42,.04);
+}
+.gm-q-text{font-size:20px;font-weight:800;color:var(--ink);line-height:1.5;margin:10px 0 14px;word-break:break-word}
+.gm-exp-box{
+  margin-top:14px;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);
+  background:#f8fafc;display:none;animation:fadeIn .18s ease;
+}
+.gm-exp-box.show{display:block}
+.gm-exp-box.ok{border-color:#bbf7d0;background:var(--greenBg)}
+.gm-exp-box.bad{border-color:#fecaca;background:var(--redBg)}
+.gm-exp-title{font-size:14px;font-weight:800;margin-bottom:5px}
+.gm-exp-box.ok .gm-exp-title{color:var(--green)}
+.gm-exp-box.bad .gm-exp-title{color:var(--red)}
+.gm-exp-text{font-size:13.5px;color:#334155;line-height:1.6}
+.gm-dots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.gm-dot{
+  width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);background:#fff;
+  font-size:12px;font-weight:700;color:var(--muted);display:grid;place-items:center;
+}
+.gm-dot.cur{border-color:var(--blue);background:var(--blueBg);color:var(--blue)}
+.gm-dot.done{border-color:var(--green2);background:var(--greenBg);color:var(--green)}
+@media(max-width:760px){
+  .gm-notes{grid-template-columns:1fr}
+  .gm-q-text{font-size:18px}
+}
+
 </style>
 </head>
 <body>
@@ -560,6 +602,7 @@ input,select,textarea{font:inherit}
           <button class="btn purple" id="toArcade">🎮 游戏厅<span class="tk-badge" id="tkBadge">0</span></button>
           <button class="btn green" id="toReport">今日战报</button>
           <button class="btn ghost" id="toPhonics">音标实验室</button>
+          <button class="btn ghost" id="toGrammar">📖 语法闯关</button>
           <button class="btn ghost" id="toMistakes">错题本<span class="wb-badge" id="wbBadge" style="display:none">0</span></button>
           <button class="btn ghost" id="toSync">☁️ 云同步 / 分享家长</button>
           <button class="btn ghost" id="toParent">家长端</button>
@@ -706,6 +749,48 @@ input,select,textarea{font:inherit}
         <button class="icon-btn" id="miniExitBtn">结束并返回</button>
       </div>
       <div class="mini-box" id="miniStage"></div>
+    </div>
+  </section>
+
+
+  <!-- 语法闯关（独立模块：3–9 年级全 13 册核心语法微课 + 精选题 + 自动兼容课本句子填空） -->
+  <section id="grammar" class="screen">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0;font-size:20px" id="gmTitle">📖 语法闯关</h2>
+          <div class="note" id="gmSub">覆盖人教版 3–9 年级全 13 册核心语法 · 答对得 🫐+1，答错自动收入错题本</div>
+        </div>
+        <button class="btn ghost" id="gmBack">返回首页</button>
+      </div>
+      <div class="grade-bar" id="gmGradeBar" style="margin:12px 0 8px"></div>
+      <div class="bar" style="max-width:440px"><i id="gmBar" style="width:0%;background:linear-gradient(90deg,#2563eb,#22c55e)"></i></div>
+      <div class="note" id="gmCount">本册已掌握 0 / 0</div>
+
+      <div class="section-title" style="margin-top:14px">💡 本册核心语法口诀（点例句可听发音）</div>
+      <div class="gm-notes" id="gmNotes"></div>
+
+      <div class="tabs" id="gmTabs">
+        <button type="button" class="tab on" data-gtab="all">全部题目</button>
+        <button type="button" class="tab" data-gtab="choice">核心语法选择</button>
+        <button type="button" class="tab" data-gtab="sentence" id="gmSentTab" style="display:none">课本句子填空</button>
+      </div>
+
+      <div class="gm-dots" id="gmDots"></div>
+
+      <div class="gm-quiz-card" id="gmQuizCard">
+        <div class="q-meta"><span id="gmQTopic">语法专题</span><span id="gmQIdx">1 / 8</span></div>
+        <div class="gm-q-text" id="gmQText">正在加载语法题库…</div>
+        <div class="options" id="gmOpts"></div>
+        <div class="gm-exp-box" id="gmExpBox">
+          <div class="gm-exp-title" id="gmExpTitle"></div>
+          <div class="gm-exp-text" id="gmExpText"></div>
+          <div class="wr-actions" style="margin-top:12px">
+            <button type="button" class="btn ghost" id="gmSpeakBtn" style="flex:0 0 auto">🔊 听完整句</button>
+            <button type="button" class="btn primary" id="gmNextBtn">下一题 →</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1137,7 +1222,7 @@ const KEY="snakeEnglish_v1";
 function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function defaultPet(){return{adopted:false,type:"pichu",name:"",lv:1,exp:0,biscuit:0,meat:0,totalFed:0,minimized:false};}
 function defaultToday(){return{date:todayStr(),answered:0,correct:0,clearedWrong:0,score:0};}
-function defaultState(){return{v:1,book:"g6a",totalScore:0,bestRank:0,selectedByBook:{},masteredWords:{},ebbinghaus:{},lastWrongReviewAt:0,gameTickets:0,stats:{answered:0,correct:0,perUnit:{},wrongWords:{},recent:[]},phonics:{n:{},attempts:0,correct:0},settings:{sound:true,accent:"us"},pin:"1234",wrongBook:[],pet:defaultPet(),today:defaultToday()};}
+function defaultState(){return{v:1,book:"g6a",totalScore:0,bestRank:0,selectedByBook:{},masteredWords:{},ebbinghaus:{},lastWrongReviewAt:0,gameTickets:0,stats:{answered:0,correct:0,perUnit:{},wrongWords:{},recent:[]},phonics:{n:{},attempts:0,correct:0},grammar:{done:{}},settings:{sound:true,accent:"us"},pin:"1234",wrongBook:[],pet:defaultPet(),today:defaultToday()};}
 function ensureToday(st){const t=todayStr();if(!st.today||st.today.date!==t)st.today=defaultToday();}
 function migratePetType(t){
   if(POKEMONS[t])return t;
@@ -1151,6 +1236,7 @@ function load(){
       const m=Object.assign(d,s,{
         stats:Object.assign(d.stats,s.stats||{}),
         phonics:Object.assign(d.phonics,s.phonics||{}),
+        grammar:Object.assign({done:{}},s.grammar||{}),
         settings:Object.assign(d.settings,s.settings||{}),
         pet:Object.assign(defaultPet(),s.pet||{}),
         today:Object.assign(defaultToday(),s.today||{})
@@ -1192,6 +1278,7 @@ function show(id){
   window.scrollTo(0,0);
   if(id==="home")renderHome();
   if(id==="phonics")renderPhonics();
+  if(id==="grammar")renderGrammar();
   if(id==="parent")renderParent();
   if(id==="mistakes")renderWrongBook();
 }
@@ -1363,7 +1450,7 @@ function uCn(unitNum){
 }
 
 // ================= 10 词一轮学习引擎（认读 -> 拼写巩固 -> 结算） =================
-const TYPE_NAMES={cn2en:"中译英",en2cn:"英译中",listen:"听音选词",ipa2en:"音标选词",spell:"拼写巩固"};
+const TYPE_NAMES={cn2en:"中译英",en2cn:"英译中",listen:"听音选词",ipa2en:"音标选词",spell:"拼写巩固",grammar:"语法选择",sentence:"句子填空"};
 let L=null; // 当前学习轮次状态
 
 function startRound(reviewMode,singleId,forcedWrong){
@@ -3220,6 +3307,215 @@ document.getElementById("pvGoHomeBtn").onclick=()=>{
   try{history.replaceState(null,"",location.pathname);}catch(e){}
   show("home");
 };
+
+
+// ================= V6 独立语法闯关模块 =================
+let gmTab="all",gmList=[],gmIdx=0,gmAnswered=false;
+
+function ensureGrammarState(){
+  if(!S.grammar||typeof S.grammar!=="object")S.grammar={done:{}};
+  if(!S.grammar.done||typeof S.grammar.done!=="object")S.grammar.done={};
+}
+
+function buildGrammarPool(bookId){
+  const gData=(window.GRAMMAR_DATA&&window.GRAMMAR_DATA[bookId])||{notes:[],questions:[]};
+  const out=[];
+  // 1. 核心语法选择题（来自 words/grammar.js）
+  (gData.questions||[]).forEach((q,i)=>{
+    out.push({
+      uid:bookId+":c:"+i,
+      kind:"choice",
+      type:"grammar",
+      topic:q.topic||"核心语法",
+      q:q.q,
+      opts:q.opts.slice(),
+      ans:q.ans,
+      exp:q.exp||"",
+      unit:1
+    });
+  });
+  // 2. 自动兼容并合并 words/*.js 中原有的 sentences 句子填空题
+  const bk=window.BOOK_DATA&&window.BOOK_DATA[bookId]?normalizeBook(window.BOOK_DATA[bookId]):null;
+  if(bk&&Array.isArray(bk.sentences)&&bk.sentences.length){
+    const words=bk.words||[];
+    bk.sentences.forEach((s,i)=>{
+      if(!s.text||!s.answer)return;
+      const ans=String(s.answer).trim();
+      const sameU=shuffle(words.filter(w=>w.unit===s.unit&&w.en&&w.en.toLowerCase()!==ans.toLowerCase()));
+      const otherU=shuffle(words.filter(w=>w.unit!==s.unit&&w.en&&w.en.toLowerCase()!==ans.toLowerCase()));
+      const dist=[];
+      for(const w of sameU.concat(otherU)){
+        if(!dist.includes(w.en)){dist.push(w.en);if(dist.length>=3)break;}
+      }
+      if(dist.length<3)return;
+      const wObj=words.find(w=>w.en.toLowerCase()===ans.toLowerCase());
+      out.push({
+        uid:bookId+":s:"+i,
+        kind:"sentence",
+        type:"sentence",
+        topic:"Unit "+(s.unit||1)+" · 课本句子填空",
+        q:s.text,
+        opts:shuffle([ans].concat(dist)),
+        ans:ans,
+        exp:"本句考查课本 Unit "+(s.unit||1)+" 核心词汇/搭配「"+ans+"」"+(wObj&&wObj.cn?"（"+wObj.cn+"）":"")+"。",
+        unit:s.unit||1
+      });
+    });
+  }
+  return {notes:gData.notes||[],all:out};
+}
+
+function renderGrammarGradeBar(){
+  const bar=document.getElementById("gmGradeBar");if(!bar)return;
+  bar.innerHTML=BOOKS.map(b=>'<button type="button" class="grade-chip'+(S.book===b.id?" on":"")+'" data-gb="'+b.id+'">'+b.label+'</button>').join("");
+  bar.querySelectorAll(".grade-chip").forEach(btn=>btn.onclick=()=>{
+    const bid=btn.dataset.gb;if(bid===S.book&&CUR_BOOK)return;
+    btn.classList.add("loading");S.book=bid;save();
+    loadBookScript(bid,bk=>{
+      btn.classList.remove("loading");
+      gmIdx=0;gmTab="all";renderGrammar();
+      if(bk)toast("已切换语法册次："+bk.title);
+    });
+  });
+}
+
+function renderGrammar(){
+  ensureGrammarState();
+  renderGrammarGradeBar();
+  const bkInfo=BOOKS.find(b=>b.id===S.book)||BOOKS[6];
+  document.getElementById("gmTitle").textContent="📖 语法闯关 · "+(CUR_BOOK?CUR_BOOK.title:bkInfo.label);
+  const {notes,all}=buildGrammarPool(S.book);
+
+  // 渲染本册语法口诀微卡
+  document.getElementById("gmNotes").innerHTML=notes.map(n=>
+    '<div class="gm-note-card"><b>'+escHtml(n.topic)+'</b><p>'+escHtml(n.rule)+'</p>'+
+    '<button type="button" class="gm-ex-btn" data-say="'+escHtml(n.example)+'">🔊 '+escHtml(n.example)+'</button></div>'
+  ).join("")||'<div class="note">正在加载 grammar.js… 请确认 words/grammar.js 已上传到仓库。</div>';
+  document.querySelectorAll("#gmNotes .gm-ex-btn").forEach(b=>b.onclick=()=>speak(b.dataset.say));
+
+  // 判断当前册次是否有课本句子填空
+  const hasSent=all.some(x=>x.kind==="sentence");
+  const sentTab=document.getElementById("gmSentTab");
+  if(sentTab)sentTab.style.display=hasSent?"inline-block":"none";
+  if(!hasSent&&gmTab==="sentence")gmTab="all";
+  document.querySelectorAll("#gmTabs .tab").forEach(t=>t.classList.toggle("on",t.dataset.gtab===gmTab));
+
+  // 进度统计
+  const doneCnt=all.filter(x=>S.grammar.done[x.uid]).length;
+  document.getElementById("gmCount").textContent="本册已掌握 "+doneCnt+" / "+all.length+" 题"+(hasSent?"（含课本句子填空）":"");
+  document.getElementById("gmBar").style.width=(all.length?Math.round(doneCnt/all.length*100):0)+"%";
+
+  gmList=all.filter(x=>gmTab==="all"||x.kind===gmTab);
+  if(gmIdx>=gmList.length)gmIdx=0;
+  renderGrammarQuestion();
+}
+
+function renderGrammarQuestion(){
+  ensureGrammarState();
+  const dots=document.getElementById("gmDots");
+  dots.innerHTML=gmList.map((item,i)=>{
+    const cls="gm-dot"+(i===gmIdx?" cur":"")+(S.grammar.done[item.uid]?" done":"");
+    return '<button type="button" class="'+cls+'" data-gi="'+i+'">'+(i+1)+'</button>';
+  }).join("");
+  dots.querySelectorAll(".gm-dot").forEach(b=>b.onclick=()=>{gmIdx=+b.dataset.gi;renderGrammarQuestion();});
+
+  const item=gmList[gmIdx];
+  if(!item){
+    document.getElementById("gmQTopic").textContent="暂无题目";
+    document.getElementById("gmQIdx").textContent="0 / 0";
+    document.getElementById("gmQText").textContent="请确认已上传 words/grammar.js 文件后刷新页面。";
+    document.getElementById("gmOpts").innerHTML="";
+    document.getElementById("gmExpBox").className="gm-exp-box";
+    return;
+  }
+  gmAnswered=false;
+  document.getElementById("gmQTopic").textContent=item.topic;
+  document.getElementById("gmQIdx").textContent=(gmIdx+1)+" / "+gmList.length;
+  document.getElementById("gmQText").textContent=item.q;
+  document.getElementById("gmExpBox").className="gm-exp-box";
+  // 每次渲染打乱选项顺序（保留原始四个选项）
+  const opts=shuffle(item.opts);
+  item._curOpts=opts;
+  document.getElementById("gmOpts").innerHTML=opts.map((o,i)=>
+    '<button type="button" class="opt" data-i="'+i+'"><span class="k">'+String.fromCharCode(65+i)+'</span><span>'+escHtml(o)+'</span></button>'
+  ).join("");
+  document.querySelectorAll("#gmOpts .opt").forEach(b=>b.onclick=()=>answerGrammar(+b.dataset.i));
+}
+
+function buildFullGrammarSentence(item){
+  if(!item)return "";
+  const ans=item.ans==="/"?"":item.ans;
+  const parts=ans.split(";").map(s=>s.trim());
+  let idx=0;
+  return item.q.replace(/_{2,}/g,()=>parts[idx++]||parts[0]||"").replace(/\s+/g," ").trim();
+}
+
+function answerGrammar(idx){
+  const item=gmList[gmIdx];
+  if(!item||gmAnswered)return;
+  gmAnswered=true;
+  const opts=item._curOpts||item.opts;
+  const picked=opts[idx];
+  const ok=(picked===item.ans);
+  const btns=document.querySelectorAll("#gmOpts .opt");
+  btns.forEach((b,j)=>{
+    if(opts[j]===item.ans)b.classList.add("ok");
+    else if(j===idx&&!ok)b.classList.add("no");
+    else b.classList.add("dim");
+  });
+
+  // 接入统计与错题本
+  const fakeQ={
+    type:item.type,
+    prompt:item.q,
+    answer:item.ans,
+    options:opts.slice(),
+    word:{en:item.q,ipa:"",cn:item.ans+"（"+item.topic+"）",unit:item.unit||1}
+  };
+  recordStat(fakeQ,ok,picked);
+
+  const expBox=document.getElementById("gmExpBox");
+  const fullSent=buildFullGrammarSentence(item);
+  document.getElementById("gmSpeakBtn").onclick=()=>speak(fullSent);
+  document.getElementById("gmExpText").textContent="正确答案："+item.ans+"。"+item.exp;
+
+  if(ok){
+    beep(800,.13,"sine");
+    ensureGrammarState();
+    S.grammar.done[item.uid]=1;
+    const gain=addScore(15);
+    S.pet.biscuit=(S.pet.biscuit||0)+1;
+    save();updatePetNumbers();
+    floatPetReact("语法答对啦！树果 🫐+1",true);
+    expBox.className="gm-exp-box show ok";
+    document.getElementById("gmExpTitle").textContent="✅ 回答正确！+"+gain+" 分 · 🫐 +1";
+  }else{
+    beep(180,.2,"square");
+    floatPetReact("这题语法已记进错题本，看解析哦！📖");
+    expBox.className="gm-exp-box show bad";
+    document.getElementById("gmExpTitle").textContent="❌ 选错了（已自动收入错题本）";
+  }
+
+  // 更新进度条与小圆点
+  const {all}=buildGrammarPool(S.book);
+  const doneCnt=all.filter(x=>S.grammar.done[x.uid]).length;
+  document.getElementById("gmCount").textContent="本册已掌握 "+doneCnt+" / "+all.length+" 题";
+  document.getElementById("gmBar").style.width=(all.length?Math.round(doneCnt/all.length*100):0)+"%";
+  const curDot=document.querySelector('#gmDots .gm-dot[data-gi="'+gmIdx+'"]');
+  if(curDot&&ok)curDot.classList.add("done");
+
+  document.getElementById("gmNextBtn").textContent=(gmIdx+1<gmList.length)?"下一题 →":"回到第 1 题";
+  document.getElementById("gmNextBtn").onclick=()=>{
+    gmIdx=(gmIdx+1<gmList.length)?(gmIdx+1):0;
+    renderGrammarQuestion();
+  };
+}
+
+document.getElementById("toGrammar").onclick=()=>show("grammar");
+document.getElementById("gmBack").onclick=()=>show("home");
+document.querySelectorAll("#gmTabs .tab").forEach(t=>t.onclick=()=>{
+  gmTab=t.dataset.gtab;gmIdx=0;renderGrammar();
+});
 
 renderKeypad();
 updateCloudUI();
