@@ -1320,14 +1320,24 @@ function playAudioSrc(src,onFail){
   }catch(e){if(onFail)onFail();return false;}
 }
 // 安卓国产机型与 iPhone Safari 均统一优先走高清有道真人词典音频，离线时再回退系统语音
+function cleanSpeechText(text){
+  return String(text||"")
+    .replace(/[（(][^）)]*[一-龥][^）)]*[）)]/g," ")
+    .replace(/[_＿]+/g," ")
+    .replace(/[—–]+/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
 function speak(text){
   if(!text||!S.settings.sound)return;
-  const url="https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(text)+"&type="+(S.settings.accent==="uk"?"1":"2");
+  const clean=cleanSpeechText(text);
+  if(!clean)return;
+  const url="https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(clean)+"&type="+(S.settings.accent==="uk"?"1":"2");
   playAudioSrc(url,()=>{
     try{
       if("speechSynthesis" in window){
         window.speechSynthesis.cancel();
-        const u=new SpeechSynthesisUtterance(text);
+        const u=new SpeechSynthesisUtterance(clean);
         u.lang=S.settings.accent==="uk"?"en-GB":"en-US";u.rate=.85;
         window.speechSynthesis.speak(u);
       }
@@ -3447,7 +3457,8 @@ function buildFullGrammarSentence(item){
   const ans=item.ans==="/"?"":item.ans;
   const parts=ans.split(";").map(s=>s.trim());
   let idx=0;
-  return item.q.replace(/_{2,}/g,()=>parts[idx++]||parts[0]||"").replace(/\s+/g," ").trim();
+  const filled=item.q.replace(/(?:[_＿]\s*)+/g,()=>(parts[idx++]||parts[0]||"")+" ");
+  return cleanSpeechText(filled);
 }
 
 function answerGrammar(idx){
@@ -3465,17 +3476,17 @@ function answerGrammar(idx){
   });
 
   // 接入统计与错题本
+  const fullSent=buildFullGrammarSentence(item);
   const fakeQ={
     type:item.type,
     prompt:item.q,
     answer:item.ans,
     options:opts.slice(),
-    word:{en:item.q,ipa:"",cn:item.ans+"（"+item.topic+"）",unit:item.unit||1}
+    word:{en:fullSent||item.q,ipa:"",cn:item.ans+"（"+item.topic+"）",unit:item.unit||1}
   };
   recordStat(fakeQ,ok,picked);
 
   const expBox=document.getElementById("gmExpBox");
-  const fullSent=buildFullGrammarSentence(item);
   document.getElementById("gmSpeakBtn").onclick=()=>speak(fullSent);
   document.getElementById("gmExpText").textContent="正确答案："+item.ans+"。"+item.exp;
 
