@@ -480,13 +480,70 @@ input,select,textarea{font:inherit}
 .voice-badge.off{background:#e2e8f0;color:#475569}
 .ph-hl{color:#dc2626;text-decoration:underline;text-underline-offset:2px}
 
+
+/* ===== V5 云同步 & 家长只读报告样式 ===== */
+.cloud-pill{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:12.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.cloud-pill.ok{background:var(--greenBg);border-color:#bbf7d0;color:var(--green)}
+.cloud-pill.syncing{background:var(--blueBg);border-color:#bfdbfe;color:var(--blue)}
+.cloud-pill.err{background:var(--redBg);border-color:#fecaca;color:var(--red)}
+.cloud-box{
+  background:var(--blueBg);border:1.5px solid #bfdbfe;border-radius:14px;
+  padding:14px;margin:8px 0 12px;
+}
+.cloud-code-big{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:26px;font-weight:800;letter-spacing:2px;color:var(--blue);
+  margin:4px 0 6px;
+}
+.cloud-form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.cloud-input{
+  width:100%;padding:10px 12px;border:1.5px solid var(--line);
+  border-radius:10px;background:#fff;font-size:14.5px;outline:none;
+}
+.cloud-input:focus{border-color:var(--blue)}
+.cloud-divider{border:none;border-top:1px dashed var(--line);margin:14px 0}
+.cloud-share-url{
+  width:100%;padding:9px 10px;border:1.5px solid #bfdbfe;border-radius:10px;
+  background:#fff;font-size:12.5px;color:var(--ink);word-break:break-all;
+  font-family:ui-monospace,monospace;margin:6px 0 8px;
+}
+.pv-banner{
+  background:linear-gradient(135deg,#2563eb,#6d28d9);color:#fff;
+  border-radius:20px;padding:20px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.pv-banner h2{margin:0;font-size:22px}
+.pv-banner .pv-meta{font-size:13px;opacity:.92;margin-top:4px}
+.pv-pet-chip{
+  display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);
+  padding:8px 14px;border-radius:14px;backdrop-filter:blur(4px);
+}
+.pv-pet-chip img{width:54px;height:54px;object-fit:contain;image-rendering:pixelated}
+.pv-today-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.pv-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}
+.pv-card b{display:block;font-size:24px;line-height:1.2}
+.pv-card span{font-size:12px;color:var(--muted)}
+.pv-wb-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;
+}
+.pv-wb-row:last-child{border-bottom:none}
+@media(max-width:640px){
+  .pv-today-grid{grid-template-columns:repeat(2,1fr)}
+  .cloud-form-row{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
     <div class="brand"><span class="logo">词</span><span>词灵口袋<small>WordPocket</small></span></div>
-    <div class="top-right"><span class="pill" id="topRank">青铜</span><button class="icon-btn" id="soundBtn">声音：开</button></div>
+    <div class="top-right"><button type="button" class="cloud-pill" id="cloudPill">☁️ 未同步</button><span class="pill" id="topRank">青铜</span><button class="icon-btn" id="soundBtn">声音：开</button></div>
   </div>
 
   <!-- 首页 -->
@@ -504,7 +561,7 @@ input,select,textarea{font:inherit}
           <button class="btn green" id="toReport">今日战报</button>
           <button class="btn ghost" id="toPhonics">音标实验室</button>
           <button class="btn ghost" id="toMistakes">错题本<span class="wb-badge" id="wbBadge" style="display:none">0</span></button>
-          <button class="btn ghost" id="toSync">存档码</button>
+          <button class="btn ghost" id="toSync">☁️ 云同步 / 分享家长</button>
           <button class="btn ghost" id="toParent">家长端</button>
         </div>
         <div class="unit-head">
@@ -734,6 +791,63 @@ input,select,textarea{font:inherit}
       <div class="note" id="recentList">暂无记录</div>
     </div>
   </section>
+
+  <!-- 家长专属只读学习报告（通过 ?parent=同步码 直接打开） -->
+  <section id="parentView" class="screen">
+    <div class="pv-banner">
+      <div>
+        <h2 id="pvTitle">家长学习报告</h2>
+        <div class="pv-meta" id="pvMeta">正在从云端同步最新数据…</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div class="pv-pet-chip" id="pvPetChip" style="display:none">
+          <img id="pvPetImg" alt="宝可梦">
+          <div><b id="pvPetName" style="font-size:14px"></b><div id="pvPetLv" style="font-size:12px;opacity:.9"></div></div>
+        </div>
+        <button type="button" class="btn ghost" id="pvRefreshBtn" style="min-height:38px;padding:0 14px;font-size:13.5px;background:rgba(255,255,255,.94);color:var(--blue)">🔄 刷新数据</button>
+      </div>
+    </div>
+
+    <div class="pv-today-grid">
+      <div class="pv-card"><b id="pvTodayAns" style="color:var(--blue)">—</b><span>今日答题</span></div>
+      <div class="pv-card"><b id="pvTodayAcc" style="color:var(--green)">—</b><span>今日正确率</span></div>
+      <div class="pv-card"><b id="pvTodayClear" style="color:var(--purple)">—</b><span>今日消灭错题</span></div>
+      <div class="pv-card"><b id="pvTodayScore" style="color:var(--amber)">—</b><span>今日得分</span></div>
+    </div>
+
+    <div class="stat-grid" style="margin-bottom:14px">
+      <div class="stat"><b id="pvTotalAns">0</b><span>累计答题</span></div>
+      <div class="stat"><b id="pvTotalAcc">—</b><span>总正确率</span></div>
+      <div class="stat"><b id="pvMastered">0</b><span>本册已掌握</span></div>
+      <div class="stat"><b id="pvDue">0</b><span>待艾宾浩斯复习</span></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:15px">当前册次各单元正确率</h3>
+        <div id="pvUnitStats"><div class="note">加载中…</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;font-size:15px">当前错题本（<span id="pvWbCount">0</span> 道）</h3>
+        <div id="pvWbList"><div class="note">暂无错题，非常棒！</div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 6px;font-size:15px">音标掌握进度（<span id="pvPhonCount">0/44</span>）</h3>
+      <div class="phon-progress" id="pvPhonMini"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 8px;font-size:15px">最近答题动态</h3>
+      <div class="note" id="pvRecent">暂无记录</div>
+    </div>
+
+    <div style="text-align:center;margin-top:18px">
+      <button type="button" class="btn ghost" id="pvGoHomeBtn">进入孩子学习端（首页）</button>
+    </div>
+  </section>
+
 </div>
 <audio id="audioPlayer" preload="auto" style="display:none"></audio>
 
@@ -789,17 +903,69 @@ input,select,textarea{font:inherit}
   </div>
 </div>
 
-<!-- 存档码弹窗 -->
+<!-- 云同步 & 家长分享弹窗（保留离线存档码兜底） -->
 <div class="modal-mask" id="syncModal">
-  <div class="modal-box">
-    <div class="modal-head"><h3>📦 存档码（安卓/苹果跨设备搬家）</h3><button class="modal-close" data-close="syncModal">×</button></div>
-    <div class="note" style="margin-bottom:8px">你的宝可梦等级、树果、已掌握单词和错题本都保存在本机浏览器里。换手机/平板时，复制下方存档码粘贴即可无缝同步！</div>
-    <div style="font-size:13px;font-weight:700;margin:8px 0 6px">1. 导出本机存档码</div>
-    <textarea class="code-area" id="exportCodeBox" readonly></textarea>
-    <button class="btn primary" id="copyCodeBtn" style="width:100%;margin-top:8px">一键复制存档码</button>
-    <div style="font-size:13px;font-weight:700;margin:16px 0 6px">2. 导入存档码（将覆盖本机进度）</div>
-    <textarea class="code-area" id="importCodeBox" placeholder="在这里粘贴以 SEPET1: 开头的存档码..."></textarea>
-    <button class="btn green" id="importCodeBtn" style="width:100%;margin-top:8px">恢复存档数据</button>
+  <div class="modal-box" style="max-width:490px">
+    <div class="modal-head"><h3>☁️ 云端同步 &amp; 分享给家长</h3><button class="modal-close" data-close="syncModal">×</button></div>
+
+    <!-- 未登录云同步视图 -->
+    <div id="cloudOffView">
+      <div class="note" style="margin-bottom:10px">开启免费云端同步后，孩子的背词进度、宝可梦和错题本会自动存到云端，还能一键生成<b>家长专属查看链接</b>发到家长手机实时查看！</div>
+      <div class="cloud-box">
+        <div style="font-size:14px;font-weight:800;color:var(--blue);margin-bottom:4px">✨ 首次使用：开启云端同步</div>
+        <div class="note">给孩子起个昵称并设置 4 位数字口令（换设备登录时使用）：</div>
+        <div class="cloud-form-row">
+          <input class="cloud-input" id="cloudNewName" maxlength="14" placeholder="孩子昵称（如：小明）">
+          <input class="cloud-input" id="cloudNewPin" type="password" inputmode="numeric" maxlength="4" placeholder="4位数字口令（如：1234）">
+        </div>
+        <button type="button" class="btn primary" id="cloudCreateBtn" style="width:100%;min-height:42px">开启云同步并生成专属同步码</button>
+      </div>
+
+      <div style="font-size:13.5px;font-weight:800;margin:12px 0 4px">📱 换设备登录（已有同步码）</div>
+      <div class="cloud-form-row">
+        <input class="cloud-input" id="cloudLoginCode" maxlength="14" placeholder="同步码（如：WP-4829）" style="text-transform:uppercase">
+        <input class="cloud-input" id="cloudLoginPin" type="password" inputmode="numeric" maxlength="4" placeholder="4位数字口令">
+      </div>
+      <button type="button" class="btn green" id="cloudLoginBtn" style="width:100%;min-height:42px">登录并从云端恢复进度</button>
+    </div>
+
+    <!-- 已开启云同步视图 -->
+    <div id="cloudOnView" style="display:none">
+      <div class="cloud-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:13px;font-weight:700;color:var(--ink)">孩子昵称：<b id="cloudShowName">—</b></span>
+          <span class="note" id="cloudLastSync" style="color:var(--green);font-weight:700">已连接云端</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">专属同步码（换平板/手机登录用）</div>
+        <div class="cloud-code-big" id="cloudShowCode">—</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn primary" id="cloudSyncNowBtn" style="flex:1;min-height:38px;font-size:13.5px">☁️ 立即同步</button>
+          <button type="button" class="btn ghost" id="cloudPullNowBtn" style="flex:1;min-height:38px;font-size:13.5px">⬇️ 拉取云端</button>
+        </div>
+      </div>
+
+      <div style="font-size:14px;font-weight:800;margin:10px 0 4px">👨‍👩‍👧 分享给家长实时查看（只读链接）</div>
+      <div class="note">发给家长微信，家长点开即可在自己手机上实时看今日答题、正确率、错题本和宝可梦，无需登录：</div>
+      <div class="cloud-share-url" id="cloudShareUrl">—</div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn green" id="copyParentLinkBtn" style="flex:1;min-height:42px">🔗 一键复制家长查看链接</button>
+        <button type="button" class="btn ghost" id="previewParentBtn" style="min-height:42px;padding:0 14px">预览</button>
+      </div>
+      <div style="text-align:right;margin-top:10px">
+        <button type="button" class="icon-btn" id="cloudLogoutBtn" style="color:var(--red)">解绑当前云同步码</button>
+      </div>
+    </div>
+
+    <hr class="cloud-divider">
+    <details>
+      <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)">📦 离线存档码（无网络时手动搬家备用）</summary>
+      <div style="margin-top:8px">
+        <textarea class="code-area" id="exportCodeBox" readonly></textarea>
+        <button type="button" class="btn ghost" id="copyCodeBtn" style="width:100%;margin-top:6px;min-height:38px;font-size:13.5px">复制离线存档码</button>
+        <textarea class="code-area" id="importCodeBox" placeholder="粘贴 SEPET1: 开头的离线存档码..." style="margin-top:8px"></textarea>
+        <button type="button" class="btn ghost" id="importCodeBtn" style="width:100%;margin-top:6px;min-height:38px;font-size:13.5px">从离线存档码恢复</button>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -1005,7 +1171,7 @@ function load(){
   return defaultState();
 }
 let S=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(skipCloud){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(!skipCloud&&typeof scheduleCloudPush==="function")scheduleCloudPush();}
 function bookWords(){return CUR_BOOK?CUR_BOOK.words:[];}
 function getSelectedUnits(){
   if(!CUR_BOOK)return [1];
@@ -2713,7 +2879,7 @@ document.getElementById("exportBtn").onclick=()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="词灵口袋_学习记录.csv";document.body.appendChild(a);a.click();setTimeout(()=>{try{URL.revokeObjectURL(a.href);a.remove();}catch(e){}},1500);
 };
 document.getElementById("unitAllBtn").onclick=()=>{if(!CUR_BOOK)return;S.selectedByBook[S.book]=CUR_BOOK.units.map(u=>u.u);save();renderHome();toast("已全选全部单元");};
-document.getElementById("toSync").onclick=()=>{document.getElementById("exportCodeBox").value=encodeSaveCode(S);document.getElementById("importCodeBox").value="";document.getElementById("syncModal").classList.add("show");};
+document.getElementById("toSync").onclick=()=>{updateCloudUI();document.getElementById("exportCodeBox").value=encodeSaveCode(S);document.getElementById("importCodeBox").value="";document.getElementById("syncModal").classList.add("show");};
 document.getElementById("copyCodeBtn").onclick=()=>{
   const val=document.getElementById("exportCodeBox").value;
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(val).then(()=>toast("存档码已复制！")).catch(()=>fallbackCopy());
@@ -2776,8 +2942,296 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 window.addEventListener("pageshow",e=>{if(e.persisted)wakeUpPets();});
 window.addEventListener("focus",()=>wakeUpPets());
 
+
+// ================= V5 云端同步引擎（Netlify Managed Postgres） & 家长只读页 =================
+const CLOUD_KEY="wordpocket_cloud_v1";
+const SYNC_API="/.netlify/functions/sync";
+let CLOUD=loadCloud();
+let cloudPushTimer=null,cloudBusy=false;
+
+function loadCloud(){
+  try{
+    const c=JSON.parse(localStorage.getItem(CLOUD_KEY));
+    if(c&&c.code&&c.pin)return c;
+  }catch(e){}
+  return null;
+}
+function saveCloud(){
+  try{
+    if(CLOUD)localStorage.setItem(CLOUD_KEY,JSON.stringify(CLOUD));
+    else localStorage.removeItem(CLOUD_KEY);
+  }catch(e){}
+}
+function setCloudPill(status,text){
+  const el=document.getElementById("cloudPill");if(!el)return;
+  el.className="cloud-pill"+(status?" "+status:"");
+  el.textContent=text;
+}
+function formatSyncTime(iso){
+  if(!iso)return "刚刚";
+  const d=new Date(iso);
+  if(isNaN(d.getTime()))return "刚刚";
+  return d.toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+function getParentShareUrl(code){
+  const base=location.origin+location.pathname;
+  return base+"?parent="+encodeURIComponent(code);
+}
+function updateCloudUI(){
+  const off=document.getElementById("cloudOffView"),on=document.getElementById("cloudOnView");
+  if(!CLOUD){
+    setCloudPill("","☁️ 未同步");
+    if(off)off.style.display="block";
+    if(on)on.style.display="none";
+    return;
+  }
+  setCloudPill("ok","☁️ "+CLOUD.code);
+  if(off)off.style.display="none";
+  if(on)on.style.display="block";
+  const nm=document.getElementById("cloudShowName");if(nm)nm.textContent=CLOUD.childName||"小朋友";
+  const cd=document.getElementById("cloudShowCode");if(cd)cd.textContent=CLOUD.code;
+  const ls=document.getElementById("cloudLastSync");if(ls)ls.textContent="最近同步："+formatSyncTime(CLOUD.updatedAt);
+  const su=document.getElementById("cloudShareUrl");if(su)su.textContent=getParentShareUrl(CLOUD.code);
+}
+function scheduleCloudPush(){
+  if(!CLOUD)return;
+  clearTimeout(cloudPushTimer);
+  setCloudPill("syncing","☁️ 待同步…");
+  cloudPushTimer=setTimeout(()=>pushCloud(true),2200);
+}
+async function pushCloud(silent){
+  if(!CLOUD||cloudBusy)return false;
+  cloudBusy=true;
+  setCloudPill("syncing","☁️ 同步中…");
+  try{
+    const resp=await fetch(SYNC_API,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:"push",code:CLOUD.code,pin:CLOUD.pin,childName:CLOUD.childName,state:S})
+    });
+    const data=await resp.json().catch(()=>({}));
+    if(!resp.ok||!data.ok)throw new Error(data.error||("HTTP "+resp.status));
+    CLOUD.updatedAt=data.updatedAt||new Date().toISOString();
+    saveCloud();
+    updateCloudUI();
+    if(!silent)toast("☁️ 已成功同步到云端！");
+    return true;
+  }catch(e){
+    setCloudPill("err","☁️ 同步失败");
+    if(!silent)toast("同步失败："+(e.message||"请检查网络"));
+    return false;
+  }finally{
+    cloudBusy=false;
+  }
+}
+async function createCloudProfile(){
+  const name=(document.getElementById("cloudNewName").value||"").trim()||"小朋友";
+  const pin=(document.getElementById("cloudNewPin").value||"").trim();
+  if(!/^\d{4}$/.test(pin)){toast("请输入 4 位数字同步口令");return;}
+  const btn=document.getElementById("cloudCreateBtn");
+  btn.disabled=true;btn.textContent="正在连接云端数据库…";
+  try{
+    const resp=await fetch(SYNC_API,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:"create",childName:name,pin,state:S})
+    });
+    const data=await resp.json().catch(()=>({}));
+    if(!resp.ok||!data.ok)throw new Error(data.error||("HTTP "+resp.status));
+    CLOUD={code:data.code,pin,childName:data.childName||name,updatedAt:data.updatedAt||new Date().toISOString()};
+    saveCloud();
+    updateCloudUI();
+    toast("🎉 云同步已开启！专属码："+CLOUD.code);
+  }catch(e){
+    toast("开启失败："+(e.message||"请确认云函数已部署"));
+  }finally{
+    btn.disabled=false;btn.textContent="开启云同步并生成专属同步码";
+  }
+}
+async function loginCloudProfile(code,pin,fromModal){
+  code=String(code||"").trim().toUpperCase();
+  pin=String(pin||"").trim();
+  if(!code||!/^\d{4}$/.test(pin)){toast("请输入同步码和 4 位数字口令");return;}
+  const btn=document.getElementById("cloudLoginBtn");
+  if(fromModal&&btn){btn.disabled=true;btn.textContent="正在从云端拉取…";}
+  try{
+    const resp=await fetch(SYNC_API,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:"pull",code,pin})
+    });
+    const data=await resp.json().catch(()=>({}));
+    if(!resp.ok||!data.ok)throw new Error(data.error||("HTTP "+resp.status));
+    if(data.state&&typeof data.state==="object"){
+      const d=defaultState();
+      const obj=data.state;
+      const m=Object.assign(d,obj,{
+        stats:Object.assign(d.stats,obj.stats||{}),
+        phonics:Object.assign(d.phonics,obj.phonics||{}),
+        settings:Object.assign(d.settings,obj.settings||{}),
+        pet:Object.assign(defaultPet(),obj.pet||{}),
+        today:Object.assign(defaultToday(),obj.today||{})
+      });
+      if(!BOOKS.some(b=>b.id===m.book))m.book="g6a";
+      m.pet.type=migratePetType(m.pet.type);
+      if(!Array.isArray(m.wrongBook))m.wrongBook=[];
+      if(!m.ebbinghaus||typeof m.ebbinghaus!=="object")m.ebbinghaus={};
+      if(typeof m.lastWrongReviewAt!=="number")m.lastWrongReviewAt=0;
+      ensureToday(m);
+      S=m;
+      save(true);
+    }
+    CLOUD={code:data.code||code,pin,childName:data.childName||"小朋友",updatedAt:data.updatedAt||new Date().toISOString()};
+    saveCloud();
+    updateCloudUI();
+    document.getElementById("petCard").dataset.mode="";
+    loadBookScript(S.book,()=>{
+      renderHome();
+      toast("🎉 云端进度已同步到本机！");
+    });
+  }catch(e){
+    toast("拉取失败："+(e.message||"请检查同步码和口令"));
+  }finally{
+    if(fromModal&&btn){btn.disabled=false;btn.textContent="登录并从云端恢复进度";}
+  }
+}
+
+// 家长专属只读学习报告渲染
+let currentParentCode="";
+async function openParentReadOnly(code){
+  currentParentCode=String(code||"").trim().toUpperCase();
+  show("parentView");
+  // 隐藏悬浮宠物，避免遮挡家长阅读
+  const fp=document.getElementById("floatPet");if(fp)fp.style.display="none";
+  document.getElementById("pvTitle").textContent="家长学习报告 · "+currentParentCode;
+  document.getElementById("pvMeta").textContent="正在从云端拉取最新学习数据…";
+  try{
+    const resp=await fetch(SYNC_API+"?parent="+encodeURIComponent(currentParentCode));
+    const data=await resp.json().catch(()=>({}));
+    if(!resp.ok||!data.ok)throw new Error(data.error||("HTTP "+resp.status));
+    renderParentReadOnly(data);
+  }catch(e){
+    document.getElementById("pvMeta").textContent="加载失败："+(e.message||"请检查网络后点刷新");
+    toast("无法加载家长报告："+(e.message||"请重试"));
+  }
+}
+function renderParentReadOnly(data){
+  const r=data.report||{},st=r.stats||{},td=r.today||{},pet=r.pet||{};
+  const bkInfo=BOOKS.find(b=>b.id===r.book)||BOOKS[6];
+  document.getElementById("pvTitle").textContent=(data.childName||"小朋友")+" 的学习报告";
+  document.getElementById("pvMeta").textContent="同步码："+data.code+" · 当前册次："+bkInfo.label+" · 最近同步："+formatSyncTime(data.updatedAt);
+
+  // 宝可梦展示
+  const chip=document.getElementById("pvPetChip");
+  if(pet.adopted){
+    const info=pokeInfo(pet.type,pet.lv||1);
+    chip.style.display="flex";
+    setPokeImg(document.getElementById("pvPetImg"),info.cur.id);
+    document.getElementById("pvPetName").textContent=pet.name||info.cur.name;
+    document.getElementById("pvPetLv").textContent="Lv."+(pet.lv||1)+" · "+info.cur.name;
+  }else{
+    chip.style.display="none";
+  }
+
+  // 今日数据（若云端记录的 today 不是今天则显示 0）
+  const isToday=(td.date===todayStr());
+  const tAns=isToday?(td.answered||0):0,tCor=isToday?(td.correct||0):0;
+  document.getElementById("pvTodayAns").textContent=tAns;
+  document.getElementById("pvTodayAcc").textContent=tAns?Math.round(tCor/tAns*100)+"%":"—";
+  document.getElementById("pvTodayClear").textContent=isToday?(td.clearedWrong||0):0;
+  document.getElementById("pvTodayScore").textContent="+"+(isToday?(td.score||0):0);
+
+  // 总体指标
+  const a=st.answered||0,c=st.correct||0;
+  document.getElementById("pvTotalAns").textContent=a;
+  document.getElementById("pvTotalAcc").textContent=a?Math.round(c/a*100)+"%":"—";
+  document.getElementById("pvMastered").textContent=r.masteredCount||0;
+  document.getElementById("pvDue").textContent=r.dueCount||0;
+
+  // 错题本清单
+  const wb=Array.isArray(r.wrongBook)?r.wrongBook:[];
+  document.getElementById("pvWbCount").textContent=wb.length;
+  const wbEl=document.getElementById("pvWbList");
+  if(!wb.length){
+    wbEl.innerHTML='<div class="note">🎉 错题本目前是空的，表现真棒！</div>';
+  }else{
+    wbEl.innerHTML=wb.slice(0,25).map(e=>
+      '<div class="pv-wb-row"><div><b>'+escHtml(e.wordEn)+'</b> <small style="color:var(--muted)">'+escHtml(e.wordIpa||"")+'</small><div style="font-size:12.5px;color:#475569">'+escHtml(e.wordCn)+'</div></div>'+
+      '<span class="wb-tag red">错 '+(e.wrongCount||1)+' 次 · U'+(e.unit||1)+'</span></div>'
+    ).join("");
+  }
+
+  // 音标进度
+  const pn=(r.phonics&&r.phonics.n)||{};
+  const mPhon=PHONEMES.filter(p=>(pn[p.sym]||0)>=2).length;
+  document.getElementById("pvPhonCount").textContent=mPhon+"/44";
+  document.getElementById("pvPhonMini").innerHTML=PHONEMES.map(p=>'<div class="pp'+((pn[p.sym]||0)>=2?" mastered":"")+'">'+p.sym.replace(/\//g,"")+'</div>').join("");
+
+  // 最近答题记录
+  const rec=Array.isArray(st.recent)?st.recent:[];
+  document.getElementById("pvRecent").innerHTML=rec.slice(0,20).map(x=>
+    new Date(x.t).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+" · U"+x.u+" · "+(TYPE_NAMES[x.type]||x.type)+" · <b>"+escHtml(x.en)+"</b> · "+(x.ok?'<span style="color:var(--green)">答对</span>':'<span style="color:var(--red)">答错</span>')
+  ).join("<br>")||"暂无记录";
+
+  // 单元正确率（异步加载对应册次单元名）
+  loadBookScript(r.book||"g6a",bk=>{
+    const units=bk?bk.units:[];
+    const per=st.perUnit||{};
+    document.getElementById("pvUnitStats").innerHTML=units.map(u=>{
+      const uSt=per[(r.book||"g6a")+"-"+u.u]||{a:0,c:0},pct=uSt.a?Math.round(uSt.c/uSt.a*100):0;
+      return '<div class="unit-row"><span class="name">U'+u.u+' '+u.cn.slice(0,4)+'</span><span class="bar"><i style="width:'+pct+'%;background:'+(pct>=80?"#22c55e":pct>=60?"#f59e0b":"#ef4444")+'"></i></span><span class="val">'+(uSt.a?pct+"%":"—")+'</span></div>';
+    }).join("")||'<div class="note">暂无单元数据</div>';
+  });
+}
+
+// 绑定云同步 & 家长分享交互事件
+document.getElementById("cloudPill").onclick=()=>document.getElementById("toSync").click();
+document.getElementById("cloudCreateBtn").onclick=createCloudProfile;
+document.getElementById("cloudLoginBtn").onclick=()=>loginCloudProfile(
+  document.getElementById("cloudLoginCode").value,
+  document.getElementById("cloudLoginPin").value,
+  true
+);
+document.getElementById("cloudSyncNowBtn").onclick=()=>pushCloud(false);
+document.getElementById("cloudPullNowBtn").onclick=()=>{
+  if(!CLOUD)return;
+  if(confirm("确定从云端拉取最新进度并覆盖本机吗？"))loginCloudProfile(CLOUD.code,CLOUD.pin,false);
+};
+document.getElementById("copyParentLinkBtn").onclick=()=>{
+  if(!CLOUD)return;
+  const link=getParentShareUrl(CLOUD.code);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(()=>toast("🔗 家长查看链接已复制！直接发微信给家长吧")).catch(()=>prompt("请复制下方家长查看链接：",link));
+  }else{
+    prompt("请复制下方家长查看链接：",link);
+  }
+};
+document.getElementById("previewParentBtn").onclick=()=>{
+  if(!CLOUD)return;
+  document.getElementById("syncModal").classList.remove("show");
+  openParentReadOnly(CLOUD.code);
+};
+document.getElementById("cloudLogoutBtn").onclick=()=>{
+  if(!confirm("确定解绑当前云同步码吗？（本机进度会保留，只是暂停自动云同步）"))return;
+  CLOUD=null;saveCloud();updateCloudUI();toast("已解绑云同步码");
+};
+document.getElementById("pvRefreshBtn").onclick=()=>{if(currentParentCode)openParentReadOnly(currentParentCode);};
+document.getElementById("pvGoHomeBtn").onclick=()=>{
+  try{history.replaceState(null,"",location.pathname);}catch(e){}
+  show("home");
+};
+
 renderKeypad();
-loadBookScript(S.book,()=>renderHome());
+updateCloudUI();
+(function bootApp(){
+  const params=new URLSearchParams(location.search);
+  const pCode=params.get("parent");
+  if(pCode){
+    openParentReadOnly(pCode);
+  }else{
+    loadBookScript(S.book,()=>renderHome());
+  }
+})();
 if(/MicroMessenger/i.test(navigator.userAgent||"")){
   document.getElementById("wxTip").classList.add("show");
 }
