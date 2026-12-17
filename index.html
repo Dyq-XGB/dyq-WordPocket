@@ -1322,9 +1322,9 @@ function playAudioSrc(src,onFail){
 // 安卓国产机型与 iPhone Safari 均统一优先走高清有道真人词典音频，离线时再回退系统语音
 function cleanSpeechText(text){
   return String(text||"")
-    .replace(/[（(][^）)]*[一-龥][^）)]*[）)]/g," ")
-    .replace(/[_＿]+/g," ")
-    .replace(/[—–]+/g," ")
+    .replace(/[（(][^）)]*[\u4e00-\u9fa5][^）)]*[）)]/g," ")
+    .replace(/[（(]\s*[）)]/g," ")
+    .replace(/[_＿▁─━—–﹍﹎﹏\u0332]+/g," ")
     .replace(/\s+/g," ")
     .trim();
 }
@@ -1585,8 +1585,12 @@ function nextRecQuestion(){
     if(!e){L.reviewQueue.shift();nextRecQuestion();return;}
     L.reviewId=id;
     const opts=shuffle(e.options.map(o=>typeof o==="string"?o:o.label));
+    let revEn=e.wordEn||e.speakWord||e.answer;
+    if(e.type==="grammar"||e.type==="sentence"||/[_＿▁─━﹍﹎﹏]/.test(revEn)){
+      revEn=buildFullGrammarSentence({q:e.prompt||revEn,ans:e.answer})||cleanSpeechText(revEn);
+    }
     L.curQ={
-      type:e.type,word:{en:e.wordEn||e.speakWord||e.answer,ipa:e.wordIpa||"",cn:e.wordCn||e.answer,unit:e.unit},
+      type:e.type,word:{en:revEn,ipa:e.wordIpa||"",cn:e.wordCn||e.answer,unit:e.unit},
       prompt:e.prompt,ipa:"",answer:e.answer,options:opts,correctIndex:opts.indexOf(e.answer),answered:false
     };
   }else{
@@ -3040,9 +3044,9 @@ window.addEventListener("pageshow",e=>{if(e.persisted)wakeUpPets();});
 window.addEventListener("focus",()=>wakeUpPets());
 
 
-// ================= V5 云端同步引擎（Netlify Managed Postgres） & 家长只读页 =================
+// ================= V5 云端同步引擎（Cloudflare Pages + D1） & 家长只读页 =================
 const CLOUD_KEY="wordpocket_cloud_v1";
-const SYNC_API="/.netlify/functions/sync";
+const SYNC_API="/api/sync";
 let CLOUD=loadCloud();
 let cloudPushTimer=null,cloudBusy=false;
 
@@ -3457,7 +3461,7 @@ function buildFullGrammarSentence(item){
   const ans=item.ans==="/"?"":item.ans;
   const parts=ans.split(";").map(s=>s.trim());
   let idx=0;
-  const filled=item.q.replace(/(?:[_＿]\s*)+/g,()=>(parts[idx++]||parts[0]||"")+" ");
+  const filled=String(item.q||"").replace(/(?:[_＿▁─━﹍﹎﹏\u0332]\s*)+/g,()=>(parts[idx++]||parts[0]||"")+" ");
   return cleanSpeechText(filled);
 }
 
